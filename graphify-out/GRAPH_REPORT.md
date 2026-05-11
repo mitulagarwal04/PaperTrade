@@ -1,11 +1,11 @@
-# Graph Report - .  (2026-05-01)
+# Graph Report - .  (2026-05-06)
 
 ## Corpus Check
-- Corpus is ~32,449 words - fits in a single context window. You may not need a graph.
+- Corpus is ~42,138 words - fits in a single context window. You may not need a graph.
 
 ## Summary
-- 528 nodes · 1568 edges · 18 communities detected
-- Extraction: 46% EXTRACTED · 54% INFERRED · 0% AMBIGUOUS · INFERRED: 839 edges (avg confidence: 0.52)
+- 620 nodes · 1702 edges · 25 communities detected
+- Extraction: 51% EXTRACTED · 49% INFERRED · 0% AMBIGUOUS · INFERRED: 842 edges (avg confidence: 0.52)
 - Token cost: 0 input · 0 output
 
 ## God Nodes (most connected - your core abstractions)
@@ -34,105 +34,141 @@
 
 ## Communities
 
-### Community 0 - "Execution & Order Management"
+### Community 0 - "Community 0"
+Cohesion: 0.03
+Nodes (7): ApiError, React, addToRemoveQueue(), dispatch(), genId(), reducer(), toast()
+
+### Community 1 - "Community 1"
 Cohesion: 0.07
-Nodes (81): Enum, ExecutionService, Execution service with simulated slippage and latency., Handles order execution with simulated market conditions., Execute a limit order if conditions are met.          Args:             order: T, Initialize execution service.          Args:             provider_registry: Regi, Check if stop order trigger condition is met.          Stop-loss:         - BUY:, Execute a stop order that has been triggered.          Stop orders execute at ma (+73 more)
+Nodes (82): Enum, ExecutionService, Execution service with simulated slippage and latency., Handles order execution with simulated market conditions., Execute a limit order if conditions are met.          Args:             order: T, Initialize execution service.          Args:             provider_registry: Regi, Check if stop order trigger condition is met.          Stop-loss:         - BUY:, Execute a stop order that has been triggered.          Stop orders execute at ma (+74 more)
 
-### Community 1 - "Backend Core Models"
-Cohesion: 0.06
-Nodes (76): BaseModel, PaperTrade API main application., Background task to fetch and broadcast prices., Background task to check and fill conditional orders., Application lifespan context manager., CacheManager, get_portfolio(), get_positions() (+68 more)
+### Community 2 - "Community 2"
+Cohesion: 0.05
+Nodes (52): ABC, BaseProvider, ProviderError, RateLimitError, Raised when rate limit is hit., Abstract base class for all data providers., Fetch current price for symbol., Check if provider is reachable and healthy. (+44 more)
 
-### Community 2 - "API Layer"
-Cohesion: 0.04
-Nodes (10): ApiError, broadcast_prices(), check_orders(), lifespan(), React, addToRemoveQueue(), dispatch(), genId() (+2 more)
+### Community 3 - "Community 3"
+Cohesion: 0.08
+Nodes (59): BaseModel, CacheManager, get_portfolio(), get_positions(), get_trade_history(), PortfolioLot, PortfolioSnapshot, PortfolioSummaryResponse (+51 more)
 
-### Community 3 - "External Data Sources"
+### Community 4 - "Community 4"
 Cohesion: 0.06
 Nodes (58): aiohttp, aiosqlite, Alembic, Alpha Vantage Data Source, AssetPrice Schema, asyncpg, BaseProvider (Abstract Class), broadcast_prices Back ground Task (+50 more)
 
-### Community 4 - "Provider Abstraction"
+### Community 5 - "Community 5"
 Cohesion: 0.06
-Nodes (38): ABC, BaseProvider, ProviderError, RateLimitError, Raised when rate limit is hit., Abstract base class for all data providers., Fetch current price for symbol., Check if provider is reachable and healthy. (+30 more)
+Nodes (33): event_loop(), Test configuration and fixtures., Create event loop for async tests., Create a fresh database session for each test., Create test user cash., session(), user_cash(), Base (+25 more)
 
-### Community 5 - "Test Infrastructure"
-Cohesion: 0.05
-Nodes (34): event_loop(), Test configuration and fixtures., Create event loop for async tests., Create a fresh database session for each test., Create test user cash., session(), user_cash(), Base (+26 more)
+### Community 6 - "Community 6"
+Cohesion: 0.07
+Nodes (11): Tests for chart data endpoints., Verify invalid range query param returns 422 validation error., Verify invalid interval query param returns 422 validation error., Verify TTL values for different resolutions., Test the get_chart_data endpoint with mocked yfinance., Verify all 7 INTERVAL_MAP entries return correct period/interval combos., test_invalid_interval_returns_422(), test_invalid_range_returns_422() (+3 more)
 
-### Community 6 - "WebSocket & Real-time"
+### Community 7 - "Community 7"
+Cohesion: 0.11
+Nodes (12): broadcast_prices(), check_orders(), lifespan(), PaperTrade API main application., Background task to fetch and broadcast prices., Background task to check and fill conditional orders., Application lifespan context manager., ConnectionManager (+4 more)
+
+### Community 8 - "Community 8"
 Cohesion: 0.2
-Nodes (6): Data providers module., ConnectionManager, Accept and register a new connection., Broadcast message to all connected clients.          Returns:             Number, Send message to specific client., WebSocket connection manager.      Tracks active connections and broadcasts mess
+Nodes (2): calcMACD(), calcMACD_EMA()
 
-### Community 7 - "Coverage Report"
+### Community 9 - "Community 9"
 Cohesion: 0.29
 Nodes (2): getCellValue(), rowComparator()
 
-### Community 8 - "Price Debugging"
+### Community 10 - "Community 10"
+Cohesion: 0.4
+Nodes (5): _get_cache_ttl(), get_chart_data(), Chart data endpoints., Get cache TTL based on interval resolution., Get historical OHLC chart data for an asset.      Uses yfinance via an executor
+
+### Community 11 - "Community 11"
 Cohesion: 0.4
 Nodes (4): Test AAPL as comparison., Test yfinance directly., test_aapl(), test_yfinance_direct()
 
-### Community 9 - "Application Config"
+### Community 12 - "Community 12"
 Cohesion: 0.67
 Nodes (3): BaseSettings, get_settings(), Settings
 
-### Community 10 - "Frontend Build"
+### Community 13 - "Community 13"
 Cohesion: 1.0
 Nodes (3): PaperTrade Frontend Application, Vite Build Tool, Vite Logo (SVG)
 
-### Community 11 - "Linting Config"
+### Community 14 - "Community 14"
 Cohesion: 1.0
 Nodes (0): 
 
-### Community 12 - "PostCSS Config"
+### Community 15 - "Community 15"
 Cohesion: 1.0
 Nodes (0): 
 
-### Community 13 - "Vite Environment"
+### Community 16 - "Community 16"
 Cohesion: 1.0
 Nodes (0): 
 
-### Community 14 - "Schema Rationale"
+### Community 17 - "Community 17"
+Cohesion: 1.0
+Nodes (1): Verify OHLC data is returned with correct shape for a valid symbol.
+
+### Community 18 - "Community 18"
+Cohesion: 1.0
+Nodes (1): Verify 503 when yfinance returns empty DataFrame.
+
+### Community 19 - "Community 19"
+Cohesion: 1.0
+Nodes (1): Verify cached data is returned without calling yfinance again.
+
+### Community 20 - "Community 20"
+Cohesion: 1.0
+Nodes (1): Verify stale cached data is returned when yfinance fails.
+
+### Community 21 - "Community 21"
 Cohesion: 1.0
 Nodes (1): Validate symbol format - alphanumeric with limited special chars.
 
-### Community 15 - "Schema Rationale"
+### Community 22 - "Community 22"
 Cohesion: 1.0
 Nodes (1): Ensure currency is 3-letter code.
 
-### Community 16 - "Coverage Favicon"
+### Community 23 - "Community 23"
 Cohesion: 1.0
 Nodes (1): Coverage Report Favicon (32x32)
 
-### Community 17 - "Coverage Keyboard Icon"
+### Community 24 - "Community 24"
 Cohesion: 1.0
 Nodes (1): Keyboard Shortcuts Toggle Icon
 
 ## Knowledge Gaps
-- **36 isolated node(s):** `Test yfinance directly.`, `Test AAPL as comparison.`, `Create and return an async session factory.`, `Get a database session. Factory is lazily initialized.`, `Initialize database tables.` (+31 more)
+- **46 isolated node(s):** `Test yfinance directly.`, `Test AAPL as comparison.`, `Tests for chart data endpoints.`, `Verify all 7 INTERVAL_MAP entries return correct period/interval combos.`, `Verify TTL values for different resolutions.` (+41 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **Thin community `Linting Config`** (1 nodes): `eslint.config.js`
+- **Thin community `Community 14`** (1 nodes): `eslint.config.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `PostCSS Config`** (1 nodes): `postcss.config.js`
+- **Thin community `Community 15`** (1 nodes): `postcss.config.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Vite Environment`** (1 nodes): `vite-env.d.ts`
+- **Thin community `Community 16`** (1 nodes): `vite-env.d.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Schema Rationale`** (1 nodes): `Validate symbol format - alphanumeric with limited special chars.`
+- **Thin community `Community 17`** (1 nodes): `Verify OHLC data is returned with correct shape for a valid symbol.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Schema Rationale`** (1 nodes): `Ensure currency is 3-letter code.`
+- **Thin community `Community 18`** (1 nodes): `Verify 503 when yfinance returns empty DataFrame.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Coverage Favicon`** (1 nodes): `Coverage Report Favicon (32x32)`
+- **Thin community `Community 19`** (1 nodes): `Verify cached data is returned without calling yfinance again.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Coverage Keyboard Icon`** (1 nodes): `Keyboard Shortcuts Toggle Icon`
+- **Thin community `Community 20`** (1 nodes): `Verify stale cached data is returned when yfinance fails.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 21`** (1 nodes): `Validate symbol format - alphanumeric with limited special chars.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 22`** (1 nodes): `Ensure currency is 3-letter code.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 23`** (1 nodes): `Coverage Report Favicon (32x32)`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 24`** (1 nodes): `Keyboard Shortcuts Toggle Icon`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `PaperTrade API main application.` connect `Backend Core Models` to `API Layer`, `WebSocket & Real-time`?**
-  _High betweenness centrality (0.131) - this node is a cross-community bridge._
-- **Why does `UserCash` connect `Backend Core Models` to `Execution & Order Management`, `Provider Abstraction`, `Test Infrastructure`?**
-  _High betweenness centrality (0.122) - this node is a cross-community bridge._
-- **Why does `AssetPrice` connect `Provider Abstraction` to `Execution & Order Management`, `Backend Core Models`, `Test Infrastructure`, `WebSocket & Real-time`?**
-  _High betweenness centrality (0.115) - this node is a cross-community bridge._
+- **Why does `PaperTrade API main application.` connect `Community 7` to `Community 2`, `Community 3`?**
+  _High betweenness centrality (0.171) - this node is a cross-community bridge._
+- **Why does `React` connect `Community 0` to `Community 4`?**
+  _High betweenness centrality (0.128) - this node is a cross-community bridge._
+- **Why does `UserCash` connect `Community 3` to `Community 1`, `Community 2`, `Community 5`, `Community 7`?**
+  _High betweenness centrality (0.126) - this node is a cross-community bridge._
 - **Are the 91 inferred relationships involving `OrderSide` (e.g. with `Tests for order management.` and `Create test user cash.`) actually correct?**
   _`OrderSide` has 91 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 78 inferred relationships involving `Order` (e.g. with `Tests for order management.` and `Create test user cash.`) actually correct?**

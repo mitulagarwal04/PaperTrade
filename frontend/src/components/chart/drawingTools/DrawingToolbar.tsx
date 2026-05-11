@@ -18,7 +18,7 @@ interface DrawingToolbarProps {
 
 const toolDefs: {
   tool: Exclude<DrawingTool, null>;
-  icon: React.ComponentType<{ size?: number }>;
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   label: string;
 }[] = [
   { tool: 'select', icon: MousePointer2, label: 'Select (V)' },
@@ -29,14 +29,6 @@ const toolDefs: {
   { tool: 'text', icon: Type, label: 'Text' },
 ];
 
-const actionDefs: {
-  key: string;
-  icon: React.ComponentType<{ size?: number }>;
-  label: string;
-  onClick: () => void;
-  disabled: boolean;
-  danger?: boolean;
-}[] = [];
 
 export function DrawingToolbar({
   activeTool,

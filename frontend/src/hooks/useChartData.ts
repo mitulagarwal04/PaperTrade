@@ -5,8 +5,6 @@ import { rangeToInterval, rangeToPeriod } from '@/lib/candleUtils';
 
 export function useChartData(symbol: string, range: ChartRange) {
   const interval = rangeToInterval(range);
-  const period = rangeToPeriod(range);
-
   return useQuery<ChartResponse>({
     queryKey: ['chart', symbol, range, interval],
     queryFn: () =>

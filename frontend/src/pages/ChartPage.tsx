@@ -141,6 +141,10 @@ export default function ChartPage() {
   const canUndo = historyRef.current.past.length > 0;
   const canRedo = historyRef.current.future.length > 0;
 
+  // Data derived after hooks
+  const candles = data?.data ?? [];
+  const lastCandle = candles.length > 0 ? candles[candles.length - 1] : null;
+
   // --- Indicator state ---
   const [activeIndicators, setActiveIndicators] = useState<string[]>([]);
   const indicatorSeriesRef = useRef<Record<string, any>>({});

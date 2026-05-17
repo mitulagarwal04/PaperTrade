@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 4: External Signals — Discussion Questions</title>
+<style>
+:root {
+  --bg: #0f172a;
+  --bg-card: #1e293b;
+  --bg-hover: #334155;
+  --fg: #f1f5f9;
+  --fg-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-light: #60a5fa;
+  --green: #22c55e;
+  --green-bg: #f0fdf4;
+  --orange: #f97316;
+  --red: #ef4444;
+  --border: #334155;
+  --border-light: #475569;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg); color: var(--fg); line-height: 1.6; padding: 20px;
+}
+h1 { font-size: 1.5rem; margin-bottom: 4px; }
+.subtitle { color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 16px; }
+.stats-bar {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 16px; margin-bottom: 24px;
+}
+.stats-grid { display: flex; gap: 32px; margin-bottom: 12px; }
+.stat { text-align: center; }
+.stat-value { font-size: 2rem; font-weight: 700; color: var(--accent-light); }
+.stat-label { font-size: 0.75rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.progress-track { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--green); border-radius: 4px; transition: width 0.3s; width: 0%; }
+.save-bar {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.save-bar p { color: var(--fg-muted); font-size: 0.85rem; }
+.btn {
+  padding: 8px 16px; border-radius: 6px; border: none; font-size: 0.85rem; cursor: pointer;
+  font-weight: 600; transition: opacity 0.2s;
+}
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { opacity: 0.9; }
+.success-msg { color: var(--green); font-weight: 600; font-size: 0.85rem; }
+
+.section { margin-bottom: 24px; }
+.section-header {
+  cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px; background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 8px; margin-bottom: 12px; user-select: none;
+}
+.section-header:hover { background: var(--bg-hover); }
+.section-header h2 { font-size: 1.05rem; font-weight: 600; }
+.section-header .count { font-size: 0.85rem; color: var(--fg-muted); }
+.section-header .toggle { color: var(--fg-muted); font-size: 0.85rem; transition: transform 0.2s; }
+.section-header.collapsed .toggle { transform: rotate(-90deg); }
+.section-questions { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.section-questions.collapsed { display: none; }
+
+.question-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 16px; transition: border-color 0.2s;
+}
+.question-card.answered { border: 2px solid var(--green); background: #143428; }
+.question-header { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem;
+  font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;
+  background: var(--accent); color: white;
+}
+.badge.answered { background: var(--green); }
+.q-title { font-weight: 600; font-size: 0.95rem; }
+.q-context { font-size: 0.82rem; color: var(--fg-muted); margin-bottom: 12px; font-style: italic; line-height: 1.4; }
+
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option {
+  display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px;
+  border-radius: 6px; transition: background 0.1s; cursor: pointer;
+}
+.option:hover { background: var(--bg-hover); }
+.option input[type="radio"] {
+  margin-top: 3px; flex-shrink: 0; accent-color: var(--accent);
+  width: 16px; height: 16px; cursor: pointer;
+}
+.option input[type="radio"]:checked { accent-color: var(--green); }
+.option-label { font-size: 0.85rem; font-weight: 600; color: var(--fg); }
+.option-desc { font-size: 0.78rem; color: var(--fg-muted); line-height: 1.35; }
+.option-text { flex: 1; }
+
+.chat-more { margin-top: 12px; }
+.chat-more textarea {
+  width: 100%; min-height: 60px; padding: 8px 10px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+  font-size: 0.82rem; font-family: inherit; resize: vertical;
+}
+.chat-more textarea:focus { outline: none; border-color: var(--accent); }
+.chat-more textarea.has-content { border: 2px solid var(--orange); }
+.chat-more label { font-size: 0.75rem; color: var(--fg-muted); display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+</style>
+</head>
+<body>
+
+<h1>Phase 4: External Signals</h1>
+<p class="subtitle">Choose the options for each grey area. Click "Save answers" at any time.</p>
+
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-value" id="stat-total">12</div><div class="stat-label">Total</div></div>
+    <div class="stat"><div class="stat-value" id="stat-answered">0</div><div class="stat-label">Answered</div></div>
+    <div class="stat"><div class="stat-value" id="stat-remaining">12</div><div class="stat-label">Remaining</div></div>
+    <div class="stat"><div class="stat-value" id="stat-chat">0</div><div class="stat-label">Chat More</div></div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
+</div>
+
+<div class="save-bar">
+  <p>Open the HTML file in a browser, answer the questions, then click Save.</p>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <button class="btn btn-primary" onclick="saveAnswers()">Save / Download JSON</button>
+    <span class="success-msg" id="save-msg"></span>
+  </div>
+</div>
+
+<div id="questions-container"></div>
+
+<script>
+// ─── data ───
+const data = {
+  "phase": "04-external-signals",
+  "generated_at": "2026-05-17T08:15:00.000Z",
+  "stats": { "total": 12, "answered": 0, "chat_more": 0, "remaining": 12 },
+  "sections": [
+    {
+      "id": "ui-integration",
+      "title": "UI Integration & Layout",
+      "questions": [
+        { "id": "Q-01", "title": "Where do external signals appear in the UI?", "context": "ChartPage already has a chart area, indicator controls, and a drawing toolbar. Dashboard and asset pages also exist. Signals could integrate into existing pages or their own view.",
+          "options": [
+            {"id": "a", "label": "Sidebar panel inside ChartPage", "description": "Signals live as a collapsible sidebar on the chart page, alongside the chart. Contextual to the selected asset. (Recommended-1)"},
+            {"id": "b", "label": "Dedicated Signals page", "description": "A separate full-page view listing all signals, filterable by asset and source. More comprehensive but less contextual."},
+            {"id": "c", "label": "Both: sidebar on ChartPage + dedicated page", "description": "Side panel for instant context on the chart page, and a full signals page with more detail, search, and filters. Larger scope."},
+            {"id": "d", "label": "Dashboard widget only", "description": "Top-level information shows in a widget on the Dashboard page. Limited space, only highest-priority signals."}
+          ],
+          "answer": null, "chat_more": "", "status": "unanswered"
+        },
+        { "id": "Q-02", "title": "How should signal data be organized in the sidebar?", "context": "If signals are in a sidebar, the user will see all three data types (news, social, SEC) in one place. Needs clear navigation.",
+          "options": [
+            {"id": "a", "label": "Tabbed sections (News / Social / Insider)", "description": "Three tabs at the top of the sidebar. Clean separation but only visible at a time."},
+            {"id": "b", "label": "Scrollable combined feed", "description": "Single scrollable list with mixed sources, grouped by date, with source badges. Unified timeline feel."},
+            {"id": "c", "label": "Collapsible accordion sections", "description": "Each source as an accordion block. See multiple at once. More flexible. (Recommended)"}
+          ],
+          "answer": null, "chat_more": "", "status": "unanswered"
+        },
+        { "id": "Q-03", "title": "Should signals annotate directly on the chart?", "context": "The chart already has drawing tools. Signal markers could be overlaid as vertical markers or event flags.",
+          "options": [
+            {"id": "a", "label": "No chart annotations for Phase 4", "description": "Keep signals in the text sidebar only. Simpler, avoids chart clutter, defers to Phase 5 if ever. (Recommended)"},
+            {"id": "b", "label": "Simple vertical markers on chart", "description": "Small colored dots/flags on the chart's time axis. Click opens signal detail in the sidebar. Clean but informative."},
+            {"id": "c", "label": "Vertical lines with tooltips", "description": "Colored vertical lines on the chart where signals occurred. Hover shows tooltip summary. More visual impact."}
+          ],
+          "answer": null, "chat_more": "", "status": "unanswered"
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "title": "News Aggregation",
+      "questions": [
+        { "id": "Q-04", "title": "Which free news API(s) should be used?", "context": "Phase 4 must use free APIs only. Options include NewsAPI, GNews, RSS feeds, Alpha Vantage, or Finnhub.",
+          "options": [
+            {"id": "a", "label": "NewsAPI as primary, RSS as fallback", "description": "NewsAPI for structured headlines (100 req/day free). RSS feeds as fallback if rate limit. (Recommended)"},
+            {"id": "b", "label": "RSS feeds only (no third-party API key)", "description": "Purely RSS from Yahoo Finance, Reuters, etc. No API key, no rate limits. Less structured but simpler."},
+            {"id": "c", "label": "Alpha Vantage for news + price correlation", "description": "Use Alpha Vantage news feed (5 req/min free). Benefit: already used for price data. Slow."}
+          ],
+          "answer": null, "chat_more": "", "status": "unanswered"
+        },
+        { "id": "Q-05", "title": "How many news headlines to show per-asset?", "context": "The sidebar panel has limited vertical space. Headlines should be scannable but not overwhelming.",
+          "options": [
+            {"id": "a", "label": "Last 5 headlines, latest at top", "description": "Small and focused. User sees the 5 most recent. No scrolling for a quick glance. (Recommended)"},
+            {"id": "b", "label": "Last 10 headlines with scroll", "description": "More comprehensive. Full history visible on scroll, but panel feels busier."},
+            {"id": "c", "label": "Last 5 + link to 'View all' on the Signals page", "description": "Sidebar shows top 5 as quick hit. A dedicated page shows full history. Requires scope expansion."}
+          ],
+          "answer": null, "chat_more": "", "status": "unanswered"
+        }
+      ]
+    },
+    {
+      "id": "sentiment",
+      "title": "Sentiment Analysis",
+      "questions": [
+        { "id": "Q-06", "title": "How should sentiment be scored and aggregated?", "context": "VADER and TextBlob are already in project stack. Sentiment from news and social can be scored and then aggregated into a single score.",
+          "options": [
+            {"id": "a", "label": "VADER per source, then simple average", "description": "Use VADER for both news and social text. Compute a compound score per item, then average per-asset. Fast, free, no API key. (Recommended)"},
+            {"id": "b", "label": "Weighted by source: news gets higher weight than social", "description": "News sources get 60% weight, social gets 40%. Reflects that news is generally more reliable than Reddit/Twitter."},
+            {"id": "c", "label": "Separate scores: news sentiment vs social sentiment", "description": "Show two separate sentiment scores rather than one. More granular but adds UI complexity."}
+          ],
+          "answer": null, "chat_more": "", "status": "unanswered"
+        },
+        { "id": "Q-07", "title": "How should the sentiment score be visualized?", "context": "The dark-mode chart page has a clean aesthetic. Sentiment should be visible at a glance without clutter.",
+          "options": [
+            {"id": "a", "label": "Color badge (red/neutral/green)", "description": "Simple colored badge: Bullish (green), Bearish (red), Neutral (gray). Clean but no granularity."},
+            {"id": "b", "label": "Horizontal bar gauge (-100 to +100)", "description": "Continuous bar that shows the precise score. Color-coded by value. More informative. (Recommended)"},
+            {"id": "c", "label": "Numeric percentage (e.g., +72%)", "description": "A number with a sign. Minimal visual footprint. Quick but less intuitive."}
+          ],
+          "answer": null, "chat_more": "", "status": "unanswered"
+        },
+        { "id": "Q-08", "title": "How often should sentiment be updated?", "context": "Sentiment scoring requires fetching content and running analysis. Updates can range from real-time to periodic batch.",
+          "options": [
+            {"id": "a", "label": "Update on page load (on-demand)", "description": "Fetch and recompute when user opens the chart page. No background jobs. Simple but stale between visits. (Recommended)"},
+            {"id": "b", "label": "Background every 30 minutes", "description": "A background task refreshes sentiment data every 30 minutes. Requires Celery or cron."},
+            {"id": "c", "label": "Real-time via WebSocket", "description": "New sentiment data streams live to the UI. Highest freshness but highest cost."}
+          ],
+          "answer": null, "chat_more": "", "status": "unanswered"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "Social Media & Insider Data",
+      "questions": [
+        { "id": "Q-09", "title": "Which social media platforms to use?", "context": "Free tier APIs exist for Reddit (JSON endpoints) and Twitter/X (developer account, 500k tweets/month).",
+          "options": [
+            {"id": "a", "label": "Reddit only (r/wallstreetbets, r/investing, r/stocks, r/crypto)", "description": "Public JSON endpoints via PRAW. No API key for read-only. Easy to implement. (Recommended)"},
+            {"id": "b", "label": "Both Reddit and X/Twitter", "description": "Broader coverage. Requires Twitter/X dev account. 500k tweets/month read-only."},
+            {"id": "c", "label": "Skip social media for Phase 4", "description": "Defer social sentiment. Phase 4 focuses on news and SEC. Lower scope."}
+          ],
+          "answer": null, "chat_more": "", "status": "unanswered"
+        },
+        { "id": "Q-10", "title": "What insider trading data scope should be implemented?", "context": "SEC EDGAR data on insider trades (Form 4 filings) tells investors when company officers/directors buy or sell their own stock.",
+          "options": [
+            {"id": "a", "label": "Recent Form 4 filings with net buy/sell summary", "description": "Show a list of recent Form 4 filings plus a summary net buy/sell score. Simple and high-value. (Recommended)"},
+            {"id": "b", "label": "Form 4 + Form 13F (institutional holdings)", "description": "Add 13F filings for institutional holdings. More comprehensive but requires parsing more XML."},
+            {"id": "c", "label": "Net activity score only", "description": "Show only a summary net buy/sell score. No individual filing details. Minimal but fast."}
+          ],
+          "answer": null, "chat_more": "", "status": "unanswered"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Backend Architecture",
+      "questions": [
+        { "id": "Q-11", "title": "What backend architecture for fetching external signals?", "context": "Backend has FastAPI, SQLAlchemy, and Celery optional. Phase 4 needs to fetch data from multiple sources periodically or on-demand.",
+          "options": [
+            {"id": "a", "label": "On-demand API fetch with in-memory caching", "description": "Each API call fetches fresh data on request. In-memory cache for 5-10 min. No background workers. (Recommended)"},
+            {"id": "b", "label": "Background Celery tasks per data source", "description": "Celery workers periodically fetch all data sources. Data stored in PostgreSQL. More reliable but adds dependency."},
+            {"id": "c", "label": "Hybrid: on-demand + periodic Celery", "description": "On-demand for immediate needs. Celery runs hourly sync. Best of both worlds. Higher complexity."}
+          ],
+          "answer": null, "chat_more": "", "status": "unanswered"
+        },
+        { "id": "Q-12", "title": "How should signal data be stored?", "context": "PostgreSQL is primary. In-memory dict caches already used for prices and chart data. Signals could be stored in DB or in-memory only.",
+          "options": [
+            {"id": "a", "label": "In-memory cache (max 24 hour retention)", "description": "Store in existing in-memory cache manager. Data lost on restart. No DB migration needed. Simplest. (Recommended)"},
+            {"id": "b", "label": "PostgreSQL table with signal type + timestamp", "description": "Persistent storage in a new signals table. Requires migration and model. Enables historical analysis."},
+            {"id": "c", "label": "Both: DB for history, in-memory for 5-min hot cache", "description": "Write to DB on fetch, read from in-memory cache for hot queries. Most complex."}
+          ],
+          "answer": null, "chat_more": "", "status": "unanswered"
+        }
+      ]
+    }
+  ]
+};
+
+// ─── helpers ───
+let allQuestions = [];
+data.sections.forEach(s => allQuestions.push(...s.questions));
+
+function updateStats() {
+  let answered = 0, chat = 0, remaining = 0;
+  for (const q of allQuestions) {
+    if (q.answer && q.answer !== "") answered++;
+    if (q.chat_more && q.chat_more.trim() !== "") chat++;
+    if (!q.answer) remaining++;
+  }
+  document.getElementById('stat-answered').textContent = answered;
+  document.getElementById('stat-remaining').textContent = remaining;
+  document.getElementById('stat-chat').textContent = chat;
+  const pct = (answered / data.stats.total) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+}
+
+function markAnswered(card, q) {
+  if (q.answer && q.answer !== '') {
+    card.classList.add('answered');
+    const badge = card.querySelector('.badge');
+    if (badge) badge.classList.add('answered');
+  } else {
+    card.classList.remove('answered');
+    const badge = card.querySelector('.badge');
+    if (badge) badge.classList.remove('answered');
+  }
+  updateStats();
+}
+
+function render() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+
+  data.sections.forEach((section, si) => {
+    const secEl = document.createElement('div');
+    secEl.className = 'section';
+
+    const header = document.createElement('div');
+    header.className = 'section-header';
+    header.innerHTML = `<h2>${section.title}</h2><span class="count">${section.questions.length} questions</span><span class="toggle">&#9660;</span>`;
+
+    const questionsEl = document.createElement('div');
+    questionsEl.className = 'section-questions';
+
+    header.addEventListener('click', () => {
+      questionsEl.classList.toggle('collapsed');
+      header.classList.toggle('collapsed');
+    });
+
+    section.questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      if (q.answer) card.classList.add('answered');
+
+      const optionsHtml = q.options.map((opt, oi) => {
+        const checked = (q.answer === opt.id) ? 'checked' : '';
+        return `<label class="option" data-oi="${oi}">
+          <input type="radio" name="${q.id}" value="${opt.id}" ${checked}>
+          <div class="option-text">
+            <div class="option-label">${opt.label}</div>
+            <div class="option-desc">${opt.description}</div>
+          </div>
+        </label>`;
+      }).join('');
+
+      const chatCls = (q.chat_more && q.chat_more.trim() !== '') ? 'has-content' : '';
+
+      card.innerHTML = `
+        <div class="question-header">
+          <span class="badge ${q.answer ? 'answered' : ''}">${q.id}</span>
+          <span class="q-title">${q.title}</span>
+        </div>
+        <div class="q-context">${q.context}</div>
+        <div class="options">${optionsHtml}</div>
+        <div class="chat-more">
+          <label>Add context / nuance:</label>
+          <textarea class="${chatCls}" placeholder="Add context, nuance, or clarification..." data-qid="${q.id}">${q.chat_more || ''}</textarea>
+        </div>
+      `;
+
+      card.querySelectorAll('input[type="radio"]').forEach(r => {
+        r.addEventListener('change', (e) => {
+          q.answer = e.target.value;
+          q.status = 'answered';
+          // Uncheck all other radios in this card
+          card.querySelectorAll('input[type="radio"]').forEach(rb => {
+            if (rb !== e.target) rb.checked = false;
+          });
+          markAnswered(card, q);
+        });
+      });
+
+      const ta = card.querySelector('textarea');
+      ta.addEventListener('input', (e) => {
+        q.chat_more = e.target.value;
+        if (e.target.value.trim() !== '') { e.target.classList.add('has-content'); }
+        else { e.target.classList.remove('has-content'); }
+        updateStats();
+      });
+
+      questionsEl.appendChild(card);
+    });
+
+    secEl.appendChild(header);
+    secEl.appendChild(questionsEl);
+    container.appendChild(secEl);
+  });
+
+  updateStats();
+}
+
+function saveAnswers() {
+  // Recalculate stats
+  let answered = 0, chat = 0;
+  for (const q of allQuestions) {
+    if (q.answer && q.answer !== '') answered++;
+    if (q.chat_more && q.chat_more.trim() !== '') chat++;
+  }
+  data.stats.answered = answered;
+  data.stats.chat_more = chat;
+  data.stats.remaining = data.stats.total - answered;
+
+  const jsonStr = JSON.stringify(data, null, 2);
+
+  // Try File System Access API first
+  if ('showSaveFilePicker' in window) {
+    window.showSaveFilePicker({ suggestedName: '04-QUESTIONS.json', types: [] }).then(handle => {
+      return handle.createWritable().then(writable => {
+        writable.write(jsonStr);
+        return writable.close();
+      });
+    }).then(() => {
+      document.getElementById('save-msg').textContent = 'Saved via File System Access API.';
+    }).catch(err => {
+      console.error(err);
+      // Fallback to download
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '04-QUESTIONS.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById('save-msg').textContent = 'JSON downloaded. Replace the original 04-QUESTIONS.json and tell Claude "refresh".'';
+    });
+  } else {
+    // Fallback
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '04-QUESTIONS.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    document.getElementById('save-msg').textContent = 'JSON downloaded. Replace the original 04-QUESTIONS.json and tell Claude "refresh".'';
+  }
+}
+
+// ─── boot ───
+render();
+</script>
+</body>
+</html>

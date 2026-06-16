@@ -1,4 +1,4 @@
-# Graph Report - .  (2026-05-06)
+# Graph Report - .  (2026-05-11)
 
 ## Corpus Check
 - Corpus is ~42,138 words - fits in a single context window. You may not need a graph.
@@ -34,95 +34,95 @@
 
 ## Communities
 
-### Community 0 - "Community 0"
+### Community 0 - "Frontend API & App Core"
 Cohesion: 0.03
 Nodes (7): ApiError, React, addToRemoveQueue(), dispatch(), genId(), reducer(), toast()
 
-### Community 1 - "Community 1"
+### Community 1 - "Order Execution Service"
 Cohesion: 0.07
 Nodes (82): Enum, ExecutionService, Execution service with simulated slippage and latency., Handles order execution with simulated market conditions., Execute a limit order if conditions are met.          Args:             order: T, Initialize execution service.          Args:             provider_registry: Regi, Check if stop order trigger condition is met.          Stop-loss:         - BUY:, Execute a stop order that has been triggered.          Stop orders execute at ma (+74 more)
 
-### Community 2 - "Community 2"
+### Community 2 - "Data Provider Base"
 Cohesion: 0.05
 Nodes (52): ABC, BaseProvider, ProviderError, RateLimitError, Raised when rate limit is hit., Abstract base class for all data providers., Fetch current price for symbol., Check if provider is reachable and healthy. (+44 more)
 
-### Community 3 - "Community 3"
+### Community 3 - "Cache & Portfolio Models"
 Cohesion: 0.08
 Nodes (59): BaseModel, CacheManager, get_portfolio(), get_positions(), get_trade_history(), PortfolioLot, PortfolioSnapshot, PortfolioSummaryResponse (+51 more)
 
-### Community 4 - "Community 4"
+### Community 4 - "Backend Dependencies"
 Cohesion: 0.06
 Nodes (58): aiohttp, aiosqlite, Alembic, Alpha Vantage Data Source, AssetPrice Schema, asyncpg, BaseProvider (Abstract Class), broadcast_prices Back ground Task (+50 more)
 
-### Community 5 - "Community 5"
+### Community 5 - "Test Fixtures"
 Cohesion: 0.06
 Nodes (33): event_loop(), Test configuration and fixtures., Create event loop for async tests., Create a fresh database session for each test., Create test user cash., session(), user_cash(), Base (+25 more)
 
-### Community 6 - "Community 6"
+### Community 6 - "Chart Tests"
 Cohesion: 0.07
 Nodes (11): Tests for chart data endpoints., Verify invalid range query param returns 422 validation error., Verify invalid interval query param returns 422 validation error., Verify TTL values for different resolutions., Test the get_chart_data endpoint with mocked yfinance., Verify all 7 INTERVAL_MAP entries return correct period/interval combos., test_invalid_interval_returns_422(), test_invalid_range_returns_422() (+3 more)
 
-### Community 7 - "Community 7"
+### Community 7 - "Dashboard & Main"
 Cohesion: 0.11
 Nodes (12): broadcast_prices(), check_orders(), lifespan(), PaperTrade API main application., Background task to fetch and broadcast prices., Background task to check and fill conditional orders., Application lifespan context manager., ConnectionManager (+4 more)
 
-### Community 8 - "Community 8"
+### Community 8 - "Bollinger Bands Indicators"
 Cohesion: 0.2
 Nodes (2): calcMACD(), calcMACD_EMA()
 
-### Community 9 - "Community 9"
+### Community 9 - "Coverage UI"
 Cohesion: 0.29
 Nodes (2): getCellValue(), rowComparator()
 
-### Community 10 - "Community 10"
+### Community 10 - "Chart API"
 Cohesion: 0.4
 Nodes (5): _get_cache_ttl(), get_chart_data(), Chart data endpoints., Get cache TTL based on interval resolution., Get historical OHLC chart data for an asset.      Uses yfinance via an executor
 
-### Community 11 - "Community 11"
+### Community 11 - "Debug Scripts"
 Cohesion: 0.4
 Nodes (4): Test AAPL as comparison., Test yfinance directly., test_aapl(), test_yfinance_direct()
 
-### Community 12 - "Community 12"
+### Community 12 - "Config"
 Cohesion: 0.67
 Nodes (3): BaseSettings, get_settings(), Settings
 
-### Community 13 - "Community 13"
+### Community 13 - "Frontend Build"
 Cohesion: 1.0
 Nodes (3): PaperTrade Frontend Application, Vite Build Tool, Vite Logo (SVG)
 
-### Community 14 - "Community 14"
+### Community 14 - "ESLint Config"
 Cohesion: 1.0
 Nodes (0): 
 
-### Community 15 - "Community 15"
+### Community 15 - "PostCSS Config"
 Cohesion: 1.0
 Nodes (0): 
 
-### Community 16 - "Community 16"
+### Community 16 - "Vite Types"
 Cohesion: 1.0
 Nodes (0): 
 
-### Community 17 - "Community 17"
+### Community 17 - "Test Assertions"
 Cohesion: 1.0
 Nodes (1): Verify OHLC data is returned with correct shape for a valid symbol.
 
-### Community 18 - "Community 18"
+### Community 18 - "Test Assertions"
 Cohesion: 1.0
 Nodes (1): Verify 503 when yfinance returns empty DataFrame.
 
-### Community 19 - "Community 19"
+### Community 19 - "Test Assertions"
 Cohesion: 1.0
 Nodes (1): Verify cached data is returned without calling yfinance again.
 
-### Community 20 - "Community 20"
+### Community 20 - "Test Assertions"
 Cohesion: 1.0
 Nodes (1): Verify stale cached data is returned when yfinance fails.
 
-### Community 21 - "Community 21"
+### Community 21 - "Test Assertions"
 Cohesion: 1.0
 Nodes (1): Validate symbol format - alphanumeric with limited special chars.
 
-### Community 22 - "Community 22"
+### Community 22 - "Coverage Assets"
 Cohesion: 1.0
 Nodes (1): Ensure currency is 3-letter code.
 
@@ -130,44 +130,44 @@ Nodes (1): Ensure currency is 3-letter code.
 Cohesion: 1.0
 Nodes (1): Coverage Report Favicon (32x32)
 
-### Community 24 - "Community 24"
+### Community 24 - "Coverage Assets"
 Cohesion: 1.0
 Nodes (1): Keyboard Shortcuts Toggle Icon
 
 ## Knowledge Gaps
 - **46 isolated node(s):** `Test yfinance directly.`, `Test AAPL as comparison.`, `Tests for chart data endpoints.`, `Verify all 7 INTERVAL_MAP entries return correct period/interval combos.`, `Verify TTL values for different resolutions.` (+41 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **Thin community `Community 14`** (1 nodes): `eslint.config.js`
+- **Thin community `ESLint Config`** (1 nodes): `eslint.config.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 15`** (1 nodes): `postcss.config.js`
+- **Thin community `PostCSS Config`** (1 nodes): `postcss.config.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 16`** (1 nodes): `vite-env.d.ts`
+- **Thin community `Vite Types`** (1 nodes): `vite-env.d.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 17`** (1 nodes): `Verify OHLC data is returned with correct shape for a valid symbol.`
+- **Thin community `Test Assertions`** (1 nodes): `Verify OHLC data is returned with correct shape for a valid symbol.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 18`** (1 nodes): `Verify 503 when yfinance returns empty DataFrame.`
+- **Thin community `Test Assertions`** (1 nodes): `Verify 503 when yfinance returns empty DataFrame.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 19`** (1 nodes): `Verify cached data is returned without calling yfinance again.`
+- **Thin community `Test Assertions`** (1 nodes): `Verify cached data is returned without calling yfinance again.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 20`** (1 nodes): `Verify stale cached data is returned when yfinance fails.`
+- **Thin community `Test Assertions`** (1 nodes): `Verify stale cached data is returned when yfinance fails.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 21`** (1 nodes): `Validate symbol format - alphanumeric with limited special chars.`
+- **Thin community `Test Assertions`** (1 nodes): `Validate symbol format - alphanumeric with limited special chars.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 22`** (1 nodes): `Ensure currency is 3-letter code.`
+- **Thin community `Coverage Assets`** (1 nodes): `Ensure currency is 3-letter code.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 23`** (1 nodes): `Coverage Report Favicon (32x32)`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 24`** (1 nodes): `Keyboard Shortcuts Toggle Icon`
+- **Thin community `Coverage Assets`** (1 nodes): `Keyboard Shortcuts Toggle Icon`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `PaperTrade API main application.` connect `Community 7` to `Community 2`, `Community 3`?**
+- **Why does `PaperTrade API main application.` connect `Dashboard & Main` to `Data Provider Base`, `Cache & Portfolio Models`?**
   _High betweenness centrality (0.171) - this node is a cross-community bridge._
-- **Why does `React` connect `Community 0` to `Community 4`?**
+- **Why does `React` connect `Frontend API & App Core` to `Backend Dependencies`?**
   _High betweenness centrality (0.128) - this node is a cross-community bridge._
-- **Why does `UserCash` connect `Community 3` to `Community 1`, `Community 2`, `Community 5`, `Community 7`?**
+- **Why does `UserCash` connect `Cache & Portfolio Models` to `Order Execution Service`, `Data Provider Base`, `Test Fixtures`, `Dashboard & Main`?**
   _High betweenness centrality (0.126) - this node is a cross-community bridge._
 - **Are the 91 inferred relationships involving `OrderSide` (e.g. with `Tests for order management.` and `Create test user cash.`) actually correct?**
   _`OrderSide` has 91 INFERRED edges - model-reasoned connections that need verification._

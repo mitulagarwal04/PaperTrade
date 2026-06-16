@@ -12,7 +12,7 @@ Realistic trading simulation with accurate real-time prices and AI guidance. Mus
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] External signals: news sentiment, social media (X/Twitter, Reddit), SEC/insider trades (free sources only) — *Phase 4: External Signals*
 
 ### Active
 
@@ -23,7 +23,7 @@ Realistic trading simulation with accurate real-time prices and AI guidance. Mus
 - [ ] AI buy/sell recommendations with explanations
 - [ ] Non-intrusive advisory UI (sidebar/hover icons)
 - [ ] Screener page listing assets with key metrics
-- [ ] External signals: news sentiment, social media (X/Twitter, Reddit), SEC/insider trades (free sources only)
+- [x] External signals: news sentiment, social media (X/Twitter, Reddit), SEC/insider trades (free sources only)
 - [ ] INR base currency with live exchange rate conversion
 - [ ] Portfolio reset capability
 
@@ -54,15 +54,15 @@ User is developing an automated trading bot for real markets. PaperTrade is the 
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Free APIs first | Validate concept before spending | Pending |
-| Backend in Python | User preference, good for AI/ML | Pending |
-| DB: PostgreSQL | Relational data, user preference | Pending |
-| Single-user v1 | Simplicity, faster build | Pending |
-| Advisory panel UI | Non-cluttered guidance | Pending |
-| All asset classes | Comprehensive coverage | Pending |
-| Polymarket preference | Arbitrage focus | Pending |
-| SEC/insider data | Include if free APIs exist | Pending |
-| INR base currency | User location | Pending |
+| Free APIs first | Validate concept before spending | Done |
+| Backend in Python | User preference, good for AI/ML | Done |
+| DB: PostgreSQL | Relational data, user preference | Done |
+| Single-user v1 | Simplicity, faster build | Done |
+| Advisory panel UI | Non-cluttered guidance | Phase 5 |
+| All asset classes | Comprehensive coverage | Done |
+| Polymarket preference | Arbitrage focus | Deferred |
+| SEC/insider data | Include if free APIs exist | Done — Phase 4 |
+| INR base currency | User location | TBD |
 
 ## Evolution
 
@@ -83,4 +83,4 @@ This document evolves at phase transitions and milestone boundaries.
 
 ---
 
-*Last updated: 2026-04-12 after initialization*
+*Last updated: 2026-06-16 after Phase 4 completion*

@@ -6,11 +6,11 @@
 
 ## Phases
 
-- [ ] **Phase 1: Data Infrastructure** - Reliable real-time multi-asset market data with caching and fault tolerance.
+- [x] **Phase 1: Data Infrastructure** - Reliable real-time multi-asset market data with caching and fault tolerance.
 - [x] **Phase 2: Trading & Portfolio** - Order placement, management, and portfolio tracking.
 - [x] **Phase 2.5: Frontend Application** - Full frontend shell: design system, layout, portfolio view, order management, asset prices, WebSocket real-time integration.
 - [x] **Phase 3: Charts & Technical Analysis** - Interactive charts with indicators and drawing tools.
-- [ ] **Phase 4: External Signals** - Integration of news, social media, and insider data.
+- [x] **Phase 4: External Signals** - Integration of news, social media, and insider data.
 - [ ] **Phase 5: AI Advisor** - AI recommendations with explanations and confidence.
 
 ## Phase Details

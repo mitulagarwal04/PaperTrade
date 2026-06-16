@@ -27,4 +27,22 @@ export const api = {
     request<T>(path, { method: "DELETE" }),
 };
 
+import type { NewsItem, SentimentScore } from "@/lib/types/signals";
+
+export function getNews(symbol: string): Promise<{ symbol: string; count: number; data: NewsItem[] }> {
+  return api.get(`/api/v1/signals/${symbol}/news`);
+}
+
+export function getSentiment(symbol: string): Promise<SentimentScore> {
+  return api.get(`/api/v1/signals/${symbol}/sentiment`);
+}
+
+export function getSocial(symbol: string): Promise<{ symbol: string; count: number; data: any[] }> {
+  return api.get(`/api/v1/signals/${symbol}/social`);
+}
+
+export function getInsider(symbol: string): Promise<{ symbol: string; count: number; data: any[] }> {
+  return api.get(`/api/v1/signals/${symbol}/insider`);
+}
+
 export { ApiError };

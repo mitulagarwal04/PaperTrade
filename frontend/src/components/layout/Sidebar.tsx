@@ -5,6 +5,7 @@ import {
   Wallet,
   ArrowUpDown,
   BarChart3,
+  Activity,
   Settings,
   ChevronLeft,
   ChevronRight,
@@ -16,6 +17,7 @@ const navItems = [
   { path: "/portfolio", label: "Portfolio", icon: Wallet },
   { path: "/orders", label: "Orders", icon: ArrowUpDown },
   { path: "/assets", label: "Assets", icon: BarChart3 },
+  { path: "/signals", label: "Signals", icon: Activity },
   { path: "/settings", label: "Settings", icon: Settings },
 ];
 

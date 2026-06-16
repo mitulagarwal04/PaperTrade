@@ -1,5 +1,7 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import { Activity } from 'lucide-react';
+import { SignalSidebar } from '@/components/signals/SignalSidebar';
 import { IChartApi, ISeriesApi, Time } from 'lightweight-charts';
 import { usePriceStore } from '@/stores/priceStore';
 import { useChartData } from '@/hooks/useChartData';
@@ -43,6 +45,7 @@ export default function ChartPage() {
   const historyRef = useRef<DrawingHistory>(createDrawingHistory());
   const chartContainerRef = useRef<HTMLDivElement>(null);
   const [chartSize, setChartSize] = useState({ width: 0, height: 0 });
+  const [signalsOpen, setSignalsOpen] = useState(false);
 
   // ResizeObserver to track chart container dimensions for DrawingCanvas
   useEffect(() => {
@@ -349,6 +352,17 @@ export default function ChartPage() {
         </div>
       </div>
 
+      {/* Signals toggle */}
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => setSignalsOpen(true)}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md border border-border bg-surface-1 hover:bg-surface-2 transition-colors duration-150 cursor-pointer"
+        >
+          <Activity className="h-4 w-4" />
+          Signals
+        </button>
+      </div>
+
       {/* Indicator toolbar per UI-SPEC layout */}
       <div className="flex items-center gap-2 flex-wrap">
         <IndicatorDropdown
@@ -425,6 +439,9 @@ export default function ChartPage() {
           </>
         )}
       </div>
+
+      {/* Signals sidebar */}
+      <SignalSidebar symbol={symbol || ''} open={signalsOpen} onOpenChange={setSignalsOpen} />
 
       {/* Price info bar */}
       <PriceInfoBar

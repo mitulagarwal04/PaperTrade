@@ -8,6 +8,7 @@ import OrdersPage from "./pages/OrdersPage";
 import AssetsPage from "./pages/AssetsPage";
 import SettingsPage from "./pages/SettingsPage";
 import ChartPage from "./pages/ChartPage";
+import { SignalsPage } from "./components/signals/SignalsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import "./index.css";
 
@@ -33,6 +34,8 @@ const router = createBrowserRouter([
       { path: "orders", element: <OrdersPage /> },
       { path: "assets", element: <AssetsPage /> },
       { path: "chart/:symbol", element: <ChartPage /> },
+      { path: "signals", element: <SignalsPage /> },
+      { path: "signals/:ticker", element: <SignalsPage /> },
       { path: "settings", element: <SettingsPage /> },
     ],
   },

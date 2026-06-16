@@ -10,13 +10,11 @@ from app.models.order import Order, OrderSide, OrderStatus, OrderType, TradeFill
 from app.models.portfolio import UserCash
 from app.services.execution_service import ExecutionService
 from app.services.portfolio_service import PortfolioService
+from app.services.fx_service import convert_to_inr
 
 
 class OrderService:
     """Service for order placement, cancellation, and management."""
-
-    # INR to USD exchange rate (use live rate in future)
-    INR_USD_RATE = Decimal("83.0")
 
     def __init__(
         self,
@@ -35,7 +33,7 @@ class OrderService:
         self.execution_service = execution_service or ExecutionService()
         self.portfolio_service = portfolio_service or PortfolioService(db_session)
 
-    def _calculate_order_value_inr(
+    async def _calculate_order_value_inr(
         self,
         quantity: Decimal,
         price: Decimal,
@@ -43,9 +41,8 @@ class OrderService:
     ) -> Decimal:
         """Calculate order value in INR."""
         value_in_currency = quantity * price
-        # Convert to INR (USD -> INR)
-        value_inr = value_in_currency * self.INR_USD_RATE
-        return value_inr.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        value_inr = await convert_to_inr(value_in_currency, currency)
+        return value_inr
 
     async def _get_user_cash(self) -> UserCash:
         """Get or create user cash record."""
@@ -85,7 +82,7 @@ class OrderService:
             return Decimal("0.00")
 
         # Calculate value in INR
-        order_value = self._calculate_order_value_inr(quantity, price, currency)
+        order_value = await self._calculate_order_value_inr(quantity, price, currency)
 
         # Check available cash
         if order_value > cash.available_inr:
@@ -181,15 +178,15 @@ class OrderService:
             cash = await self._get_user_cash()
             if side == OrderSide.BUY:
                 # Deduct total cost
-                fill_value_inr = self._calculate_order_value_inr(
-                    fill.quantity, fill.price
+                fill_value_inr = await self._calculate_order_value_inr(
+                    fill.quantity, fill.price, fill.currency
                 )
                 cash.release_reservation(reserved_inr)
                 cash.deduct_cash(fill_value_inr)
             else:  # SELL
                 # Add proceeds (no reservation to release)
-                proceeds_inr = self._calculate_order_value_inr(
-                    fill.quantity, fill.price
+                proceeds_inr = await self._calculate_order_value_inr(
+                    fill.quantity, fill.price, fill.currency
                 )
                 cash.add_cash(proceeds_inr)
 
@@ -209,8 +206,8 @@ class OrderService:
                 # Update cash
                 cash = await self._get_user_cash()
                 if side == OrderSide.BUY:
-                    fill_value_inr = self._calculate_order_value_inr(
-                        fill.quantity, fill.price
+                    fill_value_inr = await self._calculate_order_value_inr(
+                        fill.quantity, fill.price, fill.currency
                     )
                     cash.release_reservation(reserved_inr)
                     cash.deduct_cash(fill_value_inr)
@@ -403,8 +400,8 @@ class OrderService:
                 # Update cash if BUY
                 if order.side == OrderSide.BUY:
                     cash = await self._get_user_cash()
-                    fill_value_inr = self._calculate_order_value_inr(
-                        fill.quantity, fill.price
+                    fill_value_inr = await self._calculate_order_value_inr(
+                        fill.quantity, fill.price, fill.currency
                     )
                     cash.release_reservation(order.reserved_inr)
                     cash.deduct_cash(fill_value_inr)

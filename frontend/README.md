@@ -1,50 +1,47 @@
-# React + TypeScript + Vite
+# PaperTrade — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React/TypeScript SPA for the PaperTrade paper trading platform.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 18** with hooks, `useCallback`/`useEffect` patterns
+- **TypeScript 5** — strict mode, path aliases (`@/`)
+- **Vite 5** — dev server with API proxy (`/api` → `:8000`)
+- **TailwindCSS 3** — shadcn-style design tokens
+- **lightweight-charts 5** — Canvas-based interactive charts
+- **Zustand** — lightweight state (WebSocket price store)
+- **TanStack React Query** — server state (chart data, signals, portfolio)
+- **React Router 6** — client-side routing
+- **Lucide React** — SVG icon set
 
-## Expanding the ESLint configuration
+## Pages
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+| Route | Component | Description |
+|-------|-----------|-------------|
+| `/` | `DashboardPage` | Portfolio summary, positions, cash balance |
+| `/portfolio` | `PortfolioPage` | Holdings, P&L, performance metrics |
+| `/orders` | `OrdersPage` | Open orders, order history, cancel |
+| `/assets` | `AssetsPage` | Asset screener with prices & metrics |
+| `/chart/:symbol` | `ChartPage` | Interactive chart + indicators + drawings + signals |
+| `/signals` | `SignalsPage` | Full-page external signals view |
+| `/settings` | `SettingsPage` | Reset portfolio, preferences |
 
-- Configure the top-level `parserOptions` property like this:
+## Chart Features
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+- Candlestick / Line toggle
+- 7 timeframes: 1D, 5D, 1M, 3M, 6M, 1Y, 5Y
+- 6 technical indicators: SMA, EMA, RSI, MACD, Bollinger Bands, Volume
+- 6 drawing tools: Trendline, Horizontal, Vertical, Ray, Text, Select
+- Undo/redo drawing history, localStorage persistence
+- Real-time WebSocket aggregation via `useCandleAggregator`
+
+## Development
+
+```bash
+npm install
+npm run dev        # → localhost:5173
+npm run build      # production build
+npm run preview    # serve built app
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
-
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+Backend must be running on `:8000` for API calls.

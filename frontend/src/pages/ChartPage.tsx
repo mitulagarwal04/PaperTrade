@@ -1,6 +1,8 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { IChartApi, ISeriesApi, Time } from 'lightweight-charts';
+import { Activity } from 'lucide-react';
+import { SignalSidebar } from '@/components/signals/SignalSidebar';
+import { IChartApi, ISeriesApi, LineSeries, HistogramSeries, Time } from 'lightweight-charts';
 import { usePriceStore } from '@/stores/priceStore';
 import { useChartData } from '@/hooks/useChartData';
 import { useTimeframe } from '@/hooks/useTimeframe';
@@ -28,7 +30,7 @@ import type { CandleData } from '@/lib/types/chart';
 export default function ChartPage() {
   const { symbol } = useParams<{ symbol: string }>();
   const chartApiRef = useRef<IChartApi | null>(null);
-  const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null);
+  const seriesRef = useRef<ISeriesApi<any> | null>(null);
   const { range, setRange, timeframeDefs } = useTimeframe('1mo');
   const [chartType, setChartType] = useState<'candlestick' | 'line'>('candlestick');
 
@@ -43,6 +45,7 @@ export default function ChartPage() {
   const historyRef = useRef<DrawingHistory>(createDrawingHistory());
   const chartContainerRef = useRef<HTMLDivElement>(null);
   const [chartSize, setChartSize] = useState({ width: 0, height: 0 });
+  const [signalsOpen, setSignalsOpen] = useState(false);
 
   // ResizeObserver to track chart container dimensions for DrawingCanvas
   useEffect(() => {
@@ -138,8 +141,21 @@ export default function ChartPage() {
     });
   }, []);
 
+  const handleDeleteAll = useCallback(() => {
+    setDrawings((prev) => {
+      if (prev.length === 0) return prev;
+      historyRef.current = pushDrawingState(historyRef.current, prev);
+      return [];
+    });
+    setSelectedId(null);
+  }, []);
+
   const canUndo = historyRef.current.past.length > 0;
   const canRedo = historyRef.current.future.length > 0;
+
+  // Data derived after hooks
+  const candles = data?.data ?? [];
+  const lastCandle = candles.length > 0 ? candles[candles.length - 1] : null;
 
   // --- Indicator state ---
   const [activeIndicators, setActiveIndicators] = useState<string[]>([]);
@@ -150,17 +166,7 @@ export default function ChartPage() {
       const isActive = prev.includes(id);
       if (isActive) {
         // Remove indicator from chart
-        const series = indicatorSeriesRef.current[id];
-        if (series && chartApiRef.current) {
-          if (Array.isArray(series)) {
-            series.forEach((s: any) => {
-              try { chartApiRef.current!.removeSeries(s); } catch {}
-            });
-          } else {
-            try { chartApiRef.current.removeSeries(series); } catch {}
-          }
-        }
-        delete indicatorSeriesRef.current[id];
+        removeIndicatorSeries(id);
         return prev.filter(i => i !== id);
       } else {
         // Add indicator to chart
@@ -172,6 +178,85 @@ export default function ChartPage() {
     });
   }, [candles, chartApiRef.current]);
 
+  function removeIndicatorSeries(id: string) {
+    const series = indicatorSeriesRef.current[id];
+    if (series && chartApiRef.current) {
+      if (Array.isArray(series)) {
+        series.forEach((s: any) => {
+          try { chartApiRef.current!.removeSeries(s); } catch {}
+        });
+      } else {
+        try { chartApiRef.current.removeSeries(series); } catch {}
+      }
+    }
+    delete indicatorSeriesRef.current[id];
+  }
+
+  const clearAllIndicators = useCallback(() => {
+    activeIndicators.forEach(id => removeIndicatorSeries(id));
+    setActiveIndicators([]);
+  }, [activeIndicators]);
+
+  // Re-apply indicator data when candles change (timeframe switch, etc.)
+  function updateIndicatorData(id: string, candleData: CandleData[]) {
+    const series = indicatorSeriesRef.current[id];
+    if (!series || !candleData.length) return;
+    switch (id) {
+      case 'SMA': {
+        const values = calcSMA(candleData, 20);
+        series.setData(values.map(v => ({ time: v.time as Time, value: v.value })));
+        break;
+      }
+      case 'EMA': {
+        const values = calcEMA(candleData, 20);
+        series.setData(values.map(v => ({ time: v.time as Time, value: v.value })));
+        break;
+      }
+      case 'RSI': {
+        const values = calcRSI(candleData, 14);
+        series.setData(values.map(v => ({ time: v.time as Time, value: v.value })));
+        break;
+      }
+      case 'BB': {
+        const { upper, middle, lower } = calcBollingerBands(candleData, 20, 2);
+        const [u, m, l] = series;
+        u.setData(upper.map(v => ({ time: v.time as Time, value: v.value })));
+        m.setData(middle.map(v => ({ time: v.time as Time, value: v.value })));
+        l.setData(lower.map(v => ({ time: v.time as Time, value: v.value })));
+        break;
+      }
+      case 'MACD': {
+        const { macd, signal, histogram } = calcMACD(candleData);
+        const [macdS, signalS, histS] = series;
+        macdS.setData(macd.map(v => ({ time: v.time as Time, value: v.value })));
+        signalS.setData(signal.map(v => ({ time: v.time as Time, value: v.value })));
+        histS.setData(histogram.map(v => ({
+          time: v.time as Time,
+          value: v.value,
+          color: v.value >= 0 ? '#22C55E' : '#EF4444',
+        })));
+        break;
+      }
+      case 'VOL': {
+        const values = calcVolumeProfile(candleData);
+        series.setData(values.map(v => ({
+          time: v.time as Time,
+          value: v.value,
+          color: v.value > 0 ? '#22C55E66' : '#EF444466',
+        })));
+        break;
+      }
+    }
+  }
+
+  useEffect(() => {
+    if (!candles.length || !chartApiRef.current) return;
+    for (const id of activeIndicators) {
+      updateIndicatorData(id, candles);
+    }
+    chartApiRef.current.timeScale().fitContent();
+  }, [candles]);
+
   // --- Indicator overlay helpers ---
   function addIndicatorToChart(
     id: string,
@@ -182,7 +267,7 @@ export default function ChartPage() {
     switch (id) {
       case 'SMA': {
         const values = calcSMA(candleData, 20);
-        const series = chart.addLineSeries({
+        const series = chart.addSeries(LineSeries, {
           color: CHART_INDICATOR_COLORS.sma,
           lineWidth: 1,
           lastValueVisible: true,
@@ -194,7 +279,7 @@ export default function ChartPage() {
       }
       case 'EMA': {
         const values = calcEMA(candleData, 20);
-        const series = chart.addLineSeries({
+        const series = chart.addSeries(LineSeries, {
           color: CHART_INDICATOR_COLORS.ema,
           lineWidth: 1,
           lastValueVisible: true,
@@ -206,7 +291,7 @@ export default function ChartPage() {
       }
       case 'RSI': {
         const values = calcRSI(candleData, 14);
-        const series = chart.addLineSeries({
+        const series = chart.addSeries(LineSeries, {
           color: CHART_INDICATOR_COLORS.rsi,
           lineWidth: 1,
           lastValueVisible: true,
@@ -224,15 +309,15 @@ export default function ChartPage() {
       case 'BB': {
         const { upper, middle, lower } = calcBollingerBands(candleData, 20, 2);
         const color = CHART_INDICATOR_COLORS.bollinger;
-        const upperSeries = chart.addLineSeries({
+        const upperSeries = chart.addSeries(LineSeries, {
           color, lineWidth: 1, lastValueVisible: false, priceLineVisible: false,
         });
         upperSeries.setData(upper.map(v => ({ time: v.time as Time, value: v.value })));
-        const middleSeries = chart.addLineSeries({
+        const middleSeries = chart.addSeries(LineSeries, {
           color: color + '99', lineWidth: 1, lastValueVisible: false, priceLineVisible: false,
         });
         middleSeries.setData(middle.map(v => ({ time: v.time as Time, value: v.value })));
-        const lowerSeries = chart.addLineSeries({
+        const lowerSeries = chart.addSeries(LineSeries, {
           color, lineWidth: 1, lastValueVisible: false, priceLineVisible: false,
         });
         lowerSeries.setData(lower.map(v => ({ time: v.time as Time, value: v.value })));
@@ -241,17 +326,17 @@ export default function ChartPage() {
       }
       case 'MACD': {
         const { macd, signal, histogram } = calcMACD(candleData);
-        const macdSeries = chart.addLineSeries({
+        const macdSeries = chart.addSeries(LineSeries, {
           color: CHART_INDICATOR_COLORS.macd, lineWidth: 1, lastValueVisible: true, priceLineVisible: false,
           priceScaleId: 'macd',
         });
         macdSeries.setData(macd.map(v => ({ time: v.time as Time, value: v.value })));
-        const signalSeries = chart.addLineSeries({
+        const signalSeries = chart.addSeries(LineSeries, {
           color: CHART_INDICATOR_COLORS.macdSignal, lineWidth: 1, lastValueVisible: true, priceLineVisible: false,
           priceScaleId: 'macd',
         });
         signalSeries.setData(signal.map(v => ({ time: v.time as Time, value: v.value })));
-        const histSeries = chart.addHistogramSeries({
+        const histSeries = chart.addSeries(HistogramSeries, {
           color: CHART_INDICATOR_COLORS.macdHistogram, priceFormat: { type: 'volume' },
           priceScaleId: 'macd',
         });
@@ -268,7 +353,7 @@ export default function ChartPage() {
       }
       case 'VOL': {
         const values = calcVolumeProfile(candleData);
-        const series = chart.addHistogramSeries({
+        const series = chart.addSeries(HistogramSeries, {
           priceFormat: { type: 'volume' },
           priceScaleId: 'volume',
         });
@@ -286,10 +371,6 @@ export default function ChartPage() {
     }
   }
 
-  // Store last candle for price info bar
-  const candles = data?.data ?? [];
-  const lastCandle = candles.length > 0 ? candles[candles.length - 1] : null;
-
   // WebSocket real-time aggregation
   const interval = rangeToInterval(range);
   useCandleAggregator(symbol || '', interval, seriesRef as React.RefObject<ISeriesApi<'Candlestick'> | null>);
@@ -297,8 +378,12 @@ export default function ChartPage() {
   // Handle chart init — store API refs for aggregator and future indicator/drawing use
   const handleChartInit = (api: ChartContainerAPI) => {
     chartApiRef.current = api.chart;
-    if (api.series.seriesType() === 'Candlestick') {
-      seriesRef.current = api.series as ISeriesApi<'Candlestick'>;
+    seriesRef.current = api.series;
+    // Re-create any active indicators on the new chart instance
+    for (const id of activeIndicators) {
+      if (!indicatorSeriesRef.current[id] && candles.length > 0) {
+        addIndicatorToChart(id, candles, api.chart, indicatorSeriesRef.current);
+      }
     }
   };
 
@@ -335,7 +420,7 @@ export default function ChartPage() {
               className={cn(
                 'px-3 py-1 text-sm font-medium rounded-md transition-colors duration-150 cursor-pointer',
                 chartType === type
-                  ? 'bg-accent-blue text-white shadow-sm'
+                  ? 'bg-info text-white shadow-sm'
                   : 'text-secondary hover:text-primary hover:bg-surface-2/50'
               )}
             >
@@ -343,6 +428,17 @@ export default function ChartPage() {
             </button>
           ))}
         </div>
+      </div>
+
+      {/* Signals toggle */}
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => setSignalsOpen(true)}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md border border-border bg-surface-1 hover:bg-surface-2 transition-colors duration-150 cursor-pointer"
+        >
+          <Activity className="h-4 w-4" />
+          Signals
+        </button>
       </div>
 
       {/* Indicator toolbar per UI-SPEC layout */}
@@ -354,6 +450,14 @@ export default function ChartPage() {
         {activeIndicators.map((id) => (
           <IndicatorChip key={id} id={id} onRemove={toggleIndicator} />
         ))}
+        {activeIndicators.length > 0 && (
+          <button
+            onClick={clearAllIndicators}
+            className="px-2 py-0.5 text-xs font-medium text-secondary hover:text-primary hover:bg-surface-2/50 rounded-md transition-colors cursor-pointer"
+          >
+            Clear All
+          </button>
+        )}
       </div>
 
       {/* Drawing toolbar — right-aligned above chart */}
@@ -364,15 +468,17 @@ export default function ChartPage() {
           onUndo={handleUndo}
           onRedo={handleRedo}
           onDeleteSelected={handleDeleteSelected}
+          onDeleteAll={handleDeleteAll}
           canUndo={canUndo}
           canRedo={canRedo}
           hasSelection={selectedId !== null}
+          hasDrawings={drawings.length > 0}
         />
       </div>
 
       {/* Chart area per UI-SPEC states */}
       <div ref={chartContainerRef} className="bg-surface-1 border border-border rounded-lg overflow-hidden relative">
-        {isPending && <ChartSkeleton />}
+        {isPending && candles.length === 0 && <ChartSkeleton />}
 
         {isError && (
           <div className="p-4">
@@ -381,6 +487,29 @@ export default function ChartPage() {
               onRetry={() => refetch()}
             />
           </div>
+        )}
+
+        {!isError && candles.length > 0 && (
+          <>
+            <ChartContainer
+              data={candles}
+              chartType={chartType}
+              onInit={handleChartInit}
+            />
+            {chartApiRef.current && seriesRef.current && chartSize.width > 0 && (
+              <DrawingCanvas
+                chartApi={chartApiRef.current}
+                seriesApi={seriesRef.current}
+                activeTool={activeTool}
+                drawings={drawings}
+                onDrawingsChange={handleDrawingsChange}
+                selectedId={selectedId}
+                onSelectDrawing={setSelectedId}
+                width={chartSize.width}
+                height={chartSize.height || 500}
+              />
+            )}
+          </>
         )}
 
         {!isPending && !isError && candles.length === 0 && (
@@ -398,29 +527,10 @@ export default function ChartPage() {
             </p>
           </div>
         )}
-
-        {!isPending && !isError && candles.length > 0 && (
-          <>
-            <ChartContainer
-              data={candles}
-              chartType={chartType}
-              onInit={handleChartInit}
-            />
-            {chartApiRef.current && chartSize.width > 0 && (
-              <DrawingCanvas
-                chartApi={chartApiRef.current}
-                activeTool={activeTool}
-                drawings={drawings}
-                onDrawingsChange={handleDrawingsChange}
-                selectedId={selectedId}
-                onSelectDrawing={setSelectedId}
-                width={chartSize.width}
-                height={chartSize.height || 500}
-              />
-            )}
-          </>
-        )}
       </div>
+
+      {/* Signals sidebar */}
+      <SignalSidebar symbol={symbol || ''} open={signalsOpen} onOpenChange={setSignalsOpen} />
 
       {/* Price info bar */}
       <PriceInfoBar

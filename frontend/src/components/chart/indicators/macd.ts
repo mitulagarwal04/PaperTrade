@@ -46,7 +46,6 @@ export function calcMACD(
 
   // Histogram = MACD line - Signal line (aligned)
   const histogram: TimeIndicatorValue[] = [];
-  const signalStartTime = signalLine.length > 0 ? signalLine[0].time : 0;
   for (let i = 0; i < macdLine.length; i++) {
     const signal = signalLine.find(s => s.time === macdLine[i].time);
     if (signal) {

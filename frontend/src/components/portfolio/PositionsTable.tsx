@@ -1,5 +1,4 @@
 import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
 import { usePositions } from "@/hooks/usePositions";
 import { usePriceStore } from "@/stores/priceStore";
 import { isPriceStale } from "@/lib/constants";
@@ -13,7 +12,6 @@ type SortField = "symbol" | "quantity" | "avg_cost_inr" | "current_price" | "mar
 type SortDir = "asc" | "desc";
 
 export function PositionsTable() {
-  const navigate = useNavigate();
   const { data: positions, isPending, isError, error, refetch } = usePositions();
   const livePrices = usePriceStore((state) => state.prices);
   const [sortField, setSortField] = useState<SortField>("market_value_inr");
@@ -87,9 +85,8 @@ export function PositionsTable() {
   if (!positions || positions.length === 0) {
     return (
       <EmptyState
-        heading="No positions yet"
-        body="Start trading to see your portfolio here. Your 100,000 INR starting capital is ready."
-        action={{ label: "Place your first trade", onClick: () => navigate("/orders") }}
+        heading="No positions"
+        body="Closed positions appear in your trade history."
       />
     );
   }

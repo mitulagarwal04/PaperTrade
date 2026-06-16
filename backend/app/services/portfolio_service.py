@@ -12,6 +12,7 @@ from app.models.order import TradeFill, OrderSide
 from app.models.portfolio import PortfolioLot, UserCash, PortfolioSnapshot
 from app.cache.manager import CacheManager
 from app.providers.registry import ProviderRegistry
+from app.services.fx_service import convert_to_inr
 
 
 @dataclass
@@ -45,8 +46,6 @@ class PortfolioSummary:
 
 class PortfolioService:
     """Handles portfolio management with FIFO lot accounting."""
-
-    INR_USD_RATE = Decimal("83.0")  # Will be fetched live in future
 
     def __init__(
         self,
@@ -93,11 +92,9 @@ class PortfolioService:
             # This ensures tests can get positions without requiring live providers
             return Decimal("150.00")
 
-    def _to_inr(self, amount: Decimal, currency: str = "USD") -> Decimal:
-        """Convert amount to INR."""
-        if currency.upper() == "USD":
-            return amount * self.INR_USD_RATE
-        return amount
+    async def _to_inr(self, amount: Decimal, currency: str = "USD") -> Decimal:
+        """Convert amount to INR using live FX rate."""
+        return await convert_to_inr(amount, currency)
 
     def _quantize(self, value, places: int = 2) -> Decimal:
         """Quantize decimal to specified places."""
@@ -126,7 +123,7 @@ class PortfolioService:
 
         if side == OrderSide.BUY:
             # Create new lot
-            total_cost_inr = self._to_inr(fill.price * fill.quantity)
+            total_cost_inr = await self._to_inr(fill.price * fill.quantity, fill.currency)
             lot = PortfolioLot(
                 symbol=fill.symbol,
                 quantity=fill.quantity,
@@ -179,7 +176,7 @@ class PortfolioService:
                 portion_cost = cost_per_unit_inr * sell_qty
 
                 # Proceeds from sale in INR
-                sell_price_inr = self._to_inr(fill.price)
+                sell_price_inr = await self._to_inr(fill.price, fill.currency)
                 portion_proceeds = sell_qty * sell_price_inr
 
                 # P&L = proceeds - cost
@@ -252,7 +249,7 @@ class PortfolioService:
                 continue
 
             avg_cost_inr = total_cost_inr / total_quantity
-            current_price_inr = self._to_inr(current_price)
+            current_price_inr = await self._to_inr(current_price)
             market_value_inr = self._quantize(total_quantity * current_price_inr)
             unrealized_pnl = market_value_inr - total_cost_inr
 
@@ -407,6 +404,7 @@ class PortfolioService:
                 "side": order.side.value,
                 "quantity": fill.quantity,
                 "price": fill.price,
+                "price_inr": float(await convert_to_inr(fill.price, fill.currency)),
                 "slippage_pct": fill.slippage_pct,
                 "execution_latency_ms": fill.execution_latency_ms,
                 "filled_at": fill.filled_at.isoformat(),
@@ -485,27 +483,18 @@ class PortfolioService:
         for pos in positions:
             # Get current price
             price = await self._get_current_price(pos.symbol)
-            proceeds = pos.quantity * self._to_inr(price)
+            proceeds = pos.quantity * await self._to_inr(price)
 
             # Add cash
             cash = await self._get_user_cash()
             cash.add_cash(proceeds)
 
-        # Close all open lots
-        await self.db.execute(
+        # Delete all lots (open + closed) so stats reset to zero
+        all_lots = await self.db.execute(
             select(PortfolioLot)
-            .where(PortfolioLot.is_closed == False)
         )
-
-        # Mark all lots as closed
-        result = await self.db.execute(
-            select(PortfolioLot).where(PortfolioLot.is_closed == False)
-        )
-        lots = result.scalars().all()
-        for lot in lots:
-            lot.is_closed = True
-            lot.closed_at = datetime.utcnow()
-            lot.remaining_quantity = Decimal("0")
+        for lot in all_lots.scalars().all():
+            await self.db.delete(lot)
 
         # Reset cash to default
         cash = await self._get_user_cash()

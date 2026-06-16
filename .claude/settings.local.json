@@ -47,7 +47,9 @@
       "Bash(npm ci *)",
       "Bash(gsd-sdk query *)",
       "Bash(npx tsc *)",
-      "Bash(npx vitest *)"
+      "Bash(npx vitest *)",
+      "mcp__plugin_claude-mem_mcp-search__search",
+      "Skill(gsd-ui-phase)"
     ]
   }
 }

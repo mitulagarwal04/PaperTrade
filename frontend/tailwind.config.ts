@@ -23,10 +23,14 @@ const config: Config = {
         },
         muted: {
           DEFAULT: "#6B7280",
-          foreground: "#EDEEF0",
+          foreground: "#9CA3AF",
+        },
+        accent: {
+          DEFAULT: "#2563EB",
+          foreground: "#FFFFFF",
         },
         info: {
-          DEFAULT: "#3B82F6",
+          DEFAULT: "#2563EB",
           foreground: "#FFFFFF",
         },
         positive: {
@@ -40,9 +44,9 @@ const config: Config = {
           dim: "#7F1D1D",
         },
         warning: {
-          DEFAULT: "#F59E0B",
+          DEFAULT: "#FBBF24",
           foreground: "#000000",
-          dim: "#78350F",
+          dim: "#5B2E0A",
         },
         destructive: {
           DEFAULT: "#DC2626",
@@ -51,6 +55,16 @@ const config: Config = {
         border: {
           DEFAULT: "#2A2F3B",
           subtle: "#1F232E",
+        },
+        ring: "#2563EB",
+        input: "#2A2F3B",
+        popover: {
+          DEFAULT: "#1A1E27",
+          foreground: "#EDEEF0",
+        },
+        card: {
+          DEFAULT: "#13161C",
+          foreground: "#EDEEF0",
         },
       },
       fontFamily: {

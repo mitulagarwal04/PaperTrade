@@ -4,6 +4,7 @@ import {
   Wallet,
   ArrowUpDown,
   BarChart3,
+  Activity,
   Settings,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,7 @@ const tabItems = [
   { path: "/portfolio", label: "Portfolio", icon: Wallet },
   { path: "/orders", label: "Orders", icon: ArrowUpDown },
   { path: "/assets", label: "Assets", icon: BarChart3 },
+  { path: "/signals", label: "Signals", icon: Activity },
   { path: "/settings", label: "Settings", icon: Settings },
 ];
 
@@ -46,7 +48,7 @@ export default function BottomTabBar() {
                 "flex-1 flex flex-col items-center justify-center gap-0.5 cursor-pointer",
                 "transition-colors duration-150",
                 "focus-visible:ring-2 ring-info/60 ring-offset-2 ring-offset-background",
-                active ? "text-info" : "text-muted"
+                active ? "text-info" : "text-muted hover:text-primary"
               )}
               aria-label={item.label}
             >

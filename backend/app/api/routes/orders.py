@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.deps import get_db
 from app.models.order import Order, OrderSide, OrderStatus, OrderType, TradeFill
 from app.services.order_service import OrderService
+from app.services.fx_service import convert_to_inr
 
 router = APIRouter(prefix="/orders", tags=["orders"])
 
@@ -35,6 +36,7 @@ class FillResponse(BaseModel):
     id: int
     quantity: Decimal
     price: Decimal
+    price_inr: Decimal
     currency: str
     slippage_pct: Decimal
     execution_latency_ms: int
@@ -79,22 +81,22 @@ class OpenOrdersResponse(BaseModel):
     count: int
 
 
-def to_order_response(order: Order, include_fills: bool = True) -> OrderResponse:
+async def to_order_response(order: Order, include_fills: bool = True) -> OrderResponse:
     """Convert Order model to response schema."""
     fills = []
     if include_fills and hasattr(order, "fills"):
-        fills = [
-            FillResponse(
+        for f in order.fills:
+            price_inr = await convert_to_inr(f.price, f.currency)
+            fills.append(FillResponse(
                 id=f.id,
                 quantity=f.quantity,
                 price=f.price,
+                price_inr=price_inr,
                 currency=f.currency,
                 slippage_pct=f.slippage_pct,
                 execution_latency_ms=f.execution_latency_ms,
                 filled_at=f.filled_at,
-            )
-            for f in order.fills
-        ]
+            ))
 
     return OrderResponse(
         id=order.id,
@@ -149,7 +151,7 @@ async def place_order(
             detail=str(e),
         )
 
-    return to_order_response(order)
+    return await to_order_response(order)
 
 
 @router.get(
@@ -168,7 +170,7 @@ async def list_orders(
     """
     service = OrderService(session)
     orders = await service.list_orders(status=status, limit=limit)
-    return [to_order_response(o) for o in orders]
+    return [await to_order_response(o) for o in orders]
 
 
 @router.get(
@@ -183,7 +185,7 @@ async def get_open_orders(
     service = OrderService(session)
     orders = await service.get_open_orders()
     return OpenOrdersResponse(
-        orders=[to_order_response(o) for o in orders],
+        orders=[await to_order_response(o) for o in orders],
         count=len(orders),
     )
 

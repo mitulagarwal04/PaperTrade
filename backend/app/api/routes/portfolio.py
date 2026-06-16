@@ -36,6 +36,7 @@ class TradeHistoryItem(BaseModel):
     side: str
     quantity: Decimal
     price: Decimal
+    price_inr: Decimal
     slippage_pct: Decimal
     execution_latency_ms: int
     filled_at: datetime

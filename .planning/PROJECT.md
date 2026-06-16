@@ -12,20 +12,25 @@ Realistic trading simulation with accurate real-time prices and AI guidance. Mus
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] Multi-asset real-time market data (stocks, crypto) — *Phase 1: Data Infrastructure*
+- [x] Real-time price WebSocket streaming — *Phase 1: Data Infrastructure*
+- [x] Provider failover (Yahoo Finance → CoinGecko) — *Phase 1: Data Infrastructure*
+- [x] Stale-while-revalidate caching — *Phase 1: Data Infrastructure*
+- [x] INR base currency with live exchange rate conversion — *Phase 1: Data Infrastructure*
+- [x] Order placement: market, limit, stop loss, take profit — *Phase 2: Trading & Portfolio*
+- [x] Portfolio view: holdings, cash balance, P&L, trade history — *Phase 2: Trading & Portfolio*
+- [x] Portfolio reset capability — *Phase 2: Trading & Portfolio*
+- [x] Interactive price charts with technical indicators — *Phase 3: Charts*
+- [x] Drawing tools (trendlines, annotations) — *Phase 3: Charts*
+- [x] External signals: news sentiment, social media (X/Twitter, Reddit), SEC/insider trades — *Phase 4: External Signals*
 
 ### Active
 
-- [ ] Multi-asset real-time market data (stocks, crypto, gold/silver, sports prediction markets)
-- [ ] Interactive price charts with technical indicators
-- [ ] Order placement: market, limit, stop loss, take profit
-- [ ] Portfolio view: holdings, cash balance, P&L, trade history
-- [ ] AI buy/sell recommendations with explanations
-- [ ] Non-intrusive advisory UI (sidebar/hover icons)
-- [ ] Screener page listing assets with key metrics
-- [ ] External signals: news sentiment, social media (X/Twitter, Reddit), SEC/insider trades (free sources only)
-- [ ] INR base currency with live exchange rate conversion
-- [ ] Portfolio reset capability
+- [ ] AI buy/sell recommendations with explanations — *Phase 5: AI Advisor*
+- [ ] Non-intrusive advisory UI (sidebar/hover icons) — *Phase 5: AI Advisor*
+- [ ] Screener page listing assets with key metrics — *(future)*
+- [ ] Support for commodities (gold, silver) — *(future)*
+- [ ] Support for sports/prediction markets — *(future)*
 
 ### Out of Scope
 
@@ -38,7 +43,7 @@ Realistic trading simulation with accurate real-time prices and AI guidance. Mus
 
 ## Context
 
-User is developing an automated trading bot for real markets. PaperTrade is the testing ground. Must simulate real market behavior: pricing, latency, order execution. Stack: Python backend, PostgreSQL database, frontend flexible (React/Vue/Svelte). All data from free public APIs (yfinance, CoinGecko, etc.). Real-time target latency: seconds. Starting bankroll 100K INR.
+User is developing an automated trading bot for real markets. PaperTrade is the testing ground. Must simulate real market behavior: pricing, latency, order execution. Stack: Python backend (FastAPI + PostgreSQL), React/TypeScript frontend (Vite + TailwindCSS). All data from free public APIs (yfinance, CoinGecko, NewsAPI, SEC EDGAR, Reddit). Real-time target latency: seconds. Starting bankroll 100K INR.
 
 ## Constraints
 
@@ -54,15 +59,17 @@ User is developing an automated trading bot for real markets. PaperTrade is the 
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Free APIs first | Validate concept before spending | Pending |
-| Backend in Python | User preference, good for AI/ML | Pending |
-| DB: PostgreSQL | Relational data, user preference | Pending |
-| Single-user v1 | Simplicity, faster build | Pending |
-| Advisory panel UI | Non-cluttered guidance | Pending |
-| All asset classes | Comprehensive coverage | Pending |
-| Polymarket preference | Arbitrage focus | Pending |
-| SEC/insider data | Include if free APIs exist | Pending |
-| INR base currency | User location | Pending |
+| Free APIs first | Validate concept before spending | Done |
+| Backend in Python | User preference, good for AI/ML | Done |
+| DB: PostgreSQL | Relational data, user preference | Done |
+| Frontend: React/TypeScript | Type safety for financial calc, charting ecosystem | Done |
+| Single-user v1 | Simplicity, faster build | Done |
+| Advisory panel UI | Non-cluttered guidance | Phase 5 |
+| INR base currency | User location | Done — Phase 1 |
+| SEC/insider data | Include if free APIs exist | Done — Phase 4 |
+| Chart: lightweight-charts | Canvas perf, trading-specific features | Done — Phase 3 |
+| Technical indicators | SMA, EMA, RSI, MACD, BB, Volume | Done — Phase 3 |
+| Drawing tools | Trendline, horizontal/vertical, ray, text | Done — Phase 3 |
 
 ## Evolution
 
@@ -83,4 +90,4 @@ This document evolves at phase transitions and milestone boundaries.
 
 ---
 
-*Last updated: 2026-04-12 after initialization*
+*Last updated: 2026-06-17 after Phase 4 completion and bug-fix pass*

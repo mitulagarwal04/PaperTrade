@@ -1,9 +1,16 @@
 """PaperTrade API main application."""
 import asyncio
+import logging
+from decimal import Decimal
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
 
 from app.config import get_settings
 from app.database import init_db
@@ -11,10 +18,12 @@ from app.api.routes.prices import router as prices_router
 from app.api.routes.orders import router as orders_router
 from app.api.routes.portfolio import router as portfolio_router
 from app.api.routes.charts import router as charts_router
+from app.api.routes.signals import router as signals_router
 from app.websocket.manager import ConnectionManager
 from app.cache.manager import CacheManager
 from app.providers.registry import ProviderRegistry
 from app.tasks.order_monitor import get_order_monitor, reset_order_monitor
+from app.services.fx_service import convert_to_inr
 
 ws_manager = ConnectionManager()
 
@@ -36,17 +45,19 @@ async def broadcast_prices(app: FastAPI):
                     try:
                         price = await registry.fetch_price(symbol)
                         await cache.set(symbol, price)
+                        price_inr = await convert_to_inr(Decimal(str(price.price)), price.currency)
                         prices[symbol] = {
-                            "price": price.price,
-                            "currency": price.currency,
+                            "price": float(price_inr),
+                            "currency": "INR",
                             "source": price.source,
                         }
                     except Exception:
                         cached = await cache.get(symbol)
                         if cached:
+                            price_inr = await convert_to_inr(Decimal(str(cached.price)), cached.currency)
                             prices[symbol] = {
-                                "price": cached.price,
-                                "currency": cached.currency,
+                                "price": float(price_inr),
+                                "currency": "INR",
                                 "source": cached.source,
                                 "is_stale": True,
                             }
@@ -157,6 +168,7 @@ def create_app() -> FastAPI:
     app.include_router(orders_router, prefix="/api/v1")
     app.include_router(portfolio_router, prefix="/api/v1")
     app.include_router(charts_router, prefix="/api/v1")
+    app.include_router(signals_router, prefix="/api/v1")
 
     @app.get("/")
     async def root():

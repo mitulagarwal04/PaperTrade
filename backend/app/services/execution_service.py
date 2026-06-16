@@ -12,9 +12,6 @@ from app.providers.schemas import AssetPrice
 class ExecutionService:
     """Handles order execution with simulated market conditions."""
 
-    # INR to USD exchange rate (will be fetched live in future)
-    INR_USD_RATE = Decimal("83.0")
-
     def __init__(
         self,
         provider_registry: Optional[ProviderRegistry] = None,

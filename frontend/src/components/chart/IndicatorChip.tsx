@@ -11,7 +11,8 @@ interface IndicatorChipProps {
 
 export function IndicatorChip({ id, onRemove }: IndicatorChipProps) {
   const def = INDICATOR_DEFS.find(d => d.id === id);
-  const color = CHART_INDICATOR_COLORS[id.toLowerCase() as keyof typeof CHART_INDICATOR_COLORS] || '#6B7280';
+  const colorKey = ({ SMA: 'sma', EMA: 'ema', RSI: 'rsi', MACD: 'macd', BB: 'bollinger' } as Record<string, string>)[id] || '';
+  const color = CHART_INDICATOR_COLORS[colorKey as keyof typeof CHART_INDICATOR_COLORS] || '#6B7280';
 
   return (
     <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-surface-2 border border-border">
@@ -19,7 +20,7 @@ export function IndicatorChip({ id, onRemove }: IndicatorChipProps) {
       {def?.label || id}
       <button
         onClick={() => onRemove(id)}
-        className="ml-0.5 text-muted hover:text-primary transition-colors cursor-pointer"
+        className="ml-0.5 text-muted hover:text-primary transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-info/60 rounded-sm"
         aria-label={`Remove ${def?.label || id}`}
       >
         <X className="h-3 w-3" />

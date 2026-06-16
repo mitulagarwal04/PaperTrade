@@ -6,11 +6,11 @@
 
 ## Phases
 
-- [ ] **Phase 1: Data Infrastructure** - Reliable real-time multi-asset market data with caching and fault tolerance.
+- [x] **Phase 1: Data Infrastructure** - Reliable real-time multi-asset market data with caching and fault tolerance.
 - [x] **Phase 2: Trading & Portfolio** - Order placement, management, and portfolio tracking.
 - [x] **Phase 2.5: Frontend Application** - Full frontend shell: design system, layout, portfolio view, order management, asset prices, WebSocket real-time integration.
 - [x] **Phase 3: Charts & Technical Analysis** - Interactive charts with indicators and drawing tools.
-- [ ] **Phase 4: External Signals** - Integration of news, social media, and insider data.
+- [x] **Phase 4: External Signals** - Integration of news, social media, and insider data.
 - [ ] **Phase 5: AI Advisor** - AI recommendations with explanations and confidence.
 
 ## Phase Details
@@ -76,11 +76,16 @@ Plans:
 **Depends on**: Phase 1
 **Requirements**: DATA-01, DATA-02, DATA-03
 **Success Criteria** (what must be TRUE):
-  1. User can view recent news headlines and an aggregated sentiment score (positive/negative/neutral) for any asset.
-  2. User can see social media sentiment trends (from X/Twitter and Reddit) for assets, updated regularly.
-  3. User can access a list of recent insider trading activities and SEC filings for stocks.
-**Plans**: TBD
-**UI hint**: yes
+   1. User can view recent news headlines and an aggregated sentiment score (positive/negative/neutral) for any asset.
+   2. User can see social media sentiment trends (from X/Twitter and Reddit) for assets, updated regularly.
+   3. User can access a list of recent insider trading activities and SEC filings for stocks.
+**Plans**: 4 plans in 4 waves
+
+Plans:
+- [x] 04-01-PLAN.md -- DB schema: AssetSignal, SentimentScore, InsiderTrade SQLAlchemy models
+- [x] 04-02-PLAN.md -- VADER sentiment, news fetcher (NewsAPI + RSS), FastAPI /signals routes
+- [x] 04-03-PLAN.md -- Reddit/Twitter/SEC fetchers, signal cache, sync tasks
+- [x] 04-04-PLAN.md -- Frontend: SentimentGauge, SignalSidebar, SignalsPage
 
 ### Phase 5: AI Advisor
 **Goal**: Users receive AI-generated buy/sell recommendations with explanations and confidence levels.
@@ -98,9 +103,9 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data Infrastructure | 0/0 | Not started | - |
+| 1. Data Infrastructure | 0/0 | Complete | - |
 | 2. Trading & Portfolio | 0/0 | Complete | - |
 | 2.5. Frontend Application | 6/6 | Complete | 2026-05-01 |
 | 3. Charts & Technical Analysis | 5/5 | Complete | 2026-05-05 |
-| 4. External Signals | 0/0 | Not started | - |
+| 4. External Signals | 4/4 | Complete | 2026-06-16 |
 | 5. AI Advisor | 0/0 | Not started | - |

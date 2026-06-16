@@ -1,7 +1,10 @@
+import logging
 from typing import List
 
 from app.providers.base import BaseProvider, ProviderError
 from app.providers.schemas import AssetPrice
+
+logger = logging.getLogger(__name__)
 
 
 class ProviderRegistry:
@@ -32,13 +35,17 @@ class ProviderRegistry:
 
         for provider in self.providers:
             if not await provider.health_check():
+                logger.warning(f"Provider {provider.name} unhealthy, skipping for {symbol}")
                 continue
 
             try:
+                logger.info(f"Fetching {symbol} from {provider.name}")
                 price = await provider.fetch_price(symbol)
+                logger.info(f"Successfully fetched {symbol} from {provider.name}")
                 return price
             except ProviderError as e:
                 last_error = e
+                logger.warning(f"Provider {provider.name} failed for {symbol}: {e}")
                 continue
 
         raise ProviderError(

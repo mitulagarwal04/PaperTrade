@@ -53,11 +53,11 @@ export const SignalsPage: React.FC = () => {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Enter ticker symbol (e.g. AAPL)"
-          className="flex-1 px-3 py-2 rounded-md border border-border bg-surface-1 text-sm focus:outline-none focus:ring-2 ring-info/60"
+          className="flex-1 px-3 py-2 rounded-md border border-border bg-surface-1 text-sm focus:outline-none focus:ring-2 focus:ring-info/60"
         />
         <button
           type="submit"
-          className="px-4 py-2 rounded-md bg-accent-blue text-white text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer"
+          className="px-4 py-2 rounded-md bg-info text-white text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer"
         >
           Search
         </button>

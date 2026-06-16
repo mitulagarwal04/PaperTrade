@@ -1,9 +1,10 @@
 ================================================================================
-                    PaperTrade - Complete Manual Testing Guide
+                   PaperTrade - Complete Manual Testing Guide
+                  Phases 1-4: Prices, Orders, Charts, Signals
 ================================================================================
 
-This guide walks you through EVERY feature built in Phase 1 and Phase 2,
-from environment setup to placing orders and verifying portfolio tracking.
+This guide walks you through EVERY feature built in Phases 1 through 4,
+from environment setup to testing charts, drawing tools, and AI signals.
 
 ================================================================================
 SECTION 1: ENVIRONMENT SETUP
@@ -14,7 +15,7 @@ Step 1.1: Navigate to Project
     cd /home/pichuu/Desktop/PaperTrade
 
 Step 1.2: Create Python Environment (if needed)
-----------------------------------------------
+------------------------------------------------
     # Check Python version (need 3.11+)
     python3 --version -- should be 3.12 not <3.13
 
@@ -22,21 +23,35 @@ Step 1.2: Create Python Environment (if needed)
     python3.12 -m venv venv
     source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-Step 1.3: Install Dependencies
--------------------------------
+Step 1.3: Install Backend Dependencies
+----------------------------------------
     cd backend
     pip install -r requirements.txt
 
-Step 1.4: Create Environment File
-----------------------------------
+Step 1.4: Install Frontend Dependencies
+-----------------------------------------
+    cd /home/pichuu/Desktop/PaperTrade/frontend
+    npm install
+
+Step 1.5: Create Backend Environment File
+-------------------------------------------
+    cd /home/pichuu/Desktop/PaperTrade/backend
     cat > .env << 'EOF'
     DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/papertrade
     CACHE_TTL_SECONDS=10
     LOG_LEVEL=INFO
     EOF
 
-Step 1.5: Verify Environment File
-----------------------------------
+    NOTE: For Phase 4 (Signals), you may also add:
+    NEWSAPI_KEY=your_newsapi_key_here
+    BEARER_TOKEN=your_twitter_bearer_token_here
+
+    If NEWSAPI_KEY is not set, news signals will use Yahoo Finance RSS
+    as a fallback. If BEARER_TOKEN is not set, Twitter signals will be
+    silently skipped (no error, just empty results).
+
+Step 1.6: Verify Environment File
+-----------------------------------
     cat .env
 
 ================================================================================
@@ -53,33 +68,43 @@ Step 2.1: Start PostgreSQL
     # OR on some systems:
     sudo service postgresql start
 
-    Step 2.2: Create Database and User
-    -------------------------------------
-        sudo -u postgres psql << 'EOF'
-        CREATE DATABASE papertrade;
-        CREATE USER postgres WITH PASSWORD 'postgres';
-        GRANT ALL PRIVILEGES ON DATABASE papertrade TO postgres;
-        ALTER USER postgres WITH SUPERUSER;
-        \q
-        EOF
+Step 2.2: Create Database and User
+------------------------------------
+    sudo -u postgres psql << 'EOF'
+    CREATE DATABASE papertrade;
+    CREATE USER postgres WITH PASSWORD 'postgres';
+    GRANT ALL PRIVILEGES ON DATABASE papertrade TO postgres;
+    ALTER USER postgres WITH SUPERUSER;
+    \q
+    EOF
 
-    Step 2.3: Verify Database Connection
----------------------------------------
+Step 2.3: Verify Database Connection
+-------------------------------------
     sudo -u postgres psql papertrade -c "\dt"
     # Should show "Did not find any relations" (tables created by app)
 
 ================================================================================
-SECTION 3: START BACKEND SERVER
+SECTION 3: START SERVERS
 ================================================================================
 
-Step 3.1: Start the Server
----------------------------
+Step 3.1: Start the Backend Server
+------------------------------------
     cd /home/pichuu/Desktop/PaperTrade/backend
+    source ../venv/bin/activate
     uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
     # Keep this terminal open - you'll see all logs here
 
-Step 3.2: Open FastAPI Auto-Docs (Browser Tab 1)
+Step 3.2: Start the Frontend Dev Server
+-----------------------------------------
+    cd /home/pichuu/Desktop/PaperTrade/frontend
+    npm run dev
+
+    # This starts Vite on http://localhost:5173
+    # API requests are proxied to localhost:8000 automatically
+    # WebSocket connections are proxied to ws://localhost:8000
+
+Step 3.3: Open FastAPI Auto-Docs (Browser Tab 1)
 -------------------------------------------------
     Open URL: http://localhost:8000/docs
 
@@ -88,12 +113,21 @@ Step 3.2: Open FastAPI Auto-Docs (Browser Tab 1)
     - Test endpoints directly
     - View request/response schemas
 
-Step 3.3: Verify Health (Browser Tab 2 or Terminal)
---------------------------------------------------
+Step 3.4: Open Frontend (Browser Tab 2)
+-----------------------------------------
+    Open URL: http://localhost:5173
+
+    You should see the PaperTrade dashboard with:
+    - Sidebar navigation (desktop) or bottom tab bar (mobile)
+    - Live price widgets
+    - Portfolio summary
+
+Step 3.5: Verify Health (Browser Tab or Terminal)
+----------------------------------------------------
     curl http://localhost:8000/api/v1/health
 
     Expected Response:
-    {"status":"healthy","timestamp":"2026-04-27T...","version":"1.0.0"}
+    {"status":"healthy","timestamp":"2026-...","version":"1.0.0"}
 
 ================================================================================
 SECTION 4: PHASE 1 - DATA INFRASTRUCTURE TESTING
@@ -117,44 +151,83 @@ These features were built in Phase 1. Test each one:
       "currency": "USD",
       "is_stale": false,
       "source": "yfinance",
-      "timestamp": "2026-04-27T..."
+      "timestamp": "2026-..."
     }
 
     Check Logs: Look for provider selection and cache hits/misses
 
 4.2: Price Provider - Crypto
------------------------------
+------------------------------
     Try symbol: "BTC-USD"
 
     Check: Currency should be USD, source might be coingecko
 
-4.3: List Supported Assets
---------------------------
+4.3: Price Provider - Other Stocks
+------------------------------------
+    Try: MSFT, GOOGL, TSLA, ETH-USD
+
+    Each should return a valid price object
+
+4.4: List Supported Assets
+---------------------------
     In FastAPI Docs:
     GET /api/v1/assets
 
     Expected: List of supported symbols with asset types
 
-4.4: Provider Fallback Test
+4.5: Provider Fallback Test
 ----------------------------
     Watch logs while requesting prices for different assets.
     If Yahoo Finance fails, should fallback to CoinGecko automatically.
 
-4.5: Caching Test
------------------
+4.6: Caching Test
+------------------
     Request same symbol twice quickly:
     1. First request: Should hit Yahoo Finance (slow)
     2. Second request (within 10s): Should return from cache (instant)
 
     Check logs for "Cache miss" vs "Cache hit"
 
-4.6: Stale Data Test
---------------------
+4.7: Stale Data Test
+---------------------
     Stop internet temporarily (or wait for cache expiry + provider failure)
     Request should still return with is_stale=true
 
+4.8: WebSocket Price Streaming
+-------------------------------
+    Open browser at http://localhost:5173
+    Navigate to Dashboard
+
+    Watch the price widgets - they should update every ~5 seconds
+    via WebSocket. Check browser DevTools > Network > WS tab for
+    the active WebSocket connection.
+
+    Alternative: Use wscat
+    npm install -g wscat
+    wscat -c "ws://localhost:8000/ws/prices"
+
+    You should receive price updates every 5 seconds.
+
+    For Python:
+    python3 << 'EOF'
+    import asyncio
+    import websockets
+
+    async def test_ws():
+        async with websockets.connect("ws://localhost:8000/ws/prices") as ws:
+            await ws.send("ping")
+            response = await ws.recv()
+            print(f"Response: {response}")  # Expected: "pong"
+            print("Connected. Waiting for price broadcasts...")
+            for i in range(3):
+                msg = await asyncio.wait_for(ws.recv(), timeout=10)
+                print(f"Price update: {msg}")
+
+    asyncio.run(test_ws())
+    EOF
+
 ================================================================================
-SECTION 5: PHASE 2 - ORDER MANAGEMENT TESTING
+SECTION 5: PHASE 2 - ORDER MANAGEMENT & PORTFOLIO TESTING
 ================================================================================
 
 5.1: Check Initial State (Empty Portfolio)
@@ -205,13 +278,13 @@ SECTION 5: PHASE 2 - ORDER MANAGEMENT TESTING
     - Portfolio lot created
 
 5.3: Verify Cash Reduced
--------------------------
+--------------------------
     GET /api/v1/portfolio
 
     Check: cash_inr should be ~100000 - (5 * price * 83 conversion)
 
 5.4: Verify Position Created
------------------------------
+------------------------------
     GET /api/v1/portfolio/positions
 
     Expected:
@@ -228,14 +301,22 @@ SECTION 5: PHASE 2 - ORDER MANAGEMENT TESTING
       ]
     }
 
-5.5: Check Trade History
--------------------------
+5.5: Verify via Frontend
+--------------------------
+    Open http://localhost:5173/portfolio
+    You should see:
+    - Cash balance reduced
+    - AAPL position listed with correct quantity and value
+    - Unrealized P&L
+
+5.6: Check Trade History
+--------------------------
     GET /api/v1/portfolio/trades
 
     Expected: List showing the fill with slippage % and latency_ms
 
-5.6: Place Second Buy Order (Same Symbol)
-------------------------------------------
+5.7: Place Second Buy Order (Same Symbol)
+-------------------------------------------
     POST /api/v1/orders
     {
       "symbol": "AAPL",
@@ -246,15 +327,15 @@ SECTION 5: PHASE 2 - ORDER MANAGEMENT TESTING
 
     This creates a SECOND lot (FIFO tracking)
 
-5.7: Verify Multiple Lots
---------------------------
+5.8: Verify Multiple Lots
+---------------------------
     Check database directly:
     sudo -u postgres psql papertrade -c "SELECT symbol, quantity, remaining_quantity, is_closed FROM portfolio_lots;"
 
     Should show 2 rows for AAPL
 
-5.8: Place Market Sell Order (FIFO Test)
------------------------------------------
+5.9: Place Market Sell Order (FIFO Test)
+------------------------------------------
     POST /api/v1/orders
     {
       "symbol": "AAPL",
@@ -267,8 +348,8 @@ SECTION 5: PHASE 2 - ORDER MANAGEMENT TESTING
 
     Expected: First lot partially consumed, second lot untouched
 
-5.9: Verify FIFO Consumption
------------------------------
+5.10: Verify FIFO Consumption
+-------------------------------
     GET /api/v1/portfolio/positions
 
     Check: Total AAPL quantity should be 4 (5 + 3 - 4)
@@ -279,8 +360,8 @@ SECTION 5: PHASE 2 - ORDER MANAGEMENT TESTING
     sudo -u postgres psql papertrade -c "SELECT * FROM portfolio_lots;"
     # First lot should show remaining_quantity < original
 
-5.10: Place Limit Order (Stays Open)
--------------------------------------
+5.11: Place Limit Order (Stays Open)
+--------------------------------------
     POST /api/v1/orders
     {
       "symbol": "AAPL",
@@ -292,23 +373,23 @@ SECTION 5: PHASE 2 - ORDER MANAGEMENT TESTING
 
     Expected: Status = "OPEN" (price 100 is below market ~198)
 
-5.11: List Orders with Filter
-------------------------------
+5.12: List Orders with Filter
+-------------------------------
     GET /api/v1/orders?status=OPEN
     GET /api/v1/orders?status=FILLED
     GET /api/v1/orders?status=CANCELLED
     GET /api/v1/orders?status=ALL
 
-5.12: Cancel Open Order
-------------------------
+5.13: Cancel Open Order
+--------------------------
     POST /api/v1/orders/{id}/cancel
 
     Use the ID from the limit order above.
 
     Expected: Status changes to CANCELLED, cash released
 
-5.13: Place Limit Order That Executes Immediately
---------------------------------------------------
+5.14: Place Limit Order That Executes Immediately
+---------------------------------------------------
     POST /api/v1/orders
     {
       "symbol": "AAPL",
@@ -349,7 +430,7 @@ SECTION 6: ERROR HANDLING TESTS
     Expected: 400 error - no position to sell
 
 6.3: Sell More Than Owned
---------------------------
+---------------------------
     Try to sell more AAPL than you have
 
     Expected: Error about insufficient quantity
@@ -383,7 +464,7 @@ SECTION 7: CRYPTO TESTING
     Check: Uses CoinGecko provider, BTC added to positions
 
 7.2: Crypto in Portfolio
--------------------------
+--------------------------
     GET /api/v1/portfolio/positions
 
     Should show both AAPL and BTC-USD
@@ -406,7 +487,7 @@ SECTION 8: PORTFOLIO RESET FEATURE
     - All active lots closed
 
 8.2: Verify Reset
-------------------
+-------------------
     GET /api/v1/portfolio
 
     Check: cash_inr = 100000, positions empty
@@ -415,22 +496,512 @@ SECTION 8: PORTFOLIO RESET FEATURE
 
     Check: empty array
 
-8.3: Check Portfolio Snapshots (Archived State)
+8.3: Verify via Frontend
+--------------------------
+    Open http://localhost:5173/portfolio
+    Portfolio should show starting cash with no positions
+
+8.4: Check Portfolio Snapshots (Archived State)
 -------------------------------------------------
     sudo -u postgres psql papertrade -c "SELECT * FROM portfolio_snapshots;"
 
     Should show your previous state snapshot with cash, positions, P&L at reset time.
 
 ================================================================================
-SECTION 9: DATABASE VERIFICATION
+SECTION 9: PHASE 3 - CHARTS & INDICATORS TESTING
+================================================================================
+
+9.1: Open Chart Page for a Stock
+-----------------------------------
+    In the frontend, navigate to:
+    http://localhost:5173/chart/AAPL
+
+    OR:
+    1. Go to http://localhost:5173/assets
+    2. Click on any asset (e.g., AAPL)
+
+    Expected:
+    - Chart loads with candlestick bars
+    - Title bar shows "AAPL" with live price
+    - Timeframe selector shows 7 buttons (1D, 5D, 1M, 3M, 6M, 1Y, 5Y)
+    - Chart type toggle shows Candlestick / Line
+    - Drawing toolbar with tool icons
+    - PriceInfoBar at bottom showing O/H/L/C/Vol
+
+9.2: Chart API Endpoint (Backend)
+-----------------------------------
+    In FastAPI Docs (/docs):
+    1. Find "GET /api/v1/charts/{symbol}"
+    2. Click "Try it out"
+    3. Enter symbol: "AAPL"
+    4. Enter range: "1mo" (valid: 1d, 5d, 1mo, 3mo, 6mo, 1y, 5y)
+    5. Click "Execute"
+
+    Expected Response:
+    {
+      "symbol": "AAPL",
+      "interval": "1h",
+      "data": [
+        {
+          "time": 1700000000,
+          "open": 185.0,
+          "high": 186.5,
+          "low": 184.8,
+          "close": 185.9,
+          "volume": 12345678
+        }
+      ]
+    }
+
+9.3: Test Different Timeframes
+-------------------------------
+    Click each timeframe button: 1D, 5D, 1M, 3M, 6M, 1Y, 5Y
+
+    Expected:
+    - 1D: 5-minute interval candles
+    - 5D: 15-minute interval candles
+    - 1M: 1-hour interval candles (DEFAULT)
+    - 3M: 1-day candles
+    - 6M: 1-day candles
+    - 1Y: 1-day candles
+    - 5Y: 1-week candles
+
+    Each should load new data and redraw the chart.
+
+9.4: Chart Type Toggle (Candlestick <-> Line)
+-----------------------------------------------
+    Click "Line" button in the chart type toggle.
+
+    Expected: Chart switches from candlestick bars to a single
+    blue line (close price connected).
+
+    Click "Candlestick" again. Should revert to OHLC bars.
+
+9.5: Technical Indicators - SMA (Simple Moving Average)
+--------------------------------------------------------
+    1. Click "Indicators" dropdown button
+    2. Check "MA (Simple)" checkbox
+    3. A blue line (SMA 20) should appear on the price chart
+    4. A blue indicator chip "SMA" should appear next to the dropdown
+    5. Click the X on the chip to remove it
+
+    Expected: Blue line overlaid on candlesticks, following the
+    average price trend with period 20.
+
+9.6: Technical Indicators - EMA (Exponential Moving Average)
+-------------------------------------------------------------
+    1. Click "Indicators" dropdown
+    2. Check "MA (Exponential)"
+    3. A purple line (EMA 20) should appear on the price chart
+    4. Purple chip "EMA" appears next to dropdown
+
+    Expected: Purple line faster-reacting than SMA (exponential weighting).
+
+9.7: Technical Indicators - RSI (Relative Strength Index)
+-----------------------------------------------------------
+    1. Check "RSI" in the indicators dropdown
+    2. An amber-colored RSI line should appear in a separate
+       sub-chart below the main chart (~30% height)
+    3. RSI values range 0-100
+    4. Horizontal lines typically visible at 30 and 70 levels
+
+    Expected: Separate panel below main chart showing RSI oscillator.
+
+9.8: Technical Indicators - MACD
+----------------------------------
+    1. Check "MACD" in the indicators dropdown
+    2. Three series appear in a separate sub-chart:
+       - MACD line (indigo/blue)
+       - Signal line (orange)
+       - Histogram (gray bars, positive/negative)
+    3. Sub-chart takes ~15% of chart height
+
+    Expected: MACD panel below main chart with 3 overlaid series.
+
+9.9: Technical Indicators - Bollinger Bands
+---------------------------------------------
+    1. Check "Bollinger Bands" in the indicators dropdown
+    2. Three teal lines appear on the main chart:
+       - Upper band
+       - Middle band (same as SMA 20)
+       - Lower band
+
+    Expected: 3 teal lines forming a band around the price action.
+
+9.10: Technical Indicators - Volume
+-------------------------------------
+    1. Check "Volume" in the indicators dropdown
+    2. Green/red histogram bars appear in a separate sub-chart
+     at the bottom (~20% height)
+    3. Green bars = positive day (close > open)
+    4. Red bars = negative day (close < open)
+
+    Expected: Volume bars in a separate panel below the main chart.
+
+9.11: Multiple Indicators Simultaneously
+------------------------------------------
+    1. Enable SMA, RSI, and Volume all at once
+    2. Each should render in its correct panel
+    3. Active indicator chips should show all enabled indicators
+    4. Each chip has a color dot matching the indicator color
+    5. Removing any chip removes only that indicator
+
+    Expected: Multi-panel chart with indicators in correct locations.
+
+9.12: Chart for Crypto
+------------------------
+    Navigate to http://localhost:5173/chart/BTC-USD
+
+    Expected: BTC-USD candlestick chart loads with crypto data.
+
+    Also test: ETH-USD
+
+9.13: Loading State
+---------------------
+    1. Switch to a new symbol (or a long timeframe like 5Y)
+    2. Watch for the skeleton/loading placeholder
+
+    Expected: Chart skeleton appears briefly while data loads,
+    then actual chart renders.
+
+9.14: Real-Time Candle Update
+-------------------------------
+    1. Stay on the chart page for any symbol
+    2. Wait for WebSocket price updates (every ~5s)
+    3. The last candle on the chart should update in real time
+       as new prices arrive
+
+    Expected: Last candle flickers/updates with each WebSocket tick.
+
+9.15: PriceInfoBar
+--------------------
+    Hover over different candles on the chart.
+
+    Expected: The price info bar at the bottom updates with:
+    - Open, High, Low, Close, Volume for the hovered candle
+
+================================================================================
+SECTION 10: PHASE 3 - DRAWING TOOLS TESTING
+================================================================================
+
+10.1: Drawing Toolbar Layout
+------------------------------
+    On any chart page, look at the toolbar area.
+
+    Expected toolbar buttons (left to right):
+    - Select (mouse pointer icon)
+    - Trendline (trending up icon) - blue
+    - Horizontal Line (minus icon) - amber
+    - Vertical Line (horizontal separator icon) - indigo
+    - Ray (arrow up-right icon) - teal
+    - Text (type icon) - white
+    --- divider ---
+    - Undo (rotate counter-clockwise icon)
+    - Redo (rotate clockwise icon)
+    - Delete (trash icon)
+
+10.2: Draw a Trendline
+-------------------------
+    1. Click the Trendline tool icon (trending up)
+    2. Click on the chart at point A (start)
+    3. Drag to point B (end) and release
+
+    Expected: A blue line drawn from A to B on the chart.
+
+10.3: Draw a Horizontal Line
+------------------------------
+    1. Click the Horizontal Line tool icon (minus)
+    2. Click at a price level on the chart
+
+    Expected: A dashed amber line spanning the full width of the chart
+    at the clicked price level.
+
+10.4: Draw a Vertical Line
+----------------------------
+    1. Click the Vertical Line tool icon (separator)
+    2. Click at a time position on the chart
+
+    Expected: A dashed indigo line spanning the full height of the chart
+    at the clicked time position.
+
+10.5: Draw a Ray
+------------------
+    1. Click the Ray tool icon (arrow up-right)
+    2. Click at point A on the chart
+    3. Drag to point B and release
+
+    Expected: A teal line from point A through point B, continuing
+    to the right edge of the chart (extends infinitely).
+
+10.6: Place Text Annotation
+------------------------------
+    1. Click the Text tool icon (type/T)
+    2. Click at a position on the chart
+
+    Expected: A white "Annotation" text with a background box
+    appears at the clicked time/price coordinate.
+
+10.7: Select and Deselect Drawings
+-----------------------------------
+    1. Click the Select tool (mouse pointer icon)
+    2. Click near a drawing on the chart (within ~10px)
+
+    Expected: Drawing becomes selected (thicker stroke, handles visible
+    for trendlines/rays). Solid line for previously dashed h/v lines.
+
+    3. Press Escape key
+
+    Expected: Drawing deselected. Dashed lines revert to dashed.
+
+10.8: Delete a Selected Drawing
+----------------------------------
+    1. Select a drawing using the Select tool
+    2. Press Delete or Backspace key
+    -- OR --
+    2. Click the trash icon in the toolbar
+
+    Expected: Selected drawing removed from the chart.
+
+10.9: Undo and Redo
+----------------------
+    1. Draw a trendline
+    2. Draw a horizontal line
+    3. Click Undo (rotate counter-clockwise icon)
+       Expected: Horizontal line disappears
+    4. Click Undo again
+       Expected: Trendline disappears
+    5. Click Redo (rotate clockwise icon)
+       Expected: Trendline reappears
+
+    Maximum 50 undo steps supported.
+
+10.10: Drawing Persistence (localStorage)
+-------------------------------------------
+    1. Draw 2-3 drawings on AAPL chart
+    2. Reload the page (F5)
+
+    Expected: Same drawings appear after reload (saved to localStorage
+    under key "chart-drawings:AAPL").
+
+    3. Switch to a different symbol (e.g., BTC-USD)
+    4. Switch back to AAPL
+
+    Expected: AAPL drawings are still there.
+
+    Note: Drawings for different symbols are stored separately.
+    BTC-USD chart should start with no drawings.
+
+10.11: Escape Key Behavior
+-----------------------------
+    1. Activate any drawing tool (e.g., Trendline)
+    2. Press Escape
+
+    Expected: Tool deactivated, no drawing placed. Cursor returns
+    to default (crosshair changes back).
+
+    1. Select a drawing with the Select tool
+    2. Press Escape
+
+    Expected: Drawing deselected, handles hidden.
+
+================================================================================
+SECTION 11: PHASE 4 - SIGNALS & SENTIMENT TESTING
+================================================================================
+
+11.1: Signals API - News (Backend)
+------------------------------------
+    In FastAPI Docs (/docs):
+    1. Find "GET /api/v1/signals/{symbol}/news"
+    2. Enter symbol: "AAPL"
+    3. Click "Execute"
+
+    Expected Response:
+    {
+      "symbol": "AAPL",
+      "count": 5,
+      "data": [
+        {
+          "title": "Apple reports strong Q4 earnings",
+          "url": "https://...",
+          "published_at": "2024-01-15T10:30:00+00:00",
+          "source": "newsapi",
+          "sentiment": 0.678
+        }
+      ]
+    }
+
+    NOTE: If NEWSAPI_KEY is not set, source will show "rss"
+    (Yahoo Finance RSS fallback). Results may be fewer.
+
+11.2: Signals API - Social Media (Backend)
+--------------------------------------------
+    GET /api/v1/signals/{symbol}/social?limit=5
+
+    Expected Response:
+    {
+      "symbol": "AAPL",
+      "count": 3,
+      "data": [
+        {
+          "title": "AAPL to the moon!",
+          "body": "...",
+          "source": "reddit-wallstreetbets",
+          "url": "https://reddit.com/...",
+          "published_at": "...",
+          "sentiment": 0.450
+        }
+      ]
+    }
+
+    NOTE: Reddit sources (wallstreetbets, investing, stocks, crypto)
+    do NOT require API keys. If BEARER_TOKEN for Twitter is not set,
+    Twitter results will be silently skipped.
+
+11.3: Signals API - Insider Trading (Backend)
+------------------------------------------------
+    GET /api/v1/signals/{symbol}/insider?limit=5
+
+    Expected Response:
+    {
+      "symbol": "AAPL",
+      "count": 3,
+      "data": [
+        {
+          "insider_name": "Tim Cook",
+          "transaction_type": "Sale",
+          "shares": 5000,
+          "price": 185.50,
+          "total_value": 927500.00,
+          "filing_date": "2024-01-10T00:00:00+00:00"
+        }
+      ]
+    }
+
+    NOTE: SEC EDGAR data is free, no API key needed. But some
+    symbols may have no recent insider filings.
+
+11.4: Signals API - Aggregated Sentiment (Backend)
+-----------------------------------------------------
+    GET /api/v1/signals/{symbol}/sentiment
+
+    IMPORTANT: This endpoint returns the pre-computed SentimentScore
+    from the database. If sync_symbol_signals() has not been run, this
+    will return HTTP 404.
+
+    Expected Response (if data exists):
+    {
+      "symbol": "AAPL",
+      "score": 45.5,
+      "news_count": 5,
+      "social_count": 12,
+      "insider_count": 2,
+      "calculated_at": "2024-01-15T10:30:00+00:00"
+    }
+
+    Score range: -100 to +100
+      - Score < -33: Bearish
+      - Score -33 to 33: Neutral
+      - Score > 33: Bullish
+
+    If 404: This is expected if no background task has computed the
+    aggregated score. Call the news/social/insider endpoints first to
+    populate the DB, then the sentiment may be available.
+
+11.5: Frontend - Signals Page
+-------------------------------
+    Navigate to: http://localhost:5173/signals
+
+    Expected:
+    - Search input field for ticker symbol
+    - Empty state message (no symbol entered yet)
+
+    1. Type "AAPL" in the search box
+    2. Press Enter or click Search
+
+    Expected:
+    - Loading indicators appear
+    - 4 sections populate:
+      a. Market Sentiment card with SentimentGauge bar
+      b. News section with article list (title, link, source, date)
+      c. Social section with post list (title, source name)
+      d. Insider Trades section (name, transaction type, shares, price)
+
+11.6: Frontend - Direct URL Navigation
+-----------------------------------------
+    Navigate to: http://localhost:5173/signals/AAPL
+
+    Expected: Same as 11.5 but auto-loads on page open (no
+    manual search needed).
+
+11.7: Frontend - Sentiment Gauge
+-----------------------------------
+    On the Signals page for AAPL, look at the Sentiment Gauge:
+
+    - If score < -33: Red bar labeled "Bearish"
+    - If score -33 to 33: Gray bar labeled "Neutral"
+    - If score > 33: Green bar labeled "Bullish"
+
+    The bar shows the score position from -100 to +100.
+
+11.8: Frontend - Signal Sidebar from Chart Page
+--------------------------------------------------
+    1. Navigate to http://localhost:5173/chart/AAPL
+    2. Click the "Signals" button (in the chart toolbar area)
+
+    Expected:
+    - A slide-out panel opens from the right side
+    - Panel width: ~320px (mobile) / ~384px (desktop)
+    - Shows the same 4 sections as the Signals page:
+      a. Market Sentiment gauge
+      b. News list
+      c. Social list
+      d. Insider trades list
+    - Data fetches automatically for the chart's symbol
+
+    3. Click outside or press Escape to close sidebar
+
+11.9: Signals Without API Keys
+---------------------------------
+    If you did NOT set NEWSAPI_KEY and BEARER_TOKEN:
+
+    - News signals: Will use Yahoo Finance RSS fallback.
+      Results may be fewer, source will show "rss" instead of "newsapi".
+    - Social signals: Reddit works without keys. Twitter results
+      will be absent (silently skipped, no error).
+    - Insider signals: SEC EDGAR works without keys.
+    - Aggregated sentiment: May return 404 since sync task hasn't run.
+
+    This is expected behavior (graceful degradation).
+
+11.10: Signals Cache Behavior
+--------------------------------
+    1. Call GET /api/v1/signals/AAPL/news (first time = DB miss + fetch)
+    2. Call GET /api/v1/signals/AAPL/news again (second time = DB hit)
+
+    Second call should be faster (data already in DB).
+
+    Check backend logs: first call shows "fetching from external source",
+    second call shows "returning from database" (or similar).
+
+11.11: Limit Parameter on Signal Endpoints
+---------------------------------------------
+    GET /api/v1/signals/AAPL/news?limit=3
+    GET /api/v1/signals/AAPL/social?limit=2
+    GET /api/v1/signals/AAPL/insider?limit=1
+
+    Expected: Returns at most N items per the limit parameter.
+    Default limit is 5.
+
+================================================================================
+SECTION 12: DATABASE VERIFICATION
 ================================================================================
 
 Connect to database and inspect all tables:
 
     sudo -u postgres psql papertrade
 
-9.1: List All Tables
----------------------
+12.1: List All Tables
+----------------------
     \dt
 
     Expected tables:
@@ -440,114 +1011,150 @@ Connect to database and inspect all tables:
     - portfolio_lots
     - portfolio_snapshots
     - price_cache
+    - asset_signals
+    - sentiment_scores
+    - insider_trades
 
-9.2: Check Orders
-------------------
+12.2: Check Orders
+--------------------
     SELECT id, symbol, side, order_type, status, quantity, filled_quantity FROM orders;
 
-9.3: Check Trade Fills
------------------------
+12.3: Check Trade Fills
+-------------------------
     SELECT order_id, symbol, quantity, price, slippage_pct, execution_latency_ms FROM trade_fills;
 
-9.4: Check Portfolio Lots
---------------------------
+12.4: Check Portfolio Lots
+---------------------------
     SELECT symbol, quantity, remaining_quantity, cost_basis, is_closed, realized_pnl FROM portfolio_lots;
 
-9.5: Check User Cash
----------------------
+12.5: Check User Cash
+-----------------------
     SELECT user_id, cash_inr, currency FROM user_cash;
 
-9.6: Check Order History
--------------------------
+12.6: Check Order History
+---------------------------
     SELECT o.id, o.symbol, o.side, o.status, tf.price, tf.slippage_pct
     FROM orders o
     LEFT JOIN trade_fills tf ON o.id = tf.order_id;
 
+12.7: Check Signal Data
+--------------------------
+    SELECT symbol, source_type, source_name, title, sentiment_score FROM asset_signals LIMIT 20;
+
+12.8: Check Sentiment Scores
+-------------------------------
+    SELECT symbol, score, news_count, social_count, insider_count FROM sentiment_scores;
+
+12.9: Check Insider Trades
+-----------------------------
+    SELECT symbol, insider_name, transaction_type, shares, price, filing_date FROM insider_trades LIMIT 10;
+
     \q to quit
 
 ================================================================================
-SECTION 10: WEBSOCKET TESTING
+SECTION 13: FRONTEND PAGES - COMPLETE WALKTHROUGH
 ================================================================================
 
-10.1: Install WebSocket Client (if needed)
--------------------------------------------
-    npm install -g wscat
-    # OR
-    pip install websockets
+13.1: Dashboard (/)
+----------------------
+    http://localhost:5173/
 
-10.2: Connect to WebSocket (using wscat)
-------------------------------------------
-    # Open a new terminal, run:
-    wscat -c "ws://localhost:8000/ws/prices"
+    Expected:
+    - Portfolio value card (cash + positions + P&L)
+    - Live price widgets for default symbols
+    - Quick access to other pages
 
-    Expected: Connects and waits for messages (no initial output).
+13.2: Portfolio (/portfolio)
+-------------------------------
+    http://localhost:5173/portfolio
 
-10.3: Test WebSocket (Ping/Pong)
-----------------------------------
-    The WebSocket endpoint currently supports ping/pong health check.
-    After connecting with wscat (step 10.2), type:
+    Expected:
+    - Cash balance in INR
+    - List of positions with symbol, quantity, avg cost, current price,
+      market value, unrealized P&L
+    - Total portfolio value
+    - Reset portfolio button
 
-    {"action": "subscribe", "symbol": "AAPL"}
+13.3: Orders (/orders)
+-------------------------
+    http://localhost:5173/orders
 
-    Actually the current endpoint only responds to "ping":
+    Expected:
+    - Order placement form (symbol, side, type, quantity, price)
+    - Order history table (status, fills, timestamps)
+    - Filter by status tabs
 
-    Type in the wscat terminal:
-    ping
+13.4: Assets (/assets)
+------------------------
+    http://localhost:5173/assets
 
-    It should respond:
-    pong
+    Expected:
+    - List of supported assets with live prices
+    - Click on an asset to navigate to its chart page
 
-    Note: Price streaming subscriptions are not yet implemented.
-    The ws endpoint is wired but price broadcast logic is pending.
+13.5: Chart (/chart/:symbol)
+-------------------------------
+    http://localhost:5173/chart/AAPL
 
-10.4: Test via Python (Alternative)
--------------------------------------
-    Open another terminal and run:
+    Covered in Sections 9-10 above.
 
-    python3 << 'EOF'
-    import asyncio
-    import websockets
+13.6: Signals (/signals)
+---------------------------
+    http://localhost:5173/signals
 
-    async def test_ws():
-        async with websockets.connect("ws://localhost:8000/ws/prices") as ws:
-            # Test ping/pong
-            await ws.send("ping")
-            response = await ws.recv()
-            print(f"Response: {response}")  # Expected: "pong"
+    Covered in Section 11 above.
 
-            # Wait and receive (connect, wait 5s, disconnect)
-            print("Connected. Waiting 5s...")
-            await asyncio.sleep(5)
+13.7: Settings (/settings)
+------------------------------
+    http://localhost:5173/settings
 
-    asyncio.run(test_ws())
-    EOF
+    Expected: Application settings page.
+
+13.8: Navigation
+-------------------
+    Desktop (lg+): Left sidebar with links to all pages
+    Mobile: Bottom tab bar (Dashboard, Portfolio, Orders, Assets, Settings)
+    Note: Signals and Chart pages are not in the bottom tab bar.
+    Access Chart via Assets page or direct URL.
+    Access Signals via direct URL or sidebar link (desktop only).
 
 ================================================================================
-SECTION 11: RUN AUTOMATED TESTS
+SECTION 14: RUN AUTOMATED TESTS
 ================================================================================
 
-11.1: Run All Tests
---------------------
+14.1: Run All Backend Tests
+------------------------------
     cd /home/pichuu/Desktop/PaperTrade/backend
+    source ../venv/bin/activate
     pytest tests/ -v
 
-11.2: Run Specific Test File
------------------------------
+    Expected: All 28 tests pass.
+
+14.2: Run Specific Test Files
+-------------------------------
     pytest tests/test_orders.py -v
     pytest tests/test_portfolio.py -v
 
-11.3: Run with Coverage (optional)
------------------------------------
+14.3: Run Frontend Tests (if available)
+-----------------------------------------
+    cd /home/pichuu/Desktop/PaperTrade/frontend
+    npm test
+
+    Or specifically the indicators test:
+    npx vitest run src/components/chart/indicators/indicators.test.ts
+
+14.4: Run with Coverage (optional backend)
+---------------------------------------------
     pip install pytest-cov
     pytest tests/ --cov=app --cov-report=html
 
 ================================================================================
-SECTION 12: BACKGROUND TASKS (Order Monitor)
+SECTION 15: BACKGROUND TASKS (Order Monitor)
 ================================================================================
 
 The order_monitor.py runs every 5 seconds to check limit orders.
 
-12.1: Create Limit Order Below Market
+15.1: Create Limit Order Below Market
 ----------------------------------------
     POST /api/v1/orders
     {
@@ -560,78 +1167,131 @@ The order_monitor.py runs every 5 seconds to check limit orders.
 
     Note the order ID.
 
-12.2: Check Order Monitor Logs
--------------------------------
+15.2: Check Order Monitor Logs
+---------------------------------
     In the server logs, watch for:
     "Checking N open orders for price conditions"
 
-12.3: Order Stays Open
-----------------------
+15.3: Order Stays Open
+------------------------
     GET /api/v1/orders/{id}
 
     Should stay OPEN until market price drops to 150
 
 ================================================================================
-SECTION 13: MANUAL VERIFICATION CHECKLIST
+SECTION 16: COMPLETE VERIFICATION CHECKLIST
 ================================================================================
 
+PHASE 1 - Prices & WebSocket
+------------------------------
 [ ] Server starts without errors
 [ ] Health endpoint responds
 [ ] /docs loads with all endpoints visible
 [ ] Price fetch works for AAPL (stock)
 [ ] Price fetch works for BTC-USD (crypto)
+[ ] Price fetch works for MSFT, GOOGL, TSLA, ETH-USD
 [ ] Provider fallback happens when Yahoo fails
 [ ] Cache returns data immediately on second request
+[ ] WebSocket streams prices every ~5s
+[ ] /assets endpoint lists supported symbols
+[ ] Stale data returned when providers fail (is_stale=true)
 
+PHASE 2 - Orders & Portfolio
+------------------------------
 [ ] Initial cash = 100,000 INR
 [ ] Market BUY order fills immediately
 [ ] Cash decreases after buy
 [ ] Position appears in /positions
 [ ] Trade appears in /trades with slippage/latency
 [ ] Multiple buys create multiple lots
-
 [ ] Market SELL order fills immediately
 [ ] FIFO lot consumption works (oldest lot reduced first)
 [ ] Realized P&L calculated on sell
 [ ] Cash increases after sell
 [ ] Position quantity updates correctly
-
 [ ] Limit BUY below market stays OPEN
 [ ] Can cancel OPEN order
 [ ] Cash reserved for limit order and released on cancel
 [ ] Limit BUY above market fills immediately
-
 [ ] Insufficient cash rejected
 [ ] Sell without position rejected
 [ ] Sell more than owned rejected
-
 [ ] Crypto orders work (BTC-USD, ETH-USD)
-
 [ ] Portfolio reset works
 [ ] Reset liquidates all positions
 [ ] Reset archives state to portfolio_snapshots table
 [ ] Cash back to 100,000 INR after reset
+[ ] Frontend portfolio page shows correct data
+[ ] Frontend orders page works for placing and viewing orders
 
-[ ] Database has orders, fills, lots, cash records
-[ ] WebSocket streams prices
+PHASE 3 - Charts, Indicators & Drawing
+----------------------------------------
+[ ] Chart page loads for stocks (AAPL)
+[ ] Chart page loads for crypto (BTC-USD, ETH-USD)
+[ ] All 7 timeframe buttons work (1D, 5D, 1M, 3M, 6M, 1Y, 5Y)
+[ ] Candlestick to Line chart toggle works
+[ ] SMA indicator adds blue line on main chart
+[ ] EMA indicator adds purple line on main chart
+[ ] RSI indicator shows in separate sub-chart
+[ ] MACD indicator shows 3 series in sub-chart
+[ ] Bollinger Bands shows 3 teal lines on main chart
+[ ] Volume shows bars in separate sub-chart
+[ ] Multiple indicators work simultaneously
+[ ] Indicator chips show correct colors and are removable
+[ ] Trendline tool draws blue line from A to B
+[ ] Horizontal line tool draws dashed amber line
+[ ] Vertical line tool draws dashed indigo line
+[ ] Ray tool draws teal line extending to right edge
+[ ] Text tool places "Annotation" at click point
+[ ] Select tool selects drawings (thicker stroke + handles)
+[ ] Delete/Backspace removes selected drawing
+[ ] Trash icon in toolbar removes selected drawing
+[ ] Undo/Redo works (up to 50 steps)
+[ ] Escape deactivates tool and deselects
+[ ] Drawings persist in localStorage after page reload
+[ ] Drawings are per-symbol (switching symbols shows different drawings)
+[ ] Chart shows loading skeleton while data fetches
+[ ] Error banner with retry button on fetch failure
+[ ] Real-time candle updates via WebSocket
+[ ] PriceInfoBar shows OHLCV for hovered candle
+[ ] Signal sidebar opens from chart page
 
-[ ] All 11 pytest tests pass
+PHASE 4 - Signals & Sentiment
+-------------------------------
+[ ] /signals/AAPL/news endpoint returns news with sentiment scores
+[ ] /signals/AAPL/social endpoint returns Reddit/Twitter posts
+[ ] /signals/AAPL/insider endpoint returns SEC EDGAR filings
+[ ] /signals/AAPL/sentiment endpoint returns aggregated score
+[ ] Signals page (/signals) loads with search input
+[ ] Entering a symbol and searching populates all 4 sections
+[ ] Direct URL /signals/AAPL auto-loads signals
+[ ] Sentiment gauge shows correct color:
+    [ ] Red for Bearish (score < -33)
+    [ ] Gray for Neutral (-33 to 33)
+    [ ] Green for Bullish (score > 33)
+[ ] Signal sidebar from chart page works
+[ ] News shows Yahoo RSS if NEWSAPI_KEY not set
+[ ] Twitter skipped silently if BEARER_TOKEN not set
+[ ] SEC EDGAR works without API keys
+[ ] DB caching works (second API call is faster)
+[ ] limit query parameter works on news/social/insider
 
 ================================================================================
-SECTION 14: CLEANUP
+SECTION 17: CLEANUP
 ================================================================================
 
-14.1: Stop Server
-------------------
-    Ctrl+C in the terminal running uvicorn
+17.1: Stop Servers
+--------------------
+    Ctrl+C in the terminal running uvicorn (backend)
+    Ctrl+C in the terminal running npm run dev (frontend)
 
-14.2: Reset Database (optional)
-------------------------------
+17.2: Reset Database (optional)
+---------------------------------
     sudo -u postgres psql -c "DROP DATABASE papertrade;"
     sudo -u postgres psql -c "CREATE DATABASE papertrade;"
 
-14.3: Remove Virtual Environment (optional)
---------------------------------------------
+17.3: Remove Virtual Environment (optional)
+---------------------------------------------
     deactivate
     rm -rf /home/pichuu/Desktop/PaperTrade/venv
 

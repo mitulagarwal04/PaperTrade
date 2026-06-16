@@ -1,6 +1,6 @@
 import {
   TrendingUp, Minus, SeparatorHorizontal, ArrowUpRight,
-  Type, MousePointer2, RotateCcw, RotateCw, Trash2,
+  Type, MousePointer2, RotateCcw, RotateCw, Trash2, Eraser,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { DrawingTool } from './drawingState';
@@ -11,9 +11,11 @@ interface DrawingToolbarProps {
   onUndo: () => void;
   onRedo: () => void;
   onDeleteSelected: () => void;
+  onDeleteAll: () => void;
   canUndo: boolean;
   canRedo: boolean;
   hasSelection: boolean;
+  hasDrawings: boolean;
 }
 
 const toolDefs: {
@@ -36,9 +38,11 @@ export function DrawingToolbar({
   onUndo,
   onRedo,
   onDeleteSelected,
+  onDeleteAll,
   canUndo,
   canRedo,
   hasSelection,
+  hasDrawings,
 }: DrawingToolbarProps) {
   return (
     <div className="inline-flex items-center gap-2 bg-surface-1 border border-border rounded-lg px-2 py-1.5 select-none">
@@ -50,12 +54,13 @@ export function DrawingToolbar({
           onClick={() => onToolChange(activeTool === tool ? null : tool)}
           className={cn(
             'w-8 h-8 flex items-center justify-center rounded-md transition-colors duration-150 cursor-pointer',
+            'focus-visible:ring-2 focus-visible:ring-info/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
             activeTool === tool
               ? 'bg-surface-3 ring-1 ring-info/60 text-primary'
               : 'text-secondary hover:text-primary hover:bg-surface-2/50'
           )}
         >
-          <Icon size={16} aria-hidden="true" />
+          <Icon width={16} height={16} aria-hidden="true" />
         </button>
       ))}
 
@@ -69,12 +74,13 @@ export function DrawingToolbar({
         disabled={!canUndo}
         className={cn(
           'w-8 h-8 flex items-center justify-center rounded-md transition-colors duration-150 cursor-pointer',
+          'focus-visible:ring-2 focus-visible:ring-info/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
           canUndo
             ? 'text-secondary hover:text-primary hover:bg-surface-2/50'
             : 'text-muted cursor-not-allowed opacity-40'
         )}
       >
-        <RotateCcw size={16} aria-hidden="true" />
+        <RotateCcw width={16} height={16} aria-hidden="true" />
       </button>
 
       <button
@@ -83,12 +89,13 @@ export function DrawingToolbar({
         disabled={!canRedo}
         className={cn(
           'w-8 h-8 flex items-center justify-center rounded-md transition-colors duration-150 cursor-pointer',
+          'focus-visible:ring-2 focus-visible:ring-info/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
           canRedo
             ? 'text-secondary hover:text-primary hover:bg-surface-2/50'
             : 'text-muted cursor-not-allowed opacity-40'
         )}
       >
-        <RotateCw size={16} aria-hidden="true" />
+        <RotateCw width={16} height={16} aria-hidden="true" />
       </button>
 
       <button
@@ -97,12 +104,28 @@ export function DrawingToolbar({
         disabled={!hasSelection}
         className={cn(
           'w-8 h-8 flex items-center justify-center rounded-md transition-colors duration-150 cursor-pointer',
+          'focus-visible:ring-2 focus-visible:ring-info/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
           hasSelection
             ? 'text-secondary hover:text-red-400 hover:bg-red-500/10'
             : 'text-muted cursor-not-allowed opacity-40'
         )}
       >
-        <Trash2 size={16} aria-hidden="true" />
+        <Trash2 width={16} height={16} aria-hidden="true" />
+      </button>
+
+      <button
+        title="Delete all drawings"
+        onClick={onDeleteAll}
+        disabled={!hasDrawings}
+        className={cn(
+          'w-8 h-8 flex items-center justify-center rounded-md transition-colors duration-150 cursor-pointer',
+          'focus-visible:ring-2 focus-visible:ring-info/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+          hasDrawings
+            ? 'text-secondary hover:text-red-400 hover:bg-red-500/10'
+            : 'text-muted cursor-not-allowed opacity-40'
+        )}
+      >
+        <Eraser width={16} height={16} aria-hidden="true" />
       </button>
     </div>
   );

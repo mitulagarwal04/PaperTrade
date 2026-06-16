@@ -41,7 +41,7 @@ export const SignalSidebar: React.FC<SignalSidebarProps> = ({ symbol, open, onOp
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-80 sm:w-96 overflow-y-auto">
+      <SheetContent side="right" className="w-80 sm:w-96 overflow-y-auto bg-surface-1 border-l border-border text-primary">
         <SheetHeader>
           <SheetTitle>Signals — {symbol}</SheetTitle>
         </SheetHeader>

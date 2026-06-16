@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { ChartRange, ChartResponse } from '@/lib/types/chart';
-import { rangeToInterval, rangeToPeriod } from '@/lib/candleUtils';
+import { rangeToInterval } from '@/lib/candleUtils';
 
 export function useChartData(symbol: string, range: ChartRange) {
   const interval = rangeToInterval(range);

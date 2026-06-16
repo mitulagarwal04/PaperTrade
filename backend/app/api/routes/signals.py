@@ -88,7 +88,14 @@ async def get_sentiment(
     score = result.scalar_one_or_none()
 
     if not score:
-        raise HTTPException(status_code=404, detail=f"No sentiment data for {symbol}")
+        return {
+            "symbol": symbol,
+            "score": 0.0,
+            "news_count": 0,
+            "social_count": 0,
+            "insider_count": 0,
+            "calculated_at": None,
+        }
 
     return {
         "symbol": score.symbol,

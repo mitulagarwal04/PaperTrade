@@ -6,6 +6,7 @@ const routeTitleMap: Record<string, string> = {
   "/portfolio": "Portfolio",
   "/orders": "Orders",
   "/assets": "Assets",
+  "/signals": "Signals",
   "/settings": "Settings",
 };
 

@@ -1,3 +1,4 @@
+from decimal import Decimal
 from functools import lru_cache
 from typing import Optional
 
@@ -19,6 +20,7 @@ class Settings(BaseSettings):
     coingecko_api_key: Optional[str] = None
     alphavantage_api_key: Optional[str] = None
     twelvedata_api_key: Optional[str] = None
+    inr_usd_rate: Decimal = Decimal("83.0")
 
 
 @lru_cache

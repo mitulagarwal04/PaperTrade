@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { createChart, IChartApi, ISeriesApi, ColorType, CandlestickData, LineData, Time } from 'lightweight-charts';
+import { createChart, CandlestickSeries, LineSeries, IChartApi, ISeriesApi, ColorType, CandlestickData, LineData, Time } from 'lightweight-charts';
 import { CandleData, ChartType } from '@/lib/types/chart';
 import { CHART_CANDLE_COLORS } from '@/lib/constants';
 
@@ -59,8 +59,14 @@ export function ChartContainer({
         horzLines: { color: 'rgba(42, 47, 59, 0.5)' },
       },
       crosshair: {
-        color: 'rgba(237, 238, 240, 0.3)',
-        labelBackgroundColor: '#232833',
+        vertLine: {
+          color: 'rgba(237, 238, 240, 0.3)',
+          labelBackgroundColor: '#232833',
+        },
+        horzLine: {
+          color: 'rgba(237, 238, 240, 0.3)',
+          labelBackgroundColor: '#232833',
+        },
       },
       timeScale: {
         timeVisible: true,
@@ -75,8 +81,8 @@ export function ChartContainer({
 
     // Create initial series based on chartType
     const series = chartType === 'line'
-      ? chart.addLineSeries({ color: '#3B82F6', lineWidth: 2 })
-      : chart.addCandlestickSeries({
+      ? chart.addSeries(LineSeries, { color: '#3B82F6', lineWidth: 2 })
+      : chart.addSeries(CandlestickSeries, {
           upColor: CHART_CANDLE_COLORS.up,
           downColor: CHART_CANDLE_COLORS.down,
           borderDownColor: CHART_CANDLE_COLORS.down,
@@ -126,7 +132,7 @@ export function ChartContainer({
     }
 
     chartRef.current?.timeScale().fitContent();
-  }, [data, chartType]);
+  }, [data]);
 
   // Chart type effect: swap series when chartType changes.
   useEffect(() => {
@@ -148,8 +154,8 @@ export function ChartContainer({
 
     // Add new series
     const newSeries = chartType === 'line'
-      ? chartRef.current.addLineSeries({ color: '#3B82F6', lineWidth: 2 })
-      : chartRef.current.addCandlestickSeries({
+      ? chartRef.current.addSeries(LineSeries, { color: '#3B82F6', lineWidth: 2 })
+      : chartRef.current.addSeries(CandlestickSeries, {
           upColor: CHART_CANDLE_COLORS.up,
           downColor: CHART_CANDLE_COLORS.down,
           borderDownColor: CHART_CANDLE_COLORS.down,

@@ -1,13 +1,14 @@
 import { useRef, useCallback, useState } from 'react';
-import { IChartApi } from 'lightweight-charts';
+import { IChartApi, ISeriesApi, Time } from 'lightweight-charts';
+import { cn } from '@/lib/utils';
 import {
-  Drawing, DrawingTool, Point2D, TrendlineDrawing,
-  HorizontalLineDrawing, VerticalLineDrawing, RayDrawing,
-  TextAnnotation, generateId, DRAWING_TOOL_COLORS, DRAWING_TOOL_DEFAULTS,
+  Drawing, DrawingTool, Point2D,
+  generateId, DRAWING_TOOL_COLORS, DRAWING_TOOL_DEFAULTS,
 } from './drawingState';
 
 interface DrawingCanvasProps {
   chartApi: IChartApi | null;
+  seriesApi: ISeriesApi<any> | null;
   activeTool: DrawingTool;
   drawings: Drawing[];
   onDrawingsChange: (drawings: Drawing[]) => void;
@@ -18,33 +19,32 @@ interface DrawingCanvasProps {
 }
 
 export function DrawingCanvas({
-  chartApi, activeTool, drawings, onDrawingsChange,
+  chartApi, seriesApi, activeTool, drawings, onDrawingsChange,
   selectedId, onSelectDrawing, width, height,
 }: DrawingCanvasProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [dragStart, setDragStart] = useState<{ x: number; y: number } | null>(null);
-  const [currentPoint, setCurrentPoint] = useState<{ x: number; y: number } | null>(null);
 
   // Convert screen coordinates to chart time/price
   const screenToChart = useCallback((clientX: number, clientY: number): Point2D | null => {
-    if (!chartApi || !svgRef.current) return null;
+    if (!chartApi || !seriesApi || !svgRef.current) return null;
     const rect = svgRef.current.getBoundingClientRect();
     const x = clientX - rect.left;
     const y = clientY - rect.top;
     const time = chartApi.timeScale().coordinateToTime(x);
-    const price = chartApi.priceScale('right').coordinateToPrice(y);
+    const price = seriesApi.coordinateToPrice(y);
     if (time == null || price == null) return null;
-    return { time: time as number, price };
-  }, [chartApi]);
+    return { time, price: price as unknown as number };
+  }, [chartApi, seriesApi]);
 
   // Convert chart coordinates to pixel position
   const chartToScreen = useCallback((point: Point2D): { x: number; y: number } | null => {
-    if (!chartApi) return null;
+    if (!chartApi || !seriesApi) return null;
     const x = chartApi.timeScale().timeToCoordinate(point.time as any);
-    const y = chartApi.priceScale('right').priceToCoordinate(point.price);
+    const y = seriesApi.priceToCoordinate(point.price);
     if (x == null || y == null) return null;
     return { x, y };
-  }, [chartApi]);
+  }, [chartApi, seriesApi]);
 
   // Mouse event handlers
   const handleMouseDown = useCallback((e: React.MouseEvent) => {
@@ -52,12 +52,10 @@ export function DrawingCanvas({
     const point = screenToChart(e.clientX, e.clientY);
     if (!point) return;
     setDragStart({ x: e.clientX, y: e.clientY });
-    setCurrentPoint({ x: e.clientX, y: e.clientY });
   }, [activeTool, screenToChart]);
 
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
+  const handleMouseMove = useCallback((_e: React.MouseEvent) => {
     if (!dragStart || !activeTool || activeTool === 'select') return;
-    setCurrentPoint({ x: e.clientX, y: e.clientY });
   }, [dragStart, activeTool]);
 
   const handleMouseUp = useCallback((e: React.MouseEvent) => {
@@ -65,7 +63,6 @@ export function DrawingCanvas({
     const startPoint = screenToChart(dragStart.x, dragStart.y);
     const endPoint = screenToChart(e.clientX, e.clientY);
     setDragStart(null);
-    setCurrentPoint(null);
     if (!startPoint || !endPoint) return;
 
     const color = DRAWING_TOOL_COLORS[activeTool] || '#3B82F6';
@@ -96,20 +93,20 @@ export function DrawingCanvas({
   const handleClick = useCallback((e: React.MouseEvent) => {
     if (activeTool !== 'select') return;
     // Hit-test drawings (check proximity)
-    if (!chartApi) return;
+    if (!chartApi || !seriesApi) return;
     const point = screenToChart(e.clientX, e.clientY);
     if (!point) return;
 
     // Find nearest drawing within 10px
     let nearest: { id: string; dist: number } | null = null;
     for (const d of drawings) {
-      const dist = distanceToDrawing(d, point, chartApi);
+      const dist = distanceToDrawing(d, point, chartApi, seriesApi);
       if (dist < 10 && (!nearest || dist < nearest.dist)) {
         nearest = { id: d.id, dist };
       }
     }
     onSelectDrawing(nearest?.id ?? null);
-  }, [activeTool, screenToChart, drawings, chartApi, onSelectDrawing]);
+  }, [activeTool, screenToChart, drawings, chartApi, seriesApi, onSelectDrawing]);
 
   // Render SVG elements for each drawing
   const renderDrawing = useCallback((d: Drawing) => {
@@ -139,8 +136,8 @@ export function DrawingCanvas({
         // Render as a line across the full visible range
         // We need time scale bounds, approximate with left/right edges
         return (
-          <line key={d.id} x1={0} y1={chartToScreen({ time: 0, price: d.price })?.y ?? 0}
-            x2={width} y2={chartToScreen({ time: 0, price: d.price })?.y ?? 0}
+          <line key={d.id} x1={0} y1={chartToScreen({ time: 0 as unknown as Time, price: d.price })?.y ?? 0}
+            x2={width} y2={chartToScreen({ time: 0 as unknown as Time, price: d.price })?.y ?? 0}
             stroke={d.color} strokeWidth={strokeWidth} strokeDasharray={isSelected ? undefined : '4,2'}
             className="cursor-pointer" />
         );
@@ -200,7 +197,10 @@ export function DrawingCanvas({
   return (
     <svg
       ref={svgRef}
-      className="absolute inset-0 pointer-events-auto"
+      className={cn(
+        'absolute inset-0 z-10',
+        activeTool && activeTool !== 'select' ? 'pointer-events-auto cursor-crosshair' : 'pointer-events-none'
+      )}
       style={{ width: '100%', height: '100%' }}
       onMouseDown={handleMouseDown}
       onMouseMove={handleMouseMove}
@@ -213,24 +213,24 @@ export function DrawingCanvas({
 }
 
 // Helper: distance from a chart point to a drawing (approximate)
-function distanceToDrawing(d: Drawing, point: Point2D, chartApi: IChartApi): number {
+function distanceToDrawing(d: Drawing, point: Point2D, chartApi: IChartApi, seriesApi: ISeriesApi<any>): number {
   // Simplified -- returns large number if cannot be computed
   try {
     switch (d.type) {
       case 'trendline':
       case 'ray': {
         const p1 = chartApi.timeScale().timeToCoordinate(d.point1.time as any);
-        const p1y = chartApi.priceScale('right').priceToCoordinate(d.point1.price);
+        const p1y = seriesApi.priceToCoordinate(d.point1.price);
         const p2 = chartApi.timeScale().timeToCoordinate(d.point2.time as any);
-        const p2y = chartApi.priceScale('right').priceToCoordinate(d.point2.price);
+        const p2y = seriesApi.priceToCoordinate(d.point2.price);
         if (p1 == null || p1y == null || p2 == null || p2y == null) return 999;
         const px = chartApi.timeScale().timeToCoordinate(point.time as any) ?? 0;
-        const py = chartApi.priceScale('right').priceToCoordinate(point.price) ?? 0;
+        const py = seriesApi.priceToCoordinate(point.price) ?? 0;
         return pointToLineDist(px, py, p1, p1y, p2, p2y);
       }
       case 'horizontal': {
-        const py2 = chartApi.priceScale('right').priceToCoordinate(d.price);
-        const ppy = chartApi.priceScale('right').priceToCoordinate(point.price) ?? 0;
+        const py2 = seriesApi.priceToCoordinate(d.price);
+        const ppy = seriesApi.priceToCoordinate(point.price) ?? 0;
         if (py2 == null) return 999;
         return Math.abs(ppy - py2);
       }
@@ -242,9 +242,9 @@ function distanceToDrawing(d: Drawing, point: Point2D, chartApi: IChartApi): num
       }
       case 'text': {
         const tx = chartApi.timeScale().timeToCoordinate(d.time as any);
-        const ty = chartApi.priceScale('right').priceToCoordinate(d.price);
+        const ty = seriesApi.priceToCoordinate(d.price);
         const tpx = chartApi.timeScale().timeToCoordinate(point.time as any) ?? 0;
-        const tpy = chartApi.priceScale('right').priceToCoordinate(point.price) ?? 0;
+        const tpy = seriesApi.priceToCoordinate(point.price) ?? 0;
         if (tx == null || ty == null) return 999;
         return Math.sqrt((tpx - tx) ** 2 + (tpy - ty) ** 2);
       }

@@ -1,4 +1,5 @@
-from datetime import datetime
+import logging
+from datetime import datetime, UTC
 from typing import Optional
 
 from sqlalchemy import select, desc
@@ -6,6 +7,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.cache.models import PriceCache
 from app.providers.schemas import AssetPrice
+
+logger = logging.getLogger(__name__)
 
 
 class CacheManager:
@@ -23,11 +26,14 @@ class CacheManager:
         cached = await self._get_cached_entry(key)
 
         if cached is None:
+            logger.info(f"Cache miss for {key}")
             return None
 
         if cached.is_fresh(ttl_seconds):
+            logger.info(f"Cache hit for {key} (fresh)")
             return cached.to_price()
         else:
+            logger.info(f"Cache hit for {key} (stale, age={datetime.now(UTC) - cached.timestamp})")
             price = cached.to_price()
             price.is_stale = True
             return price

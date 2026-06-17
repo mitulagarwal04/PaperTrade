@@ -5,10 +5,10 @@ milestone_name: milestone
 status: active
 last_updated: "2026-06-17T00:00:00.000Z"
 progress:
-  total_phases: 6
-  completed_phases: 5
-  total_plans: 21
-  completed_plans: 15
+  total_phases: 7
+  completed_phases: 6
+  total_plans: 24
+  completed_plans: 18
   percent: 100
 ---
 
@@ -29,18 +29,21 @@ progress:
 | 2.5. Frontend Application | Complete | 2026-05-01 |
 | 3. Charts & Technical Analysis | Complete | 2026-05-05 |
 | 4. External Signals | Complete | 2026-06-16 |
+| 4.5. Asset Universe & Seed | Complete | 2026-06-17 |
 
-## What Was Built Recent (Post-Phase-4 Bug Fixes)
+## What Was Built — Phase 4.5 (Asset Universe)
 
-- **Live FX service**: INR price display in all API + WebSocket responses
-- **Chart type swap fix**: Removed `chartType` from data effect deps to prevent race condition
-- **Drawing tools interaction fix**: SVG overlay z-index + pointer-events toggling for chart zoom/drag passthrough
-- **Clear All indicators button**: Added when indicators are active
-- **Delete All drawings button**: Eraser icon, undoable
-- **Indicator persistence on timeframe change**: `updateIndicatorData()` + `useEffect([candles])` recalculates indicator series on data change
-- **UI audit**: Missing Tailwind tokens added, contrast fixes, focus-visible rings, hover states, Signals tab in BottomTabBar
-- **Chart unmount fix**: `ChartContainer` stays mounted during refetch to prevent indicator series destruction
-- **Indicator re-creation**: `handleChartInit` re-creates active indicators if chart re-instantiates
+- **Asset model**: Composite PK `(exchange, symbol)`, 5 seed CSVs (616 total)
+- **Seed system**: `seed_assets()` auto-runs on `init_db()`, yfinance sector enrichment in batches of 50
+- **Assets API**: List/search/get endpoints under `/api/v1/assets` with exchange/type/sector filters
+- **Broadcast**: Round-robin 20/cycle with parallel gather (semaphore 3), 60s cache TTL, 3s cycle
+- **Provider exchange support**: All providers accept `exchange` param, `.NS` normalization for NSE, futures map for gold/silver
+- **Frontend**: AssetSearch cmdk autocomplete, exchange tabs, server-side pagination, AssetPriceRow with exchange/sector badges
+- **OrderForm**: Uses AssetSearch instead of free-text symbol input
+- **Chart signals**: SignalSidebar removed → ChartSignalsPanel below chart (latest→oldest feed)
+- **Chart maximize**: Fullscreen mode with compact toolbar (timeframe, indicators, drawings in one row)
+- **Chart height fix**: ChartContainer now height-responsive via ResizeObserver (no more floating x-axis)
+- **Rate limit fix**: Broadcast throttled to 3 concurrent requests, YFRateLimitError handled in chart endpoint, cache TTL 60s
 
 ## What's Next: Phase 5 — AI Advisor
 
@@ -58,4 +61,5 @@ progress:
 - 2026-05-04/05-05: Phase 3 — Charts & Technical Analysis (5 plans)
 - 2026-05-17: Phase 4 context gathered, planned (4 plans)
 - 2026-06-16: Phase 4 executed — external signals complete across backend + frontend
-- 2026-06-17: Bug fixes — chart persistence, drawing interaction, indicator lifecycle
+- 2026-06-17: Phase 4.5 executed — asset universe, seed DB, broadcast rewrite, chart/UI fixes
+- 2026-06-17: Phase 5 context gathered — hybrid rule-based + LLM advisor, all 616 assets, periodic + WS push

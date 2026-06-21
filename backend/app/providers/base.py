@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from datetime import datetime
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 from app.providers.schemas import AssetPrice
 
@@ -22,8 +22,8 @@ class BaseProvider(ABC):
     priority: int = 100
 
     @abstractmethod
-    async def fetch_price(self, symbol: str) -> AssetPrice:
-        """Fetch current price for symbol."""
+    async def fetch_price(self, symbol: str, exchange: Optional[str] = None) -> AssetPrice:
+        """Fetch current price for symbol. Optional exchange param for provider-specific normalization."""
         pass
 
     @abstractmethod

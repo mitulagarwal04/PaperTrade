@@ -8,6 +8,7 @@ from sqlalchemy.orm import selectinload
 
 from app.models.order import Order, OrderSide, OrderStatus, OrderType, TradeFill
 from app.models.portfolio import UserCash
+from app.models.asset import Asset
 from app.services.execution_service import ExecutionService
 from app.services.portfolio_service import PortfolioService
 from app.services.fx_service import convert_to_inr
@@ -131,8 +132,18 @@ class OrderService:
         if order_type in (OrderType.STOP_LOSS, OrderType.TAKE_PROFIT) and stop_price is None:
             raise ValueError(f"{order_type} order requires stop_price")
 
+        # Look up asset for exchange and currency
+        result = await self.db.execute(
+            select(Asset).where(Asset.symbol == symbol, Asset.is_active == True)
+        )
+        asset = result.scalar_one_or_none()
+        if asset is None:
+            raise ValueError(f"Asset {symbol} not found or inactive")
+        exchange = asset.exchange
+        currency = asset.currency
+
         # Get current price for cash calculation (and market orders)
-        current_price = await self.execution_service.get_current_price(symbol)
+        current_price = await self.execution_service.get_current_price(symbol, exchange=exchange)
 
         # Calculate price for cash reservation
         if order_type == OrderType.MARKET:
@@ -150,6 +161,7 @@ class OrderService:
                 side,
                 quantity,
                 reservation_price,
+                currency,
             )
 
         # Create order
@@ -161,7 +173,7 @@ class OrderService:
             price=price,
             stop_price=stop_price,
             status=OrderStatus.OPEN,  # Open for fill monitoring
-            currency="USD",  # Assumed for now
+            currency=currency,
             reserved_inr=reserved_inr,
         )
 
@@ -171,7 +183,7 @@ class OrderService:
         # Process immediate fills
         if order_type == OrderType.MARKET:
             # Execute immediately
-            fill = await self.execution_service.fill_market_order(order)
+            fill = await self.execution_service.fill_market_order(order, exchange=exchange)
             self.db.add(fill)
 
             # Update cash: deduct reserved, add proceeds if SELL

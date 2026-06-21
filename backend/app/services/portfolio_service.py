@@ -74,7 +74,7 @@ class PortfolioService:
             await self.db.flush()
         return cash
 
-    async def _get_current_price(self, symbol: str) -> Decimal:
+    async def _get_current_price(self, symbol: str, exchange: str | None = None) -> Decimal:
         """Get current price for a symbol."""
         if self.cache_manager:
             price = await self.cache_manager.get(symbol)
@@ -85,7 +85,7 @@ class PortfolioService:
         if self.provider_registry is None:
             self.provider_registry = ProviderRegistry.create_default()
         try:
-            asset_price = await self.provider_registry.fetch_price(symbol)
+            asset_price = await self.provider_registry.fetch_price(symbol, exchange=exchange)
             return Decimal(str(asset_price.price))
         except Exception:
             # Fallback for tests: return price based on symbol hash
@@ -227,11 +227,21 @@ class PortfolioService:
         for lot in lots:
             symbol_lots[lot.symbol].append(lot)
 
+        # Build exchange lookup for symbol normalization
+        from app.models.asset import Asset
+        assets_result = await self.db.execute(
+            select(Asset.symbol, Asset.exchange).where(
+                Asset.symbol.in_([lot.symbol for lot in lots]),
+                Asset.is_active == True,
+            )
+        )
+        exchange_map = dict(assets_result.all())
+
         positions: List[Position] = []
 
         for symbol, lots_list in symbol_lots.items():
             try:
-                current_price = await self._get_current_price(symbol)
+                current_price = await self._get_current_price(symbol, exchange=exchange_map.get(symbol))
             except Exception:
                 continue  # Skip if price fetch fails
 
@@ -248,8 +258,9 @@ class PortfolioService:
             if total_quantity == 0:
                 continue
 
+            lot_currency = lots_list[0].currency
             avg_cost_inr = total_cost_inr / total_quantity
-            current_price_inr = await self._to_inr(current_price)
+            current_price_inr = await self._to_inr(current_price, lot_currency)
             market_value_inr = self._quantize(total_quantity * current_price_inr)
             unrealized_pnl = market_value_inr - total_cost_inr
 
@@ -483,7 +494,7 @@ class PortfolioService:
         for pos in positions:
             # Get current price
             price = await self._get_current_price(pos.symbol)
-            proceeds = pos.quantity * await self._to_inr(price)
+            proceeds = pos.quantity * await self._to_inr(price, pos.currency)
 
             # Add cash
             cash = await self._get_user_cash()

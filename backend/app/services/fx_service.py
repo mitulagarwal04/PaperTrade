@@ -7,6 +7,8 @@ from typing import Optional
 
 import httpx
 
+from app.utils.api_metrics import track
+
 logger = logging.getLogger(__name__)
 
 FX_CACHE_TTL = 300
@@ -49,9 +51,11 @@ async def get_usd_inr_rate() -> Decimal:
                 _fx_cache["rate"] = rate
                 _fx_cache["fetched_at"] = datetime.utcnow()
                 logger.info(f"Fetched live USD/INR rate: {rate}")
+                track("frankfurter", True)
                 return rate
         except Exception as e:
             logger.warning(f"Failed to fetch live FX rate: {e}. Using fallback {FX_FALLBACK_RATE}")
+            track("frankfurter", False, error=str(e))
             return FX_FALLBACK_RATE
 
 

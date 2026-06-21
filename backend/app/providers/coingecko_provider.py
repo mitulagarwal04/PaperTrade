@@ -1,9 +1,11 @@
 from datetime import datetime, timezone
+from typing import Optional
 
 import httpx
 
 from app.providers.base import BaseProvider, ProviderError, RateLimitError
 from app.providers.schemas import AssetPrice
+from app.utils.api_metrics import track
 
 
 class CoinGeckoProvider(BaseProvider):
@@ -38,7 +40,7 @@ class CoinGeckoProvider(BaseProvider):
     def rate_limit_delay(self) -> float:
         return 6.0  # 10 calls/min = 6 sec between
 
-    async def fetch_price(self, symbol: str) -> AssetPrice:
+    async def fetch_price(self, symbol: str, exchange: Optional[str] = None) -> AssetPrice:
         """Fetch current crypto price from CoinGecko."""
         coin_id = self._normalize_symbol(symbol)
 
@@ -63,6 +65,7 @@ class CoinGeckoProvider(BaseProvider):
                 if price is None:
                     raise ProviderError(f"No USD price for {symbol}")
 
+                track("coingecko", True)
                 return AssetPrice(
                     symbol=symbol.upper(),
                     price=float(price),
@@ -73,9 +76,12 @@ class CoinGeckoProvider(BaseProvider):
 
         except httpx.HTTPStatusError as e:
             if e.response.status_code == 429:
+                track("coingecko", False, rate_limited=True, error=str(e))
                 raise RateLimitError(f"CoinGecko rate limit exceeded: {e}")
+            track("coingecko", False, error=str(e))
             raise ProviderError(f"CoinGecko HTTP error: {e}")
         except Exception as e:
+            track("coingecko", False, error=str(e))
             raise ProviderError(f"CoinGecko fetch failed for {symbol}: {e}")
 
     async def health_check(self) -> bool:

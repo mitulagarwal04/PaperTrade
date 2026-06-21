@@ -1,9 +1,9 @@
 ================================================================================
                    PaperTrade - Complete Manual Testing Guide
-                  Phases 1-4: Prices, Orders, Charts, Signals
+                   Phases 1-5: Prices, Orders, Charts, Signals, AI Advisor
 ================================================================================
 
-This guide walks you through EVERY feature built in Phases 1 through 4,
+This guide walks you through EVERY feature built in Phases 1 through 5,
 from environment setup to testing charts, drawing tools, and AI signals.
 
 ================================================================================
@@ -51,8 +51,76 @@ Step 1.5: Create Backend Environment File
     silently skipped (no error, just empty results).
 
 Step 1.6: Verify Environment File
------------------------------------
+----------------------------------- 
     cat .env
+
+Step 1.7: Required API Keys
+-----------------------------
+    PaperTrade has moved beyond free-only APIs. Below is every key you may
+    need, what it unlocks, and where to get it. Only ANTHROPIC_API_KEY is
+    strictly recommended — others are optional with fallbacks.
+
+    1.7.1: ANTHROPIC_API_KEY (Recommended — AI Advisor explanations)
+        What it does: Generates natural-language explanations for AI
+        Advisor buy/sell/hold recommendations. Without it, the rule engine
+        still computes action + confidence but explanation text is empty.
+        Where to get it: https://console.anthropic.com/ > API Keys
+        Pricing: Free tier includes $5 trial credit. $0.003/1K input tokens
+        for Claude Haiku (used by PaperTrade).
+        Daily cap: $0.50/day (hard-coded in backend, configurable).
+
+    1.7.2: NEWSAPI_KEY (Optional — News signals)
+        What it does: Fetches financial news for sentiment analysis. Used
+        by Phase 4 Signals to compute news-based sentiment scores.
+        Where to get it: https://newsapi.org/register > Free tier (100
+        requests/day, 1-month history).
+        Fallback: Yahoo Finance RSS feed (no key needed, more limited).
+
+    1.7.3: ALPHA_VANTAGE_KEY (Optional — Alternative price data)
+        What it does: Used as a secondary data source for equities and
+        forex when Yahoo Finance data is stale or throttled.
+        Where to get it: https://www.alphavantage.co/support/#api-key
+        Free tier: 5 calls/min, 500 calls/day.
+        Fallback: yfinance (default, normally sufficient).
+
+    1.7.4: TWELVEDATA_KEY (Optional — Commodity prices)
+        What it does: Provides real-time commodity data (gold, crude oil,
+        etc.) not reliably available from Yahoo Finance.
+        Where to get it: https://twelvedata.com/apikey > Free tier (800
+        calls/day, 8 calls/min).
+        Fallback: Skipped if not set (commodity feature limited).
+
+    1.7.5: POLYGON_API_KEY (Optional — Extended market data)
+        What it does: Alternative for extended-hours stock data. Only
+        needed if testing after-hours trading scenarios.
+        Where to get it: https://polygon.io/dashboard/signup > Free tier
+        (free tier queries/minute limited).
+
+    1.7.6: FINNHUB_API_KEY (Optional — Real-time news)
+        What it does: Alternate real-time news feed for sentiment analysis.
+        Where to get it: https://finnhub.   io/register > Free tier (60
+        calls/min).
+        Fallback: NewsAPI + Yahoo Finance RSS.
+
+    Summary table:
+
+        Key                    Required    Fallback           Daily Limit
+        ─────────────────────────────────────────────────────────────────
+        ANTHROPIC_API_KEY      No*         Rule engine only   $0.50/day cap
+        NEWSAPI_KEY            No          Yahoo RSS          100 req/day
+        ALPHA_VANTAGE_KEY      No          yfinance           500 req/day
+        TWELVEDATA_KEY         No          Unavailable        800 req/day
+        POLYGON_API_KEY        No          yfinance           depends
+        FINNHUB_API_KEY        No          NewsAPI+Yahoo      60 req/min
+
+        * Recommended but not strictly required. All core features work
+          without it, but AI Advisor explanations will be empty.
+
+    To add a key to your .env, edit backend/.env and add a line like:
+        ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxx
+
+    Then restart the backend:
+        cd /home/pichuu/Desktop/PaperTrade/backend && uvicorn app.main:app --reload
 
 ================================================================================
 SECTION 2: DATABASE SETUP
@@ -993,15 +1061,192 @@ SECTION 11: PHASE 4 - SIGNALS & SENTIMENT TESTING
     Default limit is 5.
 
 ================================================================================
-SECTION 12: DATABASE VERIFICATION
+SECTION 12: PHASE 5 - AI ADVISOR TESTING
+================================================================================
+
+Phase 5 adds AI-powered buy/sell/hold recommendations with explanations and
+confidence scores. Recommendations appear as a bento card on the chart page,
+with optional LLM-generated explanations (via Claude API) and chart markers.
+
+PREREQUISITE: ANTHROPIC_API_KEY must be set in backend/.env for LLM-generated
+explanations. Without it, the rule-based engine still provides recommendations
+but explanation will be empty. See Step 1.5 to configure.
+
+12.1: Recommendation API - Backend
+------------------------------------
+    In FastAPI Docs (/docs):
+    1. Find "GET /api/v1/advisor/{symbol}/recommendation"
+    2. Click "Try it out"
+    3. Enter symbol: "AAPL"
+    4. Click "Execute"
+
+    Expected Response (200 OK):
+    {
+      "symbol": "AAPL",
+      "action": "BUY",
+      "confidence": 72,
+      "explanation": "RSI at 32 suggests oversold conditions while MACD
+                      shows a bullish crossover. Sentiment is positive
+                      at +45, reinforcing the buy signal.",
+      "factors": [
+        {"name": "RSI", "value": "32.1", "signal": "bullish", "weight": 15},
+        {"name": "MACD", "value": "1.23 (bullish)", "signal": "bullish", "weight": 10},
+        {"name": "Sentiment", "value": "+45.0", "signal": "bullish", "weight": 25}
+      ],
+      "is_llm_generated": true
+    }
+
+    Possible action values: "BUY", "SELL", "HOLD"
+    Confidence range: 0-100 (null if insufficient data)
+
+    If ANTHROPIC_API_KEY is NOT set:
+    - explanation will be null
+    - is_llm_generated will be false
+    - action and confidence still computed from rule engine
+
+12.2: Insufficient Data
+-------------------------
+    Test with a symbol that has little or no price history:
+    GET /api/v1/advisor/UNKNOWN/recommendation
+
+    Expected: 404 Not Found (unknown asset)
+
+    For a valid asset with < 20 days of price data:
+    Expected action: "HOLD", confidence: null, explanation: null
+
+12.3: Force Refresh
+---------------------
+    GET /api/v1/advisor/AAPL/recommendation?force_refresh=true
+
+    Expected: Forces a fresh computation instead of returning cached result.
+    Slower response than cached version.
+
+12.4: Frontend - AI Advisor Card on Chart Page
+-------------------------------------------------
+    1. Navigate to http://localhost:5173/chart/AAPL
+    2. Wait for the chart to load
+    3. Scroll down below the chart to the "Signals" section
+
+    Expected: An "AI Advisor" bento card appears at the top of the
+    signals panel, ABOVE the sentiment gauge. The card shows:
+    - A lightbulb icon (amber)
+    - "AI Advisor" heading
+    - Action badge: green "BUY", red "SELL", or gray "HOLD"
+    - "AI" badge (small, rounded) if LLM explanation available
+    - Confidence bar: green (>60), yellow (40-60), red (<40)
+    - 1-2 sentence explanation text (if LLM enabled)
+    - "Show details" / "Hide details" toggle button
+
+12.5: Expand Factor Breakdown
+-------------------------------
+    1. On the chart page, find the AI Advisor card
+    2. Click "Show details"
+
+    Expected: A table of factors appears showing:
+    - Factor name (e.g., "RSI", "MACD", "Sentiment")
+    - Signal icon: green up arrow (bullish), red down arrow (bearish),
+      gray dash (neutral)
+    - Current value (e.g., "32.1", "+45.0")
+    - Weight percentage (e.g., "15%", "25%")
+
+    3. Click "Hide details"
+
+    Expected: Factor table collapses, card returns to compact view.
+
+12.6: Chart Markers
+---------------------
+    On the chart page, look at the price chart:
+
+    Expected:
+    - A green diamond marker below the latest candle if AI says BUY
+    - A red diamond marker above the latest candle if AI says SELL
+    - A gray circle if AI says HOLD
+    - Marker label shows the action text (BUY/SELL/HOLD)
+
+    NOTE: Markers only appear when confidence is not null (sufficient data).
+
+12.7: Loading State
+---------------------
+    1. Open http://localhost:5173/chart/AAPL
+    2. Watch the AI Advisor card while data loads
+
+    Expected: Brief skeleton/pulse animation with placeholder bars
+    (shimmer effect). After data loads, the card renders with real content.
+
+12.8: Real-Time Updates (WebSocket)
+--------------------------------------
+    1. Open http://localhost:5173/chart/AAPL
+    2. Keep the page open
+    3. Check browser DevTools > Network > WS tab
+
+    Expected: Every ~5 minutes, a WebSocket message with type
+    "recommendations" arrives. The AI Advisor card updates automatically
+    if the recommendation changed.
+
+    Message format:
+    { "type": "recommendations", "data": { "AAPL": { "action": "BUY", ... } } }
+
+12.9: Rule Engine Behavior (No LLM Key)
+------------------------------------------
+    If ANTHROPIC_API_KEY is NOT set:
+
+    1. Call GET /api/v1/advisor/AAPL/recommendation
+    2. Check response: is_llm_generated = false, explanation = null
+    3. Action and confidence are still computed correctly
+    4. Frontend card shows action badge and confidence bar
+       but no explanation text and no "AI" badge
+
+    This is expected (graceful degradation - rule engine works standalone).
+
+12.10: Test Different Assets
+------------------------------
+    Test recommendations for different asset types:
+
+    Stocks:   GET /api/v1/advisor/AAPL/recommendation
+              GET /api/v1/advisor/MSFT/recommendation
+              GET /api/v1/advisor/GOOGL/recommendation
+
+    Crypto:   GET /api/v1/advisor/BTC-USD/recommendation
+              GET /api/v1/advisor/ETH-USD/recommendation
+
+    NSE:      GET /api/v1/advisor/TCS.NS/recommendation
+              GET /api/v1/advisor/RELIANCE.NS/recommendation
+
+    Each should return valid recommendations. Tactics differ:
+    - Stocks use RSI, SMA, MACD, Bollinger, Volume, Sentiment, Insider
+    - Crypto may show different indicator values (24/7 market)
+
+12.11: Background Task Logs
+-----------------------------
+    Check the backend server terminal for background task logs:
+
+    Expected log messages (every 5 minutes):
+    "Computing recommendations for N assets (LLM: True)"
+
+    If recommendations changed since last cycle:
+    "Broadcast N recommendation changes via WS"
+
+    If LLM cost cap reached ($5/day):
+    LLM explanations will be disabled for remaining cycles.
+
+12.12: Cache Behavior
+-----------------------
+    1. Call GET /api/v1/advisor/AAPL/recommendation (first time = compute)
+    2. Call GET /api/v1/advisor/AAPL/recommendation again (within 5 min)
+
+    Second call should return instantly from in-memory cache.
+    Call with force_refresh=true to bypass cache.
+
+================================================================================
+SECTION 13: DATABASE VERIFICATION
 ================================================================================
 
 Connect to database and inspect all tables:
 
     sudo -u postgres psql papertrade
 
-12.1: List All Tables
-----------------------
+13.1: List All Tables
+---------------------
     \dt
 
     Expected tables:
@@ -1014,48 +1259,54 @@ Connect to database and inspect all tables:
     - asset_signals
     - sentiment_scores
     - insider_trades
+    - ai_recommendations
 
-12.2: Check Orders
+13.2: Check Orders
 --------------------
     SELECT id, symbol, side, order_type, status, quantity, filled_quantity FROM orders;
 
-12.3: Check Trade Fills
+13.3: Check Trade Fills
 -------------------------
     SELECT order_id, symbol, quantity, price, slippage_pct, execution_latency_ms FROM trade_fills;
 
-12.4: Check Portfolio Lots
+13.4: Check Portfolio Lots
 ---------------------------
     SELECT symbol, quantity, remaining_quantity, cost_basis, is_closed, realized_pnl FROM portfolio_lots;
 
-12.5: Check User Cash
+13.5: Check User Cash
 -----------------------
     SELECT user_id, cash_inr, currency FROM user_cash;
 
-12.6: Check Order History
+13.6: Check Order History
 ---------------------------
     SELECT o.id, o.symbol, o.side, o.status, tf.price, tf.slippage_pct
     FROM orders o
     LEFT JOIN trade_fills tf ON o.id = tf.order_id;
 
-12.7: Check Signal Data
+13.7: Check Signal Data
 --------------------------
     SELECT symbol, source_type, source_name, title, sentiment_score FROM asset_signals LIMIT 20;
 
-12.8: Check Sentiment Scores
+13.8: Check Sentiment Scores
 -------------------------------
     SELECT symbol, score, news_count, social_count, insider_count FROM sentiment_scores;
 
-12.9: Check Insider Trades
+13.9: Check Insider Trades
 -----------------------------
     SELECT symbol, insider_name, transaction_type, shares, price, filing_date FROM insider_trades LIMIT 10;
+
+13.10: Check AI Recommendations
+---------------------------------
+    SELECT symbol, action, confidence, is_llm_generated, explanation, created_at
+    FROM ai_recommendations ORDER BY created_at DESC LIMIT 10;
 
     \q to quit
 
 ================================================================================
-SECTION 13: FRONTEND PAGES - COMPLETE WALKTHROUGH
+SECTION 14: FRONTEND PAGES - COMPLETE WALKTHROUGH
 ================================================================================
 
-13.1: Dashboard (/)
+14.1: Dashboard (/)
 ----------------------
     http://localhost:5173/
 
@@ -1064,7 +1315,7 @@ SECTION 13: FRONTEND PAGES - COMPLETE WALKTHROUGH
     - Live price widgets for default symbols
     - Quick access to other pages
 
-13.2: Portfolio (/portfolio)
+14.2: Portfolio (/portfolio)
 -------------------------------
     http://localhost:5173/portfolio
 
@@ -1075,7 +1326,7 @@ SECTION 13: FRONTEND PAGES - COMPLETE WALKTHROUGH
     - Total portfolio value
     - Reset portfolio button
 
-13.3: Orders (/orders)
+14.3: Orders (/orders)
 -------------------------
     http://localhost:5173/orders
 
@@ -1084,7 +1335,7 @@ SECTION 13: FRONTEND PAGES - COMPLETE WALKTHROUGH
     - Order history table (status, fills, timestamps)
     - Filter by status tabs
 
-13.4: Assets (/assets)
+14.4: Assets (/assets)
 ------------------------
     http://localhost:5173/assets
 
@@ -1092,25 +1343,26 @@ SECTION 13: FRONTEND PAGES - COMPLETE WALKTHROUGH
     - List of supported assets with live prices
     - Click on an asset to navigate to its chart page
 
-13.5: Chart (/chart/:symbol)
+14.5: Chart (/chart/:symbol)
 -------------------------------
     http://localhost:5173/chart/AAPL
 
-    Covered in Sections 9-10 above.
+    Covered in Sections 9-10 above. Also see Section 12 for AI Advisor
+    card and chart marker testing.
 
-13.6: Signals (/signals)
+14.6: Signals (/signals)
 ---------------------------
     http://localhost:5173/signals
 
     Covered in Section 11 above.
 
-13.7: Settings (/settings)
+14.7: Settings (/settings)
 ------------------------------
     http://localhost:5173/settings
 
     Expected: Application settings page.
 
-13.8: Navigation
+14.8: Navigation
 -------------------
     Desktop (lg+): Left sidebar with links to all pages
     Mobile: Bottom tab bar (Dashboard, Portfolio, Orders, Assets, Settings)
@@ -1119,10 +1371,10 @@ SECTION 13: FRONTEND PAGES - COMPLETE WALKTHROUGH
     Access Signals via direct URL or sidebar link (desktop only).
 
 ================================================================================
-SECTION 14: RUN AUTOMATED TESTS
+SECTION 15: RUN AUTOMATED TESTS
 ================================================================================
 
-14.1: Run All Backend Tests
+15.1: Run All Backend Tests
 ------------------------------
     cd /home/pichuu/Desktop/PaperTrade/backend
     source ../venv/bin/activate
@@ -1130,12 +1382,12 @@ SECTION 14: RUN AUTOMATED TESTS
 
     Expected: All 28 tests pass.
 
-14.2: Run Specific Test Files
+15.2: Run Specific Test Files
 -------------------------------
     pytest tests/test_orders.py -v
     pytest tests/test_portfolio.py -v
 
-14.3: Run Frontend Tests (if available)
+15.3: Run Frontend Tests (if available)
 -----------------------------------------
     cd /home/pichuu/Desktop/PaperTrade/frontend
     npm test
@@ -1143,18 +1395,18 @@ SECTION 14: RUN AUTOMATED TESTS
     Or specifically the indicators test:
     npx vitest run src/components/chart/indicators/indicators.test.ts
 
-14.4: Run with Coverage (optional backend)
+15.4: Run with Coverage (optional backend)
 ---------------------------------------------
     pip install pytest-cov
     pytest tests/ --cov=app --cov-report=html
 
 ================================================================================
-SECTION 15: BACKGROUND TASKS (Order Monitor)
+SECTION 16: BACKGROUND TASKS (Order Monitor)
 ================================================================================
 
 The order_monitor.py runs every 5 seconds to check limit orders.
 
-15.1: Create Limit Order Below Market
+16.1: Create Limit Order Below Market
 ----------------------------------------
     POST /api/v1/orders
     {
@@ -1167,19 +1419,19 @@ The order_monitor.py runs every 5 seconds to check limit orders.
 
     Note the order ID.
 
-15.2: Check Order Monitor Logs
+16.2: Check Order Monitor Logs
 ---------------------------------
     In the server logs, watch for:
     "Checking N open orders for price conditions"
 
-15.3: Order Stays Open
+16.3: Order Stays Open
 ------------------------
     GET /api/v1/orders/{id}
 
     Should stay OPEN until market price drops to 150
 
 ================================================================================
-SECTION 16: COMPLETE VERIFICATION CHECKLIST
+SECTION 17: COMPLETE VERIFICATION CHECKLIST
 ================================================================================
 
 PHASE 1 - Prices & WebSocket
@@ -1276,21 +1528,48 @@ PHASE 4 - Signals & Sentiment
 [ ] DB caching works (second API call is faster)
 [ ] limit query parameter works on news/social/insider
 
+PHASE 5 - AI Advisor
+----------------------
+[ ] RECOMMENDATION API endpoint returns valid response for AAPL
+[ ] Response includes action (BUY/SELL/HOLD), confidence, factors
+[ ] LLM explanation present when ANTHROPIC_API_KEY is set
+[ ] LLM explanation null and is_llm_generated=false without key
+[ ] 404 for unknown symbols
+[ ] HOLD + null confidence for assets with insufficient history
+[ ] force_refresh=true bypasses cache
+[ ] AI Advisor bento card visible on chart page
+[ ] Action badge shows correct color (green/red/gray)
+[ ] AI badge visible when LLM explanation available
+[ ] Confidence bar renders with correct color
+[ ] Explanation text visible (when LLM enabled)
+[ ] "Show details" expands factor breakdown table
+[ ] "Hide details" collapses factor breakdown
+[ ] Green diamond chart marker for BUY recommendation
+[ ] Red diamond chart marker for SELL recommendation
+[ ] Gray circle chart marker for HOLD recommendation
+[ ] Loading skeleton animations on initial load
+[ ] WebSocket pushes recommendation updates every 5 min
+[ ] Card auto-updates on WS push
+[ ] Background task logs show compute and broadcast messages
+[ ] Recommendations cache returns instant on repeat calls
+[ ] ANTHROPIC_API_KEY configurable via backend/.env
+[ ] Works with stocks (AAPL, MSFT), crypto (BTC-USD), NSE (TCS.NS)
+
 ================================================================================
-SECTION 17: CLEANUP
+SECTION 18: CLEANUP
 ================================================================================
 
-17.1: Stop Servers
+18.1: Stop Servers
 --------------------
     Ctrl+C in the terminal running uvicorn (backend)
     Ctrl+C in the terminal running npm run dev (frontend)
 
-17.2: Reset Database (optional)
+18.2: Reset Database (optional)
 ---------------------------------
     sudo -u postgres psql -c "DROP DATABASE papertrade;"
     sudo -u postgres psql -c "CREATE DATABASE papertrade;"
 
-17.3: Remove Virtual Environment (optional)
+18.3: Remove Virtual Environment (optional)
 ---------------------------------------------
     deactivate
     rm -rf /home/pichuu/Desktop/PaperTrade/venv

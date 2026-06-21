@@ -36,7 +36,7 @@ function convertToLine(data: CandleData[]): LineData[] {
 export function ChartContainer({
   data,
   chartType = 'candlestick',
-  height = 500,
+  height,
   onInit,
 }: ChartContainerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -48,6 +48,8 @@ export function ChartContainer({
   // Mount effect: create chart instance, series, and ResizeObserver once.
   useEffect(() => {
     if (!containerRef.current) return;
+
+    const initialHeight = height ?? (containerRef.current.clientHeight || 500);
 
     const chart = createChart(containerRef.current, {
       layout: {
@@ -72,7 +74,7 @@ export function ChartContainer({
         timeVisible: true,
       },
       width: containerRef.current.clientWidth,
-      height,
+      height: initialHeight,
       rightPriceScale: {
         scaleMargins: { top: 0.1, bottom: 0.2 },
         mode: 2, // PriceScaleMode.Normal
@@ -94,10 +96,12 @@ export function ChartContainer({
     chartRef.current = chart;
     seriesRef.current = series;
 
-    // ResizeObserver for responsive chart width
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        chart.applyOptions({ width: entry.contentRect.width });
+        chart.applyOptions({
+          width: entry.contentRect.width,
+          height: entry.contentRect.height,
+        });
       }
     });
     observer.observe(containerRef.current);
@@ -181,5 +185,5 @@ export function ChartContainer({
     });
   }, [chartType, data]);
 
-  return <div ref={containerRef} className="w-full" style={{ height }} />;
+  return <div ref={containerRef} className="w-full" style={{ height: height ?? "100%", minHeight: height }} />;
 }

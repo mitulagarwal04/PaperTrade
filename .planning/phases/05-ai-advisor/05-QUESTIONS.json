@@ -1,0 +1,195 @@
+{
+  "phase": "05-ai-advisor",
+  "generated_at": "2026-06-17T00:00:00.000Z",
+  "stats": {
+    "total": 12,
+    "answered": 0,
+    "chat_more": 0,
+    "remaining": 12
+  },
+  "sections": [
+    {
+      "id": "engine",
+      "title": "Recommendation Engine",
+      "questions": [
+        {
+          "id": "Q-01",
+          "title": "Engine type: rule-based vs ML vs LLM",
+          "context": "Tech stack recommends rule-based + simple ML for v1. No existing AI code. VADER sentiment + indicators (RSI, SMA, MACD) already available. LLM (Claude API) costs $ and adds latency but gives best explanations. scikit-learn is installed.",
+          "options": [
+            { "id": "a", "label": "Pure rule-based (Recommended)", "description": "Weighted score combining TA indicators + sentiment + insider trades. Fast, free, fully interpretable. Easy to explain: 'RSI oversold + bullish sentiment = BUY'. No API costs." },
+            { "id": "b", "label": "Hybrid: rule-based + LLM explanations", "description": "Rule-based score for recommendation + confidence. LLM generates natural language explanation from the factor breakdown. Best UX but adds ~$0.01 per explanation." },
+            { "id": "c", "label": "scikit-learn classifier", "description": "Train a model on historical data with labels derived from future price movement. More sophisticated but needs training pipeline, synthetic labels, and backtesting." }
+          ],
+          "answer": null,
+          "chat_more": "",
+          "status": "unanswered"
+        },
+        {
+          "id": "Q-02",
+          "title": "Refresh model: periodic vs on-demand vs hybrid",
+          "context": "Phase 4 signals use hybrid: periodic Celery sync (15-30 min) + on-demand fetch. ChartSignalsPanel does Promise.all on page load. AI recs could follow same pattern or be purely on-demand.",
+          "options": [
+            { "id": "a", "label": "Periodic background task (Recommended)", "description": "Celery task computes recs for all assets every 5-15 min. Cached in DB + memory. Frontend reads cache. Predictable load, fast reads. Matches signal sync pattern." },
+            { "id": "b", "label": "On-demand per page load", "description": "Compute recommendation when user views asset page. Simpler (no background jobs). Risk: slow first load (~2-3s for all indicator calcs)." },
+            { "id": "c", "label": "Hybrid: periodic + WebSocket push", "description": "Background task computes + pushes rec via WS to all connected clients. Most real-time but most complex. Only useful if recs change meaningfully every few seconds." }
+          ],
+          "answer": null,
+          "chat_more": "",
+          "status": "unanswered"
+        }
+      ]
+    },
+    {
+      "id": "inputs",
+      "title": "Input Factors & Scoring",
+      "questions": [
+        {
+          "id": "Q-03",
+          "title": "TA indicators to use for scoring",
+          "context": "Frontend has RSI, SMA/EMA, MACD, Bollinger Bands, Volume analysis already. Backend can port these to Python/pandas. Which indicators feed into the recommendation score?",
+          "options": [
+            { "id": "a", "label": "All available indicators (Recommended)", "description": "RSI for momentum, SMA/EMA crossovers for trend, MACD for trend strength, Bollinger for volatility, Volume for confirmation. Most comprehensive signal." },
+            { "id": "b", "label": "Core subset: RSI + SMA crossover + MACD", "description": "RSI (oversold/overbought) + SMA/EMA crossover (trend direction) + MACD (momentum). Simpler and more battle-tested. Bollinger/volume as secondary." },
+            { "id": "c", "label": "Single indicator strategy", "description": "Pick one strategy (e.g., RSI-based only). Simplest to implement and explain, but less robust." }
+          ],
+          "answer": null,
+          "chat_more": "",
+          "status": "unanswered"
+        },
+        {
+          "id": "Q-04",
+          "title": "External factor weighting",
+          "context": "Phase 4 provides sentiment score (-100 to +100), insider trade summaries, and news headlines. How much weight do these get vs TA indicators in the final score?",
+          "options": [
+            { "id": "a", "label": "Equal weighted: TA 50% + Sentiment 25% + Insider 25%", "description": "Technical analysis primary driver. Sentiment and insider trading add conviction but don't override TA. Balanced approach." },
+            { "id": "b", "label": "TA-dominant: TA 70% + Sentiment 20% + Insider 10%", "description": "Price action is king. Sentiment and insider trades are supplementary signals. Good for avoiding noise-driven recommendations." },
+            { "id": "c", "label": "Adaptive weighting", "description": "Weights shift based on signal strength. If insider buys heavily → increase insider weight. If sentiment is extreme → increase sentiment weight. More complex but adaptive." }
+          ],
+          "answer": null,
+          "chat_more": "",
+          "status": "unanswered"
+        },
+        {
+          "id": "Q-05",
+          "title": "Portfolio context in recommendations",
+          "context": "User may already hold a position. Should the recommendation consider existing holdings? E.g., 'You already own AAPL — HOLD' even if TA says BUY.",
+          "options": [
+            { "id": "a", "label": "Portfolio-aware (Recommended)", "description": "Consider existing position. If user already holds, bias toward HOLD. If no position, bias toward the signal direction. More realistic advisor behavior." },
+            { "id": "b", "label": "Pure asset analysis only", "description": "Always recommend based on market data alone. User decides how it fits their portfolio. Simpler, cleaner signal." }
+          ],
+          "answer": null,
+          "chat_more": "",
+          "status": "unanswered"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "title": "UI & Placement",
+      "questions": [
+        {
+          "id": "Q-06",
+          "title": "Recommendation display style",
+          "context": "SentimentGauge exists as a horizontal color bar (-100 to +100). Could reuse pattern for confidence bar. Badge or card are also options.",
+          "options": [
+            { "id": "a", "label": "Bento card with badge + confidence bar + explanation", "description": "Compact card showing BUY/SELL/HOLD badge, confidence %, mini confidence bar, and 1-line explanation. Expandable for details. Matches modern fintech UI." },
+            { "id": "b", "label": "SentimentGauge-style bar (reuse)", "description": "Horizontal confidence bar from -100 to +100 with BUY/HOLD/SELL labels. Minimal, reuses existing pattern, tiny footprint." },
+            { "id": "c", "label": "Badge only on asset row", "description": "Small colored badge (BUY green/SELL red/HOLD gray) with confidence tooltip. Least intrusive, least informative at a glance." }
+          ],
+          "answer": null,
+          "chat_more": "",
+          "status": "unanswered"
+        },
+        {
+          "id": "Q-07",
+          "title": "Where to show recommendations",
+          "context": "Chart page: chart on top, signals panel below. Dashboard shows portfolio + positions. Asset list shows all assets. Recommendation could appear in multiple places.",
+          "options": [
+            { "id": "a", "label": "Chart page only — above signals (Recommended)", "description": "Recommendation card at top of ChartSignalsPanel, before the news/social feed. User sees rec when analyzing an asset. Most focused." },
+            { "id": "b", "label": "Chart page + Dashboard widget", "description": "Chart page rec + 'Top picks today' dashboard widget showing best BUY/SELL candidates. More visible, more useful for discovering trades." },
+            { "id": "c", "label": "Chart page + Dashboard + Asset list badge", "description": "Small BUY/SELL badge on each asset row in AssetsPage. Most pervasive but risks being noise if many assets show the same signal." }
+          ],
+          "answer": null,
+          "chat_more": "",
+          "status": "unanswered"
+        },
+        {
+          "id": "Q-08",
+          "title": "Explanation reveal interaction",
+          "context": "AI-05 requires 'detailed reasoning on demand'. Need a pattern for showing why a recommendation was made.",
+          "options": [
+            { "id": "a", "label": "Expandable card (click to expand factors)", "description": "Small card with badge + confidence. Click expands inline showing factor breakdown (RSI: 32 → bullish, Sentiment: +45 → bullish, etc.). No modal, no navigation." },
+            { "id": "b", "label": "Sheet/slide-out panel", "description": "Click opens a right-side sheet with full recommendation detail. Reuses existing Sheet component. More space for charts showing indicators." },
+            { "id": "c", "label": "Tooltip on hover", "description": "Hover over badge shows 1-line explanation. Least intrusive. Click opens nothing. Simplest but limits detail." }
+          ],
+          "answer": null,
+          "chat_more": "",
+          "status": "unanswered"
+        },
+        {
+          "id": "Q-09",
+          "title": "Chart annotations for recommendations",
+          "context": "Phase 4 deferred chart annotations (vertical markers on the price chart showing when signals occurred). Phase 5 could add buy/sell markers at recommendation timestamps.",
+          "options": [
+            { "id": "a", "label": "Add buy/sell markers on chart (Recommended)", "description": "Green/red vertical markers on the lightweight chart at timestamps when AI recommended BUY/SELL. User sees rec in context of price action. Feasible via TradingView LW markers API." },
+            { "id": "b", "label": "No chart annotations this phase", "description": "Keep recs in text panel only. Add chart markers in a future phase. Simpler, avoids TradingView LW marker complexity." }
+          ],
+          "answer": null,
+          "chat_more": "",
+          "status": "unanswered"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data & Storage",
+      "questions": [
+        {
+          "id": "Q-10",
+          "title": "Recommendation storage model",
+          "context": "AssetSignal and SentimentScore are persisted in PostgreSQL with in-memory cache. AI recommendations could follow the same pattern or be ephemeral.",
+          "options": [
+            { "id": "a", "label": "Persist in DB + memory cache (Recommended)", "description": "New AIRecommendation table in PostgreSQL. Periodic task writes recs. In-memory cache for fast reads. Survives restarts. Enables rec history and backtesting." },
+            { "id": "b", "label": "Memory cache only (ephemeral)", "description": "Compute recommendations and store only in memory with TTL. Lost on restart. Simpler, no migration needed. Fine if recs recompute quickly." }
+          ],
+          "answer": null,
+          "chat_more": "",
+          "status": "unanswered"
+        },
+        {
+          "id": "Q-11",
+          "title": "Asset scope for periodic computation",
+          "context": "616 assets in DB. Computing all TA indicators for all assets takes time. Need to decide which assets get periodic recommendations.",
+          "options": [
+            { "id": "a", "label": "All 616 assets (Recommended)", "description": "Compute for every asset in the seed. Background task takes longer but ensures coverage. User can view rec for any asset immediately." },
+            { "id": "b", "label": "Only actively watched assets", "description": "Compute recs on-demand and cache. Track 'most viewed' assets and prioritize those. Faster background cycle. Misses discovery use case." },
+            { "id": "c", "label": "User's portfolio + watchlist only", "description": "Only compute for assets the user holds or has searched. Minimal compute. Misses discovery entirely." }
+          ],
+          "answer": null,
+          "chat_more": "",
+          "status": "unanswered"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "title": "Edge Cases & Error Handling",
+      "questions": [
+        {
+          "id": "Q-12",
+          "title": "Handling insufficient data",
+          "context": "Newly listed assets, thinly traded stocks, or assets with short yfinance history may not have enough data for meaningful TA indicator calculations.",
+          "options": [
+            { "id": "a", "label": "Show 'Insufficient data' with confidence = N/A", "description": "Graceful degradation. Show neutral HOLD recommendation with 'Not enough trading history' explanation. No fake confidence score." },
+            { "id": "b", "label": "Default to HOLD with low confidence", "description": "Always show HOLD with confidence score based on whatever data exists (even if only price). Never show 'unknown' state." },
+            { "id": "c", "label": "Use sentiment-only fallback", "description": "If TA data is insufficient, use only sentiment + insider signals. Better than HOLD default if there's meaningful external signal data." }
+          ],
+          "answer": null,
+          "chat_more": "",
+          "status": "unanswered"
+        }
+      ]
+    }
+  ]
+}

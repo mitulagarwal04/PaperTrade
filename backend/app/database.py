@@ -41,9 +41,14 @@ async def get_session() -> AsyncSession:
 
 
 async def init_db():
-    """Initialize database tables."""
-    global _engine
+    """Initialize database tables and seed assets."""
+    global _engine, _session_factory
     if _engine is None:
         make_session_factory()
     async with _engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+    from app.seed.seed_assets import seed_assets
+    async with _session_factory() as session:
+        inserted = await seed_assets(session)
+        if inserted:
+            print(f"Seeded {inserted} assets from CSV files")

@@ -14,3 +14,8 @@ aiosqlite==0.20.0
 vaderSentiment==3.3.2
 feedparser==6.0.12
 python-dotenv==1.0.1
+pandas>=2.0.0
+langchain>=0.3.0
+langchain-anthropic>=0.3.0
+langchain-openai>=0.3.0
+langchain-core>=0.3.0

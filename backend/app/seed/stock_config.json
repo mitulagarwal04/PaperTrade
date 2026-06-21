@@ -1,0 +1,4930 @@
+[
+  {
+    "exchange": "COMMODITY",
+    "symbol": "GOLD",
+    "name": "Gold",
+    "asset_type": "commodity",
+    "currency": "USD",
+    "is_active": true
+  },
+  {
+    "exchange": "COMMODITY",
+    "symbol": "SILVER",
+    "name": "Silver",
+    "asset_type": "commodity",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "CRYPTO",
+    "symbol": "BTC-USD",
+    "name": "Bitcoin",
+    "asset_type": "crypto",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "CRYPTO",
+    "symbol": "ETH-USD",
+    "name": "Ethereum",
+    "asset_type": "crypto",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "CRYPTO",
+    "symbol": "SOL-USD",
+    "name": "Solana",
+    "asset_type": "crypto",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "CRYPTO",
+    "symbol": "ADA-USD",
+    "name": "Cardano",
+    "asset_type": "crypto",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "CRYPTO",
+    "symbol": "DOT-USD",
+    "name": "Polkadot",
+    "asset_type": "crypto",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ATR",
+    "name": "AptarGroup Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "RELIANCE",
+    "name": "Reliance Industries Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": true
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "TCS",
+    "name": "Tata Consultancy Services Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "HDFCBANK",
+    "name": "HDFC Bank Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "INFY",
+    "name": "Infosys Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "ICICIBANK",
+    "name": "ICICI Bank Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "KOTAKBANK",
+    "name": "Kotak Mahindra Bank Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "SBIN",
+    "name": "State Bank of India",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "BHARTIARTL",
+    "name": "Bharti Airtel Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "ITC",
+    "name": "ITC Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "BAJFINANCE",
+    "name": "Bajaj Finance Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "ASIANPAINT",
+    "name": "Asian Paints Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "MARUTI",
+    "name": "Maruti Suzuki India Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "HCLTECH",
+    "name": "HCL Technologies Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "SUNPHARMA",
+    "name": "Sun Pharmaceutical Industries Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "AXISBANK",
+    "name": "Axis Bank Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "TITAN",
+    "name": "Titan Company Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "NTPC",
+    "name": "NTPC Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "ONGC",
+    "name": "Oil and Natural Gas Corporation Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "POWERGRID",
+    "name": "Power Grid Corporation of India Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "ULTRACEMCO",
+    "name": "UltraTech Cement Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "BAJAJFINSV",
+    "name": "Bajaj Finserv Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "WIPRO",
+    "name": "Wipro Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "ADANIPORTS",
+    "name": "Adani Ports and Special Economic Zone Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "LT",
+    "name": "Larsen & Toubro Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "HINDUNILVR",
+    "name": "Hindustan Unilever Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "INDUSINDBK",
+    "name": "IndusInd Bank Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "JSWSTEEL",
+    "name": "JSW Steel Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "TECHM",
+    "name": "Tech Mahindra Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "GRASIM",
+    "name": "Grasim Industries Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "DIVISLAB",
+    "name": "Divi's Laboratories Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "DRREDDY",
+    "name": "Dr. Reddy's Laboratories Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "BRITANNIA",
+    "name": "Britannia Industries Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "HDFCLIFE",
+    "name": "HDFC Life Insurance Company Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "SBILIFE",
+    "name": "SBI Life Insurance Company Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "CIPLA",
+    "name": "Cipla Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "APOLLOHOSP",
+    "name": "Apollo Hospitals Enterprise Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "COALINDIA",
+    "name": "Coal India Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "TATAMOTORS",
+    "name": "Tata Motors Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "TATASTEEL",
+    "name": "Tata Steel Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "BAJAJ-AUTO",
+    "name": "Bajaj Auto Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "NESTLEIND",
+    "name": "Nestle India Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "M&M",
+    "name": "Mahindra & Mahindra Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "EICHERMOT",
+    "name": "Eicher Motors Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "HINDALCO",
+    "name": "Hindalco Industries Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "HEROMOTOCO",
+    "name": "Hero MotoCorp Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "TATACONSUM",
+    "name": "Tata Consumer Products Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "BPCL",
+    "name": "Bharat Petroleum Corporation Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "HINDCOPPER",
+    "name": "Hindustan Copper Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "UPL",
+    "name": "UPL Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NSE",
+    "symbol": "PIDILITIND",
+    "name": "Pidilite Industries Ltd",
+    "asset_type": "stock",
+    "currency": "INR",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "AAPL",
+    "name": "Apple Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ABNB",
+    "name": "Airbnb Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ADBE",
+    "name": "Adobe Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ADP",
+    "name": "Automatic Data Processing Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ADSK",
+    "name": "Autodesk Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "AKAM",
+    "name": "Akamai Technologies Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ALGN",
+    "name": "Align Technology Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ALXN",
+    "name": "Alexion Pharmaceuticals Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "AMAT",
+    "name": "Applied Materials Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "AMD",
+    "name": "Advanced Micro Devices Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "AMGN",
+    "name": "Amgen Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "AMZN",
+    "name": "Amazon.com Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ANSS",
+    "name": "ANSYS Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ASML",
+    "name": "ASML Holding NV",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ATVI",
+    "name": "Activision Blizzard Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "AVGO",
+    "name": "Broadcom Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "BIDU",
+    "name": "Baidu Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "BIIB",
+    "name": "Biogen Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "BKNG",
+    "name": "Booking Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "BMRN",
+    "name": "Biomarin Pharmaceutical Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CDNS",
+    "name": "Cadence Design Systems Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CEG",
+    "name": "Constellation Energy Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CERN",
+    "name": "Cerner Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CHKP",
+    "name": "Check Point Software Technologies Ltd",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CHTR",
+    "name": "Charter Communications Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CMCSA",
+    "name": "Comcast Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CPRT",
+    "name": "Copart Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CRM",
+    "name": "Salesforce Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CRWD",
+    "name": "CrowdStrike Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CSCO",
+    "name": "Cisco Systems Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CSX",
+    "name": "CSX Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CTAS",
+    "name": "Cintas Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CTSH",
+    "name": "Cognizant Technology Solutions Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "CTXS",
+    "name": "Citrix Systems Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "DDOG",
+    "name": "Datadog Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "DLTR",
+    "name": "Dollar Tree Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "DXCM",
+    "name": "DexCom Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "EA",
+    "name": "Electronic Arts Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "EBAY",
+    "name": "eBay Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ENPH",
+    "name": "Enphase Energy Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "EXPE",
+    "name": "Expedia Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "FAST",
+    "name": "Fastenal Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "FISV",
+    "name": "Fiserv Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "FOX",
+    "name": "Fox Corp (Class B)",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "FOXA",
+    "name": "Fox Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "FTNT",
+    "name": "Fortinet Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "GFS",
+    "name": "GlobalFoundries Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "GILD",
+    "name": "Gilead Sciences Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "GOOGL",
+    "name": "Alphabet Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "HOLX",
+    "name": "Hologic Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "IDXX",
+    "name": "IDEXX Laboratories Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ILMN",
+    "name": "Illumina Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "INCY",
+    "name": "Incyte Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "INTC",
+    "name": "Intel Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "INTU",
+    "name": "Intuit Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ISRG",
+    "name": "Intuitive Surgical Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "JD",
+    "name": "JD.com Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "KDP",
+    "name": "Keurig Dr Pepper Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "KLAC",
+    "name": "KLA Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "LRCX",
+    "name": "Lam Research Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "LULU",
+    "name": "Lululemon Athletica Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "MAR",
+    "name": "Marriott International Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "MCHP",
+    "name": "Microchip Technology Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "MDLZ",
+    "name": "Mondelez International Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "MELI",
+    "name": "MercadoLibre Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "META",
+    "name": "Meta Platforms Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "MNST",
+    "name": "Monster Beverage Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "MRNA",
+    "name": "Moderna Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "MRVL",
+    "name": "Marvell Technology Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "MSFT",
+    "name": "Microsoft Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "MU",
+    "name": "Micron Technology Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "NFLX",
+    "name": "Netflix Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "NTES",
+    "name": "NetEase Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "NVDA",
+    "name": "NVIDIA Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "NXPI",
+    "name": "NXP Semiconductors NV",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ODFL",
+    "name": "Old Dominion Freight Line Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "OKTA",
+    "name": "Okta Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ON",
+    "name": "ON Semiconductor Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ORLY",
+    "name": "ORelly Automotive Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "PANW",
+    "name": "Palo Alto Networks Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "PAYX",
+    "name": "Paychex Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "PCAR",
+    "name": "PACCAR Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "PINS",
+    "name": "Pinterest Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "PYPL",
+    "name": "PayPal Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "QCOM",
+    "name": "Qualcomm Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "REGN",
+    "name": "Regeneron Pharmaceuticals Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ROST",
+    "name": "Ross Stores Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "SBUX",
+    "name": "Starbucks Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "SGEN",
+    "name": "Seagen Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "SIRI",
+    "name": "Sirius XM Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "SNPS",
+    "name": "Synopsys Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "SPLK",
+    "name": "Splunk Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "SWKS",
+    "name": "Skyworks Solutions Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "T",
+    "name": "AT&T Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "TEAM",
+    "name": "Atlassian Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "TMUS",
+    "name": "T-Mobile US Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "TSLA",
+    "name": "Tesla Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "TTD",
+    "name": "Trade Desk Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "TXN",
+    "name": "Texas Instruments Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "VRSK",
+    "name": "Verisk Analytics Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "VRSN",
+    "name": "VeriSign Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "VRTX",
+    "name": "Vertex Pharmaceuticals Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "VZ",
+    "name": "Verizon Communications Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "WBA",
+    "name": "Walgreens Boots Alliance Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "WBD",
+    "name": "Warner Bros Discovery Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "WDAY",
+    "name": "Workday Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ZBRA",
+    "name": "Zebra Technologies Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NASDAQ",
+    "symbol": "ZS",
+    "name": "Zscaler Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AAL",
+    "name": "American Airlines Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ABBV",
+    "name": "AbbVie Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ABT",
+    "name": "Abbott Laboratories",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ACN",
+    "name": "Accenture PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ADM",
+    "name": "Archer-Daniels-Midland Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AEE",
+    "name": "Ameren Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AEP",
+    "name": "American Electric Power Co Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AES",
+    "name": "AES Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AFL",
+    "name": "Aflac Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AIG",
+    "name": "American International Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AJG",
+    "name": "Arthur J Gallagher & Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ALB",
+    "name": "Albemarle Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ALK",
+    "name": "Alaska Air Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ALL",
+    "name": "Allstate Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AME",
+    "name": "AMETEK Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AMT",
+    "name": "American Tower Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AON",
+    "name": "Aon PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AOS",
+    "name": "AO Smith Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "APA",
+    "name": "APA Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "APD",
+    "name": "Air Products and Chemicals Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "APH",
+    "name": "Amphenol Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ARE",
+    "name": "Alexandria Real Estate Equities Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AVB",
+    "name": "AvalonBay Communities Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AVY",
+    "name": "Avery Dennison Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AWK",
+    "name": "American Water Works Co Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AXP",
+    "name": "American Express Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AYI",
+    "name": "Acuity Brands Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BA",
+    "name": "Boeing Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BAC",
+    "name": "Bank of America Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BALL",
+    "name": "Ball Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BAX",
+    "name": "Baxter International Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BBY",
+    "name": "Best Buy Co Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BC",
+    "name": "Brunswick Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BEN",
+    "name": "Franklin Resources Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BG",
+    "name": "Bunge Global SA",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BK",
+    "name": "BNY Mellon",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BKR",
+    "name": "Baker Hughes Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BLK",
+    "name": "BlackRock Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BMY",
+    "name": "Bristol-Myers Squibb Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BR",
+    "name": "Broadridge Financial Solutions Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BRK.B",
+    "name": "Berkshire Hathaway Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BSX",
+    "name": "Boston Scientific Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BXP",
+    "name": "Boston Properties Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "C",
+    "name": "Citigroup Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CAG",
+    "name": "Conagra Brands Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CARR",
+    "name": "Carrier Global Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CAT",
+    "name": "Caterpillar Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CB",
+    "name": "Chubb Ltd",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CBOE",
+    "name": "Cboe Global Markets Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CBRE",
+    "name": "CBRE Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CCI",
+    "name": "Crown Castle Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CCL",
+    "name": "Carnival Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CF",
+    "name": "CF Industries Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CFG",
+    "name": "Citizens Financial Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CHD",
+    "name": "Church & Dwight Co Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CHRW",
+    "name": "CH Robinson Worldwide Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CI",
+    "name": "Cigna Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CINF",
+    "name": "Cincinnati Financial Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CL",
+    "name": "Colgate-Palmolive Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CLX",
+    "name": "Clorox Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CMA",
+    "name": "Comerica Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CME",
+    "name": "CME Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CMI",
+    "name": "Cummins Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CMS",
+    "name": "CMS Energy Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CNC",
+    "name": "Centene Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CNP",
+    "name": "CenterPoint Energy Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "COF",
+    "name": "Capital One Financial Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "COP",
+    "name": "ConocoPhillips",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "COST",
+    "name": "Costco Wholesale Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CPB",
+    "name": "Campbell Soup Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CPT",
+    "name": "Camden Property Trust",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CRL",
+    "name": "Charles River Laboratories International Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CSL",
+    "name": "Carlisle Cos Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CTRA",
+    "name": "Coterra Energy Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CTS",
+    "name": "CTS Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CUBE",
+    "name": "CubeSmart",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CVS",
+    "name": "CVS Health Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CVX",
+    "name": "Chevron Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "D",
+    "name": "Dominion Energy Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DAL",
+    "name": "Delta Air Lines Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DD",
+    "name": "Dupont De Nemours Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DE",
+    "name": "Deere & Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DFS",
+    "name": "Discover Financial Services",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DGX",
+    "name": "Quest Diagnostics Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DHI",
+    "name": "DR Horton Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DHR",
+    "name": "Danaher Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DIS",
+    "name": "Walt Disney Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DLR",
+    "name": "Digital Realty Trust Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DOW",
+    "name": "Dow Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DRE",
+    "name": "Duke Realty Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DRI",
+    "name": "Darden Restaurants Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DTE",
+    "name": "DTE Energy Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DUK",
+    "name": "Duke Energy Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DVA",
+    "name": "DaVita Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DVN",
+    "name": "Devon Energy Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DXC",
+    "name": "DXC Technology Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ECL",
+    "name": "Ecolab Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ED",
+    "name": "Consolidated Edison Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EIX",
+    "name": "Edison International",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EL",
+    "name": "Estee Lauder Cos Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EMR",
+    "name": "Emerson Electric Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EOG",
+    "name": "EOG Resources Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EQIX",
+    "name": "Equinix Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EQR",
+    "name": "Equity Residential",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ERIC",
+    "name": "Ericsson ADR",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ES",
+    "name": "Eversource Energy",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ESS",
+    "name": "Essex Property Trust Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ETN",
+    "name": "Eaton Corp PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ETR",
+    "name": "Entergy Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ETSY",
+    "name": "Etsy Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EVRG",
+    "name": "Evergy Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EW",
+    "name": "Edwards Lifesciences Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EXC",
+    "name": "Exelon Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EXPD",
+    "name": "Expeditors International of Washington Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EXR",
+    "name": "Extra Space Storage Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "F",
+    "name": "Ford Motor Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FANG",
+    "name": "Diamondback Energy Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FCX",
+    "name": "Freeport-McMoRan Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FDX",
+    "name": "FedEx Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FE",
+    "name": "FirstEnergy Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FFIV",
+    "name": "F5 Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FHN",
+    "name": "First Horizon Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FIS",
+    "name": "Fidelity National Information Services Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FITB",
+    "name": "Fifth Third Bancorp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FL",
+    "name": "Foot Locker Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FLS",
+    "name": "Flowserve Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FMC",
+    "name": "FMC Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FNF",
+    "name": "Fidelity National Financial Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FR",
+    "name": "First Industrial Realty Trust Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FRT",
+    "name": "Federal Realty Investment Trust",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FTV",
+    "name": "Fortive Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GD",
+    "name": "General Dynamics Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GE",
+    "name": "General Electric Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GEHC",
+    "name": "GE HealthCare Technologies Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GIS",
+    "name": "General Mills Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GL",
+    "name": "Globe Life Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GLW",
+    "name": "Corning Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GM",
+    "name": "General Motors Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GNRC",
+    "name": "Generac Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GPC",
+    "name": "Genuine Parts Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GPN",
+    "name": "Global Payments Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GPS",
+    "name": "Gap Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GS",
+    "name": "Goldman Sachs Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": true
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GT",
+    "name": "Goodyear Tire & Rubber Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GWW",
+    "name": "WW Grainger Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HAL",
+    "name": "Halliburton Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HAS",
+    "name": "Hasbro Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HBAN",
+    "name": "Huntington Bancshares Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HCA",
+    "name": "HCA Healthcare Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HD",
+    "name": "Home Depot Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HES",
+    "name": "Hess Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HIG",
+    "name": "Hartford Financial Services Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HLT",
+    "name": "Hilton Worldwide Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HOG",
+    "name": "Harley-Davidson Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HON",
+    "name": "Honeywell International Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HPE",
+    "name": "Hewlett Packard Enterprise Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HPQ",
+    "name": "HP Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HRB",
+    "name": "H&R Block Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HRL",
+    "name": "Hormel Foods Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HST",
+    "name": "Host Hotels & Resorts Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HSY",
+    "name": "Hershey Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HUM",
+    "name": "Humana Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HWM",
+    "name": "Howmet Aerospace Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "IBM",
+    "name": "International Business Machines Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ICE",
+    "name": "Intercontinental Exchange Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "IEX",
+    "name": "IDEX Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "IFF",
+    "name": "International Flavors & Fragrances Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "IP",
+    "name": "International Paper Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "IPG",
+    "name": "Interpublic Group of Cos Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "IR",
+    "name": "Ingersoll Rand Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ITW",
+    "name": "Illinois Tool Works Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "IVZ",
+    "name": "Invesco Ltd",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "J",
+    "name": "Jacobs Solutions Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "JBHT",
+    "name": "JB Hunt Transport Services Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "JCI",
+    "name": "Johnson Controls International PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "JKHY",
+    "name": "Jack Henry & Associates Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "JLL",
+    "name": "Jones Lang LaSalle Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "JNJ",
+    "name": "Johnson & Johnson",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "JNPR",
+    "name": "Juniper Networks Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "JPM",
+    "name": "JPMorgan Chase & Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "K",
+    "name": "Kellanova",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KEY",
+    "name": "KeyCorp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KEYS",
+    "name": "Keysight Technologies Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KHC",
+    "name": "Kraft Heinz Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KIM",
+    "name": "Kimco Realty Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KKR",
+    "name": "KKR & Co Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KMB",
+    "name": "Kimberly-Clark Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KMI",
+    "name": "Kinder Morgan Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KMX",
+    "name": "CarMax Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KO",
+    "name": "Coca-Cola Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KR",
+    "name": "Kroger Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "L",
+    "name": "Loews Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LDOS",
+    "name": "Leidos Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LEG",
+    "name": "Leggett & Platt Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LEN",
+    "name": "Lennar Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LH",
+    "name": "LabCorp Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LHX",
+    "name": "L3Harris Technologies Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LIN",
+    "name": "Linde PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LLY",
+    "name": "Eli Lilly and Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LMT",
+    "name": "Lockheed Martin Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LNC",
+    "name": "Lincoln National Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LOW",
+    "name": "Lowe's Cos Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LW",
+    "name": "Lamb Weston Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LYB",
+    "name": "LyondellBasell Industries NV",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LYV",
+    "name": "Live Nation Entertainment Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "M",
+    "name": "Macy's Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MA",
+    "name": "Mastercard Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MAA",
+    "name": "Mid-America Apartment Communities Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MAS",
+    "name": "Masco Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MCD",
+    "name": "McDonalds Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MCK",
+    "name": "McKesson Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MCO",
+    "name": "Moodys Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MDT",
+    "name": "Medtronic PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MET",
+    "name": "MetLife Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MGM",
+    "name": "MGM Resorts International",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MHK",
+    "name": "Mohawk Industries Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MKC",
+    "name": "McCormick & Co Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MKTX",
+    "name": "MarketAxess Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MLM",
+    "name": "Martin Marietta Materials Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MMC",
+    "name": "Marsh & McLennan Cos Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MMM",
+    "name": "3M Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MO",
+    "name": "Altria Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MOH",
+    "name": "Molina Healthcare Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MOS",
+    "name": "Mosaic Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MPC",
+    "name": "Marathon Petroleum Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MRK",
+    "name": "Merck & Co Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MRO",
+    "name": "Marathon Oil Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MS",
+    "name": "Morgan Stanley",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MSCI",
+    "name": "MSCI Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MSI",
+    "name": "Motorola Solutions Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MTB",
+    "name": "M&T Bank Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "MTD",
+    "name": "Mettler-Toledo International Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NCLH",
+    "name": "Norwegian Cruise Line Holdings Ltd",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NDAQ",
+    "name": "NASDAQ Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NDSN",
+    "name": "Nordson Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NEE",
+    "name": "NextEra Energy Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NEM",
+    "name": "Newmont Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NKE",
+    "name": "Nike Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NOC",
+    "name": "Northrop Grumman Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NOV",
+    "name": "Nov Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NRG",
+    "name": "NRG Energy Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NSC",
+    "name": "Norfolk Southern Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NTAP",
+    "name": "NetApp Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NTRS",
+    "name": "Northern Trust Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NUE",
+    "name": "Nucor Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NWL",
+    "name": "Newell Brands Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "NWSA",
+    "name": "News Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "O",
+    "name": "Realty Income Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "OKE",
+    "name": "Oneok Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "OMC",
+    "name": "Omnicom Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ORCL",
+    "name": "Oracle Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "OTIS",
+    "name": "Otis Worldwide Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "OXY",
+    "name": "Occidental Petroleum Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "OZK",
+    "name": "Bank OZK",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PARA",
+    "name": "Paramount Global",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PAYC",
+    "name": "Paycom Software Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PBCT",
+    "name": "People's United Financial Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PBF",
+    "name": "PBF Energy Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PCG",
+    "name": "PG&E Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PEG",
+    "name": "Public Service Enterprise Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PEP",
+    "name": "PepsiCo Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PFE",
+    "name": "Pfizer Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PFG",
+    "name": "Principal Financial Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PG",
+    "name": "Procter & Gamble Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PGR",
+    "name": "Progressive Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PH",
+    "name": "Parker-Hannifin Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PHM",
+    "name": "PulteGroup Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PKG",
+    "name": "Packaging Corp of America",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PLD",
+    "name": "Prologis Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PM",
+    "name": "Philip Morris International Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PNC",
+    "name": "PNC Financial Services Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PNR",
+    "name": "Pentair PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PNW",
+    "name": "Pinnacle West Capital Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "POOL",
+    "name": "Pool Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PPG",
+    "name": "PPG Industries Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PPL",
+    "name": "PPL Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PRGO",
+    "name": "Perrigo Co PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PRU",
+    "name": "Prudential Financial Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PSA",
+    "name": "Public Storage",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PSX",
+    "name": "Phillips 66",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "PWR",
+    "name": "Quanta Services Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "RCL",
+    "name": "Royal Caribbean Group",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "REG",
+    "name": "Regency Centers Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "REXR",
+    "name": "Rexford Industrial Realty Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "RF",
+    "name": "Regions Financial Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "RHI",
+    "name": "Robert Half Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "RJF",
+    "name": "Raymond James Financial Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "RL",
+    "name": "Ralph Lauren Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ROK",
+    "name": "Rockwell Automation Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ROP",
+    "name": "Roper Technologies Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "RRC",
+    "name": "Range Resources Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "RS",
+    "name": "Reliance Steel & Aluminum Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "RSG",
+    "name": "Republic Services Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "RTX",
+    "name": "RTX Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "RVTY",
+    "name": "Revvity Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "S",
+    "name": "SentinelOne Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SBAC",
+    "name": "SBA Communications Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SCHW",
+    "name": "Charles Schwab Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SEE",
+    "name": "Sealed Air Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SHW",
+    "name": "Sherwin-Williams Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SIG",
+    "name": "Signet Jewelers Ltd",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SJM",
+    "name": "JM Smucker Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SLB",
+    "name": "Schlumberger NV",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SLG",
+    "name": "SL Green Realty Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SNA",
+    "name": "Snap-on Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SNX",
+    "name": "TD Synnex Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SO",
+    "name": "Southern Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SOLV",
+    "name": "Solventum Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SPG",
+    "name": "Simon Property Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SPGI",
+    "name": "S&P Global Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SRE",
+    "name": "Sempra Energy",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "STAG",
+    "name": "STAG Industrial Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "STE",
+    "name": "Steris PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "STLD",
+    "name": "Steel Dynamics Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "STT",
+    "name": "State Street Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "STX",
+    "name": "Seagate Technology Holdings PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "STZ",
+    "name": "Constellation Brands Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SWK",
+    "name": "Stanley Black & Decker Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SYF",
+    "name": "Synchrony Financial",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SYK",
+    "name": "Stryker Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "SYY",
+    "name": "Sysco Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TAP",
+    "name": "Molson Coors Beverage Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TDY",
+    "name": "Teledyne Technologies Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TEL",
+    "name": "TE Connectivity Ltd",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TFC",
+    "name": "Truist Financial Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TFX",
+    "name": "Teleflex Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TGT",
+    "name": "Target Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TJX",
+    "name": "TJX Cos Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TMO",
+    "name": "Thermo Fisher Scientific Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TNL",
+    "name": "Travel + Leisure Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TRGP",
+    "name": "Targa Resources Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TRMB",
+    "name": "Trimble Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TROW",
+    "name": "T Rowe Price Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TRV",
+    "name": "Travelers Cos Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TSCO",
+    "name": "Tractor Supply Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TSN",
+    "name": "Tyson Foods Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TT",
+    "name": "Trane Technologies PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TTEK",
+    "name": "Tetra Tech Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TTWO",
+    "name": "Take-Two Interactive Software Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TWLO",
+    "name": "Twilio Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "TXT",
+    "name": "Textron Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "UA",
+    "name": "Under Armour Inc Class C",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "UAA",
+    "name": "Under Armour Inc Class A",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "UDR",
+    "name": "UDR Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "UHS",
+    "name": "Universal Health Services Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ULTA",
+    "name": "Ulta Beauty Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "UNH",
+    "name": "UnitedHealth Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "UNM",
+    "name": "Unum Group",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "UNP",
+    "name": "Union Pacific Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "UPS",
+    "name": "United Parcel Service Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "URI",
+    "name": "United Rentals Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "USB",
+    "name": "US Bancorp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "V",
+    "name": "Visa Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "VFC",
+    "name": "VF Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "VLO",
+    "name": "Valero Energy Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "VLTO",
+    "name": "Veralto Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "VMC",
+    "name": "Vulcan Materials Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "VNO",
+    "name": "Vornado Realty Trust",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "VTR",
+    "name": "Ventas Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "VTRS",
+    "name": "Viatris Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WAB",
+    "name": "Wabtec Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WAT",
+    "name": "Waters Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WDC",
+    "name": "Western Digital Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WEC",
+    "name": "WEC Energy Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WELL",
+    "name": "Welltower Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WFC",
+    "name": "Wells Fargo & Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WHR",
+    "name": "Whirlpool Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WM",
+    "name": "Waste Management Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WMB",
+    "name": "Williams Cos Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WMT",
+    "name": "Walmart Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WPC",
+    "name": "WP Carey Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WRB",
+    "name": "WR Berkley Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WRK",
+    "name": "Westrock Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WST",
+    "name": "West Pharmaceutical Services Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WTRG",
+    "name": "Essential Utilities Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WTW",
+    "name": "Willis Towers Watson PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WY",
+    "name": "Weyerhaeuser Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "WYNN",
+    "name": "Wynn Resorts Ltd",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "XEL",
+    "name": "Xcel Energy Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "XOM",
+    "name": "Exxon Mobil Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "XRAY",
+    "name": "Dentsply Sirona Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "XRX",
+    "name": "Xerox Holdings Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "XYL",
+    "name": "Xylem Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "YUM",
+    "name": "Yum! Brands Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ZBH",
+    "name": "Zimmer Biomet Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ZION",
+    "name": "Zions Bancorp NA",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ZTS",
+    "name": "Zoetis Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "A",
+    "name": "Agilent Technologies Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BF.B",
+    "name": "Brown-Forman Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BHF",
+    "name": "Brighthouse Financial Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BIO",
+    "name": "Bio-Rad Laboratories Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CABO",
+    "name": "Cable One Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CACI",
+    "name": "CACI International Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CAH",
+    "name": "Cardinal Health Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LOGI",
+    "name": "Logitech International SA",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AIZ",
+    "name": "Assurant Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ALLE",
+    "name": "Allegion PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AMCR",
+    "name": "Amcor PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AMP",
+    "name": "Ameriprise Financial Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ATO",
+    "name": "Atmos Energy Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AVTR",
+    "name": "Avantor Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "AXON",
+    "name": "Axon Enterprise Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BKH",
+    "name": "Black Hills Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BRO",
+    "name": "Brown & Brown Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "BWA",
+    "name": "BorgWarner Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CDAY",
+    "name": "Ceridian HCM Holding Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CIEN",
+    "name": "Ciena Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CLH",
+    "name": "Clean Harbors Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CNHI",
+    "name": "CNH Industrial NV",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "COHR",
+    "name": "Coherent Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "COLB",
+    "name": "Columbia Banking System Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CR",
+    "name": " Crane Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CRI",
+    "name": "Carter's Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CSGP",
+    "name": "CoStar Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "CXT",
+    "name": "Crane NXT Co",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DCI",
+    "name": "Donaldson Co Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DELL",
+    "name": "Dell Technologies Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DINODFS",
+    "name": "Hess Midstream Operations LP",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DOV",
+    "name": "Dover Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DPZ",
+    "name": "Dominos Pizza Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "DT",
+    "name": "Dynatrace Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EAT",
+    "name": "Brinker International Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ELS",
+    "name": "Equity Lifestyle Properties Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EPAM",
+    "name": "Epam Systems Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EQT",
+    "name": "EQT Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "ESNT",
+    "name": "Essent Group Ltd",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EVR",
+    "name": " Evercore Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EXAS",
+    "name": "Exact Sciences Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "EXEL",
+    "name": "Exelixis Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FNB",
+    "name": "FNB Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "FND",
+    "name": "Floor & Decor Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GATX",
+    "name": " GATX Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GGG",
+    "name": "Graco Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GLPI",
+    "name": "Gaming and Leisure Properties Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "GXO",
+    "name": "GXO Logistics Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HCP",
+    "name": "HashCorp Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HGV",
+    "name": "Hilton Grand Vacations Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HII",
+    "name": "Huntington Ingalls Industries Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HLI",
+    "name": "Houlihan Lokey Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "HUBB",
+    "name": "Hubbell Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "INFA",
+    "name": "Informatica Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "IPGP",
+    "name": "IPG Photonics Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "IT",
+    "name": " Gartner Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "JEF",
+    "name": "Jefferies Financial Group Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "JHG",
+    "name": " Janus Henderson Group PLC",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KBR",
+    "name": "KBR Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KMPR",
+    "name": "Kemper Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KNX",
+    "name": "Knight-Swift Transportation Holdings Inc",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "KRC",
+    "name": "Kilroy Realty Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  },
+  {
+    "exchange": "NYSE",
+    "symbol": "LEA",
+    "name": "Lear Corp",
+    "asset_type": "stock",
+    "currency": "USD",
+    "is_active": false
+  }
+]

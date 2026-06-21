@@ -1,0 +1,6 @@
+exchange,symbol,name,asset_type,currency,sector,industry,isin
+CRYPTO,BTC-USD,Bitcoin,crypto,USD,,,
+CRYPTO,ETH-USD,Ethereum,crypto,USD,,,
+CRYPTO,SOL-USD,Solana,crypto,USD,,,
+CRYPTO,ADA-USD,Cardano,crypto,USD,,,
+CRYPTO,DOT-USD,Polkadot,crypto,USD,,,

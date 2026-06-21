@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AssetSearch } from "@/components/assets/AssetSearch";
 import { usePlaceOrder } from "@/hooks/useOrderMutations";
 import type { PlaceOrderParams } from "@/hooks/useOrderMutations";
 import { usePriceStore } from "@/stores/priceStore";
@@ -95,12 +96,7 @@ export function OrderForm({ open, onClose }: OrderFormProps) {
         <div className="space-y-4 mt-6">
           <div className="space-y-2">
             <label className="text-xs font-semibold text-muted">Symbol</label>
-            <Input
-              value={symbol}
-              onChange={(e) => setSymbol(e.target.value.toUpperCase())}
-              placeholder="e.g., AAPL"
-              className="bg-surface-3 border-border text-primary"
-            />
+            <AssetSearch value={symbol} onChange={setSymbol} />
             {referencePrice !== undefined && (
               <p className="text-xs text-secondary">
                 Ref: ₹{Number(referencePrice).toLocaleString("en-IN", { minimumFractionDigits: 2 })}

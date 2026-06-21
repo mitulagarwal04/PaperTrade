@@ -1,12 +1,14 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { Activity } from 'lucide-react';
-import { SignalSidebar } from '@/components/signals/SignalSidebar';
+import { Maximize2, Minimize2 } from 'lucide-react';
+import { ChartSignalsPanel } from '@/components/signals/ChartSignalsPanel';
 import { IChartApi, ISeriesApi, LineSeries, HistogramSeries, Time } from 'lightweight-charts';
 import { usePriceStore } from '@/stores/priceStore';
+import { useAdvisorStore } from '@/stores/advisorStore';
 import { useChartData } from '@/hooks/useChartData';
 import { useTimeframe } from '@/hooks/useTimeframe';
 import { useCandleAggregator } from '@/hooks/useCandleAggregator';
+import { useRecommendation } from '@/hooks/useRecommendation';
 import { ChartContainer, ChartContainerAPI } from '@/components/chart/ChartContainer';
 import { TimeframeSelector } from '@/components/chart/TimeframeSelector';
 import { PriceInfoBar } from '@/components/chart/PriceInfoBar';
@@ -38,6 +40,12 @@ export default function ChartPage() {
   const prices = usePriceStore((s) => s.prices);
   const priceData = symbol ? prices[symbol] : undefined;
 
+  const recommendation = useAdvisorStore((s) =>
+    symbol ? s.recommendations[symbol] : undefined,
+  );
+  const { data: recData } = useRecommendation(symbol);
+  const activeRec = recommendation ?? recData;
+
   // --- Drawing state ---
   const [activeTool, setActiveTool] = useState<DrawingTool>(null);
   const [drawings, setDrawings] = useState<Drawing[]>([]);
@@ -45,7 +53,7 @@ export default function ChartPage() {
   const historyRef = useRef<DrawingHistory>(createDrawingHistory());
   const chartContainerRef = useRef<HTMLDivElement>(null);
   const [chartSize, setChartSize] = useState({ width: 0, height: 0 });
-  const [signalsOpen, setSignalsOpen] = useState(false);
+  const [isMaximized, setIsMaximized] = useState(false);
 
   // ResizeObserver to track chart container dimensions for DrawingCanvas
   useEffect(() => {
@@ -257,6 +265,24 @@ export default function ChartPage() {
     chartApiRef.current.timeScale().fitContent();
   }, [candles]);
 
+  // Chart markers for AI advisor recommendations
+  useEffect(() => {
+    const series = seriesRef.current;
+    if (!series || !activeRec || activeRec.confidence === null) return;
+    const time = lastCandle?.time;
+    if (!time) return;
+    const markerColor =
+      activeRec.action === "BUY" ? "#22c55e" :
+      activeRec.action === "SELL" ? "#ef4444" : "#6b7280";
+    series.setMarkers([{
+      time: time as any,
+      position: activeRec.action === "BUY" ? "belowBar" : "aboveBar",
+      color: markerColor,
+      shape: activeRec.action === "HOLD" ? "circle" : "diamond",
+      text: activeRec.action,
+    }]);
+  }, [activeRec, lastCandle?.time, seriesRef.current]);
+
   // --- Indicator overlay helpers ---
   function addIndicatorToChart(
     id: string,
@@ -403,134 +429,201 @@ export default function ChartPage() {
         )}
       </div>
 
-      {/* Timeframe selector */}
-      <TimeframeSelector
-        defs={timeframeDefs}
-        active={range}
-        onChange={setRange}
-      />
-
-      {/* Chart type toggle — segmented button per UI-SPEC */}
-      <div className="flex justify-end">
-        <div className="inline-flex rounded-lg border border-border bg-surface-1 p-0.5">
-          {(['candlestick', 'line'] as const).map((type) => (
+      {/* Chart section — can be maximized */}
+      <div className={cn(isMaximized && "fixed inset-0 z-50 bg-background flex flex-col")}>
+        {isMaximized && (
+          <div className="flex items-center justify-between px-4 pt-3 pb-2 shrink-0 border-b border-border">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-sm font-semibold whitespace-nowrap">{symbol}</span>
+              <TimeframeSelector
+                defs={timeframeDefs}
+                active={range}
+                onChange={setRange}
+              />
+              <div className="inline-flex rounded-lg border border-border bg-surface-1 p-0.5 shrink-0">
+                {(['candlestick', 'line'] as const).map((type) => (
+                  <button
+                    key={type}
+                    onClick={() => setChartType(type)}
+                    className={cn(
+                      'px-2 py-0.5 text-xs font-medium rounded-md transition-colors duration-150 cursor-pointer',
+                      chartType === type
+                        ? 'bg-info text-white shadow-sm'
+                        : 'text-secondary hover:text-primary hover:bg-surface-2/50'
+                    )}
+                  >
+                    {type === 'candlestick' ? 'Candle' : 'Line'}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-1">
+                <IndicatorDropdown
+                  active={activeIndicators}
+                  onToggle={toggleIndicator}
+                />
+                {activeIndicators.map((id) => (
+                  <IndicatorChip key={id} id={id} onRemove={toggleIndicator} />
+                ))}
+                {activeIndicators.length > 0 && (
+                  <button
+                    onClick={clearAllIndicators}
+                    className="px-1.5 py-0.5 text-[10px] font-medium text-secondary hover:text-primary hover:bg-surface-2/50 rounded transition-colors cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+              <div className="shrink-0">
+                <DrawingToolbar
+                  activeTool={activeTool}
+                  onToolChange={setActiveTool}
+                  onUndo={handleUndo}
+                  onRedo={handleRedo}
+                  onDeleteSelected={handleDeleteSelected}
+                  onDeleteAll={handleDeleteAll}
+                  canUndo={canUndo}
+                  canRedo={canRedo}
+                  hasSelection={selectedId !== null}
+                  hasDrawings={drawings.length > 0}
+                />
+              </div>
+            </div>
             <button
-              key={type}
-              onClick={() => setChartType(type)}
-              className={cn(
-                'px-3 py-1 text-sm font-medium rounded-md transition-colors duration-150 cursor-pointer',
-                chartType === type
-                  ? 'bg-info text-white shadow-sm'
-                  : 'text-secondary hover:text-primary hover:bg-surface-2/50'
-              )}
+              onClick={() => setIsMaximized(false)}
+              className="shrink-0 p-1.5 rounded-md text-muted hover:text-primary hover:bg-surface-2 transition-colors cursor-pointer"
+              title="Exit fullscreen"
             >
-              {type === 'candlestick' ? 'Candlestick' : 'Line'}
+              <Minimize2 className="h-4 w-4" />
             </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Signals toggle */}
-      <div className="flex items-center gap-2">
-        <button
-          onClick={() => setSignalsOpen(true)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md border border-border bg-surface-1 hover:bg-surface-2 transition-colors duration-150 cursor-pointer"
-        >
-          <Activity className="h-4 w-4" />
-          Signals
-        </button>
-      </div>
-
-      {/* Indicator toolbar per UI-SPEC layout */}
-      <div className="flex items-center gap-2 flex-wrap">
-        <IndicatorDropdown
-          active={activeIndicators}
-          onToggle={toggleIndicator}
-        />
-        {activeIndicators.map((id) => (
-          <IndicatorChip key={id} id={id} onRemove={toggleIndicator} />
-        ))}
-        {activeIndicators.length > 0 && (
-          <button
-            onClick={clearAllIndicators}
-            className="px-2 py-0.5 text-xs font-medium text-secondary hover:text-primary hover:bg-surface-2/50 rounded-md transition-colors cursor-pointer"
-          >
-            Clear All
-          </button>
-        )}
-      </div>
-
-      {/* Drawing toolbar — right-aligned above chart */}
-      <div className="flex justify-end">
-        <DrawingToolbar
-          activeTool={activeTool}
-          onToolChange={setActiveTool}
-          onUndo={handleUndo}
-          onRedo={handleRedo}
-          onDeleteSelected={handleDeleteSelected}
-          onDeleteAll={handleDeleteAll}
-          canUndo={canUndo}
-          canRedo={canRedo}
-          hasSelection={selectedId !== null}
-          hasDrawings={drawings.length > 0}
-        />
-      </div>
-
-      {/* Chart area per UI-SPEC states */}
-      <div ref={chartContainerRef} className="bg-surface-1 border border-border rounded-lg overflow-hidden relative">
-        {isPending && candles.length === 0 && <ChartSkeleton />}
-
-        {isError && (
-          <div className="p-4">
-            <ErrorBanner
-              message={error?.message || `Could not load chart data for ${symbol}.`}
-              onRetry={() => refetch()}
-            />
           </div>
         )}
 
-        {!isError && candles.length > 0 && (
+        {!isMaximized && (
           <>
-            <ChartContainer
-              data={candles}
-              chartType={chartType}
-              onInit={handleChartInit}
-            />
-            {chartApiRef.current && seriesRef.current && chartSize.width > 0 && (
-              <DrawingCanvas
-                chartApi={chartApiRef.current}
-                seriesApi={seriesRef.current}
-                activeTool={activeTool}
-                drawings={drawings}
-                onDrawingsChange={handleDrawingsChange}
-                selectedId={selectedId}
-                onSelectDrawing={setSelectedId}
-                width={chartSize.width}
-                height={chartSize.height || 500}
+            <div className="flex items-center justify-between gap-2">
+              <TimeframeSelector
+                defs={timeframeDefs}
+                active={range}
+                onChange={setRange}
               />
-            )}
+              <button
+                onClick={() => setIsMaximized(true)}
+                className="shrink-0 p-2 rounded-md text-muted hover:text-primary hover:bg-surface-2 transition-colors cursor-pointer"
+                title="Maximize chart"
+              >
+                <Maximize2 className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex justify-end mt-2">
+              <div className="inline-flex rounded-lg border border-border bg-surface-1 p-0.5">
+                {(['candlestick', 'line'] as const).map((type) => (
+                  <button
+                    key={type}
+                    onClick={() => setChartType(type)}
+                    className={cn(
+                      'px-3 py-1 text-sm font-medium rounded-md transition-colors duration-150 cursor-pointer',
+                      chartType === type
+                        ? 'bg-info text-white shadow-sm'
+                        : 'text-secondary hover:text-primary hover:bg-surface-2/50'
+                    )}
+                  >
+                    {type === 'candlestick' ? 'Candlestick' : 'Line'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 flex-wrap mt-2">
+              <IndicatorDropdown
+                active={activeIndicators}
+                onToggle={toggleIndicator}
+              />
+              {activeIndicators.map((id) => (
+                <IndicatorChip key={id} id={id} onRemove={toggleIndicator} />
+              ))}
+              {activeIndicators.length > 0 && (
+                <button
+                  onClick={clearAllIndicators}
+                  className="px-2 py-0.5 text-xs font-medium text-secondary hover:text-primary hover:bg-surface-2/50 rounded-md transition-colors cursor-pointer"
+                >
+                  Clear All
+                </button>
+              )}
+            </div>
+
+            <div className="flex justify-end mt-2">
+              <DrawingToolbar
+                activeTool={activeTool}
+                onToolChange={setActiveTool}
+                onUndo={handleUndo}
+                onRedo={handleRedo}
+                onDeleteSelected={handleDeleteSelected}
+                onDeleteAll={handleDeleteAll}
+                canUndo={canUndo}
+                canRedo={canRedo}
+                hasSelection={selectedId !== null}
+                hasDrawings={drawings.length > 0}
+              />
+            </div>
           </>
         )}
 
-        {!isPending && !isError && candles.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="text-muted mb-4">
-              <svg className="w-12 h-12 mx-auto opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
-            </div>
-            <p className="text-base text-primary font-medium">
-              No chart data available for {symbol}
-            </p>
-            <p className="text-sm text-secondary mt-1">
-              The symbol may not support charting or no data exists for this timeframe.
-            </p>
-          </div>
-        )}
-      </div>
+        <div ref={chartContainerRef} className={cn(
+          "bg-surface-1 border border-border rounded-lg overflow-hidden relative",
+          isMaximized ? "flex-1 min-h-0 mx-4 mb-4" : ""
+        )}>
+          {isPending && candles.length === 0 && <ChartSkeleton />}
 
-      {/* Signals sidebar */}
-      <SignalSidebar symbol={symbol || ''} open={signalsOpen} onOpenChange={setSignalsOpen} />
+          {isError && (
+            <div className="p-4">
+              <ErrorBanner
+                message={error?.message || `Could not load chart data for ${symbol}.`}
+                onRetry={() => refetch()}
+              />
+            </div>
+          )}
+
+          {!isError && candles.length > 0 && (
+            <>
+              <ChartContainer
+                data={candles}
+                chartType={chartType}
+                onInit={handleChartInit}
+              />
+              {chartApiRef.current && seriesRef.current && chartSize.width > 0 && (
+                <DrawingCanvas
+                  chartApi={chartApiRef.current}
+                  seriesApi={seriesRef.current}
+                  activeTool={activeTool}
+                  drawings={drawings}
+                  onDrawingsChange={handleDrawingsChange}
+                  selectedId={selectedId}
+                  onSelectDrawing={setSelectedId}
+                  width={chartSize.width}
+                  height={chartSize.height || 500}
+                />
+              )}
+            </>
+          )}
+
+          {!isPending && !isError && candles.length === 0 && (
+            <div className="flex flex-col items-center justify-center py-16 text-center">
+              <div className="text-muted mb-4">
+                <svg className="w-12 h-12 mx-auto opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </div>
+              <p className="text-base text-primary font-medium">
+                No chart data available for {symbol}
+              </p>
+              <p className="text-sm text-secondary mt-1">
+                The symbol may not support charting or no data exists for this timeframe.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
 
       {/* Price info bar */}
       <PriceInfoBar
@@ -540,6 +633,9 @@ export default function ChartPage() {
         close={lastCandle?.close ?? null}
         volume={lastCandle?.volume ?? null}
       />
+
+      {/* Signals section below chart */}
+      <ChartSignalsPanel symbol={symbol || ''} />
     </div>
   );
 }

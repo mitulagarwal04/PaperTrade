@@ -1,5 +1,5 @@
 import logging
-from typing import List
+from typing import List, Optional
 
 from app.providers.base import BaseProvider, ProviderError
 from app.providers.schemas import AssetPrice
@@ -19,11 +19,13 @@ class ProviderRegistry:
     async def fetch_price(
         self,
         symbol: str,
+        exchange: Optional[str] = None,
     ) -> AssetPrice:
         """Fetch price trying providers in priority order.
 
         Args:
             symbol: Asset symbol to fetch
+            exchange: Optional exchange for provider symbol normalization
 
         Returns:
             AssetPrice from first successful provider
@@ -40,7 +42,7 @@ class ProviderRegistry:
 
             try:
                 logger.info(f"Fetching {symbol} from {provider.name}")
-                price = await provider.fetch_price(symbol)
+                price = await provider.fetch_price(symbol, exchange=exchange)
                 logger.info(f"Successfully fetched {symbol} from {provider.name}")
                 return price
             except ProviderError as e:
@@ -61,12 +63,24 @@ class ProviderRegistry:
         """Create registry with default providers."""
         from app.providers.yfinance_provider import YFinanceProvider
         from app.providers.coingecko_provider import CoinGeckoProvider
+        from app.providers.alphavantage_provider import AlphaVantageProvider
+        from app.providers.finnhub_provider import FinnhubProvider
+        from app.utils.keyring import KeyRing
         from app.config import get_settings
 
         if settings is None:
             settings = get_settings()
 
         providers = [YFinanceProvider()]
+
+        av_keys = KeyRing.from_env(settings.alphavantage_api_key)
+        if av_keys.has_keys:
+            providers.append(AlphaVantageProvider(key_ring=av_keys))
+
+        fh_keys = KeyRing.from_env(settings.finnhub_api_key)
+        if fh_keys.has_keys:
+            providers.append(FinnhubProvider(key_ring=fh_keys))
+
         providers.append(CoinGeckoProvider(api_key=settings.coingecko_api_key))
 
         return cls(providers)

@@ -76,6 +76,12 @@ class Order(Base):
     currency: Mapped[str] = mapped_column(
         String(3), default="USD", nullable=False
     )  # original currency
+    exchange: Mapped[Optional[str]] = mapped_column(
+        String(10), nullable=True
+    )  # routing exchange (NSE, BSE, NASDAQ, etc.)
+    routing: Mapped[Optional[str]] = mapped_column(
+        String(20), nullable=True
+    )  # routing type (REGULAR, DARK_POOL)
     reserved_inr: Mapped[Decimal] = mapped_column(
         Numeric(19, 2), default=Decimal("0")
     )  # cash reserved for this order

@@ -178,7 +178,7 @@ async def lifespan(app: FastAPI):
     # Start background tasks
     app.state.price_task = asyncio.create_task(broadcast_prices(app))
     app.state.order_task = asyncio.create_task(check_orders(app))
-    # app.state.advisor_task = asyncio.create_task(compute_all_recommendations(app))  # DISABLED - needs more fixes
+    app.state.advisor_task = asyncio.create_task(compute_all_recommendations(app))
 
     yield
 

@@ -33,6 +33,8 @@ export function OrderForm({ open, onClose }: OrderFormProps) {
   const [quantity, setQuantity] = useState("");
   const [price, setPrice] = useState("");
   const [stopPrice, setStopPrice] = useState("");
+  const [exchange, setExchange] = useState("");
+  const [darkPool, setDarkPool] = useState(false);
   const [validationError, setValidationError] = useState("");
 
   const placeOrder = usePlaceOrder();
@@ -63,6 +65,8 @@ export function OrderForm({ open, onClose }: OrderFormProps) {
       order_type: orderType as PlaceOrderParams["order_type"],
       quantity: qty,
     };
+    if (exchange) params.exchange = exchange;
+    if (darkPool) params.routing = "DARK_POOL";
     if (orderType === "LIMIT" && price) params.price = parseFloat(price);
     if (["STOP_LOSS", "TAKE_PROFIT"].includes(orderType) && stopPrice) params.stop_price = parseFloat(stopPrice);
 
@@ -76,6 +80,8 @@ export function OrderForm({ open, onClose }: OrderFormProps) {
         setQuantity("");
         setPrice("");
         setStopPrice("");
+        setExchange("");
+        setDarkPool(false);
         setSide("BUY");
         setOrderType("MARKET");
         onClose();
@@ -147,6 +153,37 @@ export function OrderForm({ open, onClose }: OrderFormProps) {
                 <SelectItem value="TAKE_PROFIT">Take Profit</SelectItem>
               </SelectContent>
             </Select>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-xs font-semibold text-muted">Exchange</label>
+            <Select value={exchange} onValueChange={setExchange}>
+              <SelectTrigger className="bg-surface-3 border-border text-primary">
+                <SelectValue placeholder="Auto" />
+              </SelectTrigger>
+              <SelectContent className="bg-surface-2 border-border text-primary">
+                <SelectItem value=" ">Auto</SelectItem>
+                <SelectItem value="NSE">NSE</SelectItem>
+                <SelectItem value="NASDAQ">NASDAQ</SelectItem>
+                <SelectItem value="NYSE">NYSE</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="flex items-center justify-between">
+            <label className="text-xs font-semibold text-muted">Dark Pool</label>
+            <button
+              type="button"
+              onClick={() => setDarkPool(!darkPool)}
+              className={cn(
+                "px-3 py-1 rounded text-xs font-medium transition-colors cursor-pointer",
+                darkPool
+                  ? "bg-info text-info-foreground"
+                  : "bg-surface-3 text-secondary hover:bg-surface-2"
+              )}
+            >
+              {darkPool ? "ON" : "OFF"}
+            </button>
           </div>
 
           <div className="space-y-2">

@@ -32,6 +32,8 @@ def _check_cost_cap() -> bool:
 
 
 async def compute_all_recommendations(app_state) -> None:
+    await asyncio.sleep(30)  # startup delay — let DB init + first price broadcast complete
+
     from app.database import make_session_factory
     from app.models.asset import Asset
     from app.services.ai_advisor.service import AIAdvisorService

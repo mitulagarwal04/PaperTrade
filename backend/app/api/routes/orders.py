@@ -24,6 +24,8 @@ class OrderCreateRequest(BaseModel):
     quantity: Decimal = Field(..., gt=0)
     price: Optional[Decimal] = Field(None, gt=0)
     stop_price: Optional[Decimal] = Field(None, gt=0)
+    exchange: Optional[str] = Field(None, max_length=10)
+    routing: Optional[str] = Field(None, max_length=20)
 
     @field_validator("symbol")
     @classmethod
@@ -56,6 +58,8 @@ class OrderResponse(BaseModel):
     status: str
     currency: str
     reserved_inr: Decimal
+    exchange: Optional[str] = None
+    routing: Optional[str] = None
     created_at: datetime
     updated_at: datetime
     filled_at: Optional[datetime]
@@ -110,6 +114,8 @@ async def to_order_response(order: Order, include_fills: bool = True) -> OrderRe
         status=order.status.value,
         currency=order.currency,
         reserved_inr=order.reserved_inr,
+        exchange=order.exchange,
+        routing=order.routing,
         created_at=order.created_at,
         updated_at=order.updated_at,
         filled_at=order.filled_at,
@@ -144,6 +150,8 @@ async def place_order(
             quantity=request.quantity,
             price=request.price,
             stop_price=request.stop_price,
+            exchange=request.exchange,
+            routing=request.routing,
         )
     except ValueError as e:
         raise HTTPException(

@@ -8,6 +8,8 @@ export interface PlaceOrderParams {
   quantity: number;
   price?: number;
   stop_price?: number;
+  exchange?: string;
+  routing?: string;
 }
 
 export function usePlaceOrder() {

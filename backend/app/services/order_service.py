@@ -105,6 +105,8 @@ class OrderService:
         quantity: Decimal,
         price: Optional[Decimal] = None,
         stop_price: Optional[Decimal] = None,
+        exchange: Optional[str] = None,
+        routing: Optional[str] = None,
     ) -> Order:
         """Place a new order.
 
@@ -115,6 +117,8 @@ class OrderService:
             quantity: Amount to trade
             price: Limit price (required for LIMIT, optional for others)
             stop_price: Trigger price (required for STOP_LOSS, TAKE_PROFIT)
+            exchange: Exchange for routing (overrides asset default)
+            routing: Routing type (REGULAR, DARK_POOL)
 
         Returns:
             Created Order
@@ -139,7 +143,7 @@ class OrderService:
         asset = result.scalar_one_or_none()
         if asset is None:
             raise ValueError(f"Asset {symbol} not found or inactive")
-        exchange = asset.exchange
+        exchange = exchange or asset.exchange
         currency = asset.currency
 
         # Get current price for cash calculation (and market orders)
@@ -174,6 +178,8 @@ class OrderService:
             stop_price=stop_price,
             status=OrderStatus.OPEN,  # Open for fill monitoring
             currency=currency,
+            exchange=exchange,
+            routing=routing,
             reserved_inr=reserved_inr,
         )
 

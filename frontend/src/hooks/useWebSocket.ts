@@ -28,6 +28,12 @@ export function useWebSocket() {
         if (message.type === "prices" && message.data) {
           updatePrices(message.data);
         }
+        if (message.type === "recommendations" && message.data) {
+          (async () => {
+            const { useAdvisorStore } = await import("@/stores/advisorStore");
+            useAdvisorStore.getState().updateRecommendations(message.data);
+          })();
+        }
       } catch {
         // Ignore malformed messages
       }

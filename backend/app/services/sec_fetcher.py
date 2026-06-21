@@ -4,6 +4,8 @@ from datetime import datetime
 
 import httpx
 
+from app.utils.api_metrics import track
+
 logger = logging.getLogger(__name__)
 
 HEADERS = {"User-Agent": "PaperTrade/1.0 (papertrade@example.com)"}
@@ -50,7 +52,9 @@ def _fetch_form4(ticker: str, limit: int) -> list[dict]:
                 "description": "",
             })
 
+        track("sec_edgar", True)
         return filings[:limit]
     except Exception:
+        track("sec_edgar", False, error="exception")
         logger.exception("SEC EDGAR fetch failed for %s", ticker)
         return []

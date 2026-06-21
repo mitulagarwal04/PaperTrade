@@ -11,7 +11,8 @@
 - [x] **Phase 2.5: Frontend Application** - Full frontend shell: design system, layout, portfolio view, order management, asset prices, WebSocket real-time integration.
 - [x] **Phase 3: Charts & Technical Analysis** - Interactive charts with indicators and drawing tools.
 - [x] **Phase 4: External Signals** - Integration of news, social media, and insider data.
-- [ ] **Phase 5: AI Advisor** - AI recommendations with explanations and confidence.
+- [x] **Phase 4.5: Asset Universe & Seed** - 616-asset DB-backed universe replacing 6 hardcoded symbols; search, exchange tabs, server-side pagination.
+- [x] **Phase 5: AI Advisor** - AI recommendations with explanations and confidence.
 
 ## Phase Details
 
@@ -87,17 +88,33 @@ Plans:
 - [x] 04-03-PLAN.md -- Reddit/Twitter/SEC fetchers, signal cache, sync tasks
 - [x] 04-04-PLAN.md -- Frontend: SentimentGauge, SignalSidebar, SignalsPage
 
+### Phase 4.5: Asset Universe & Seed
+**Goal**: Replace 6 hardcoded symbols with a database-backed universe of 616 assets (Nifty 50, S&P 500, NASDAQ, crypto, commodities). Search, filter, server-side pagination.
+**Depends on**: Phase 1
+**Plans**: 3 plans in 2 waves + verification fixes
+
+Plans:
+- [x] 04.5-01-PLAN.md -- Asset model (composite PK exchange+symbol), seed CSVs, seed_assets.py with yfinance sector enrichment
+- [x] 04.5-02-PLAN.md -- Broadcast rewrite (round-robin 200/cycle → 20/cycle, cache-before-fetch, parallel gather with semaphore 3), provider exchange params, assets API routes
+- [x] 04.5-03-PLAN.md -- Frontend: cmdk AssetSearch, exchange tabs, server-side pagination, AssetPriceRow with exchange/sector
+
 ### Phase 5: AI Advisor
 **Goal**: Users receive AI-generated buy/sell recommendations with explanations and confidence levels.
 **Depends on**: Phase 3, Phase 4
 **Requirements**: AI-01, AI-02, AI-03, AI-04, AI-05
 **Success Criteria** (what must be TRUE):
-  1. While viewing an asset, the user sees an AI recommendation (Buy/Sell/Hold) with a confidence percentage, displayed non-intrusively (sidebar or hover).
-  2. Clicking the recommendation reveals a concise explanation of the rationale (e.g., "Bullish divergence detected").
-  3. Recommendations update in near real-time as new data (prices, news, sentiment) arrives.
-  4. The user can request detailed reasoning to see all factors contributing to the recommendation.
-**Plans**: TBD
+   1. While viewing an asset, the user sees an AI recommendation (Buy/Sell/Hold) with a confidence percentage, displayed non-intrusively (sidebar or hover).
+   2. Clicking the recommendation reveals a concise explanation of the rationale (e.g., "Bullish divergence detected").
+   3. Recommendations update in near real-time as new data (prices, news, sentiment) arrives.
+   4. The user can request detailed reasoning to see all factors contributing to the recommendation.
+**Plans**: 4 plans in 4 waves
 **UI hint**: yes
+
+Plans:
+- [x] 05-01-PLAN.md -- DB model, Pydantic schemas, in-memory cache, rule-based scoring engine (pandas TA indicators)
+- [x] 05-02-PLAN.md -- LangChain LLM explanation service, AIAdvisorService orchestrator, FastAPI endpoint
+- [x] 05-03-PLAN.md -- Background async task (5-min cycle), WebSocket push, cost cap, change-detection
+- [x] 05-04-PLAN.md -- Frontend: bento card, confidence bar, useRecommendation hook, chart markers
 
 ## Progress
 
@@ -108,4 +125,5 @@ Plans:
 | 2.5. Frontend Application | 6/6 | Complete | 2026-05-01 |
 | 3. Charts & Technical Analysis | 5/5 | Complete | 2026-05-05 |
 | 4. External Signals | 4/4 | Complete | 2026-06-16 |
-| 5. AI Advisor | 0/0 | Not started | - |
+| 4.5. Asset Universe | 3/3 | Complete | 2026-06-17 |
+| 5. AI Advisor | 4/4 | Complete | 2026-06-17 |

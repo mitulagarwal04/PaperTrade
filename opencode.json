@@ -1,0 +1,54 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "~/.papertrade/**": "deny"
+    },
+    "edit": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "~/.papertrade/**": "deny"
+    },
+    "bash": {
+      "*": "ask",
+      "git *": "allow",
+      "pip *": "allow",
+      "npm *": "allow",
+      "npx *": "allow",
+      "curl *": "allow",
+      "psql *": "ask",
+      "python3 *": "allow",
+      "uvicorn *": "allow",
+      "mkdir *": "allow",
+      "touch *": "allow",
+      "chmod *": "ask",
+      "ls *": "allow",
+      "cp *": "allow",
+      "mv *": "allow",
+      "rm *": "ask",
+      "kill *": "allow",
+      "sleep *": "allow",
+      "grep *": "allow",
+      "diff *": "allow",
+      "source *": "allow",
+      "find *": "allow"
+    },
+    "grep": {
+      "*": "allow",
+      "~/.papertrade/**": "deny"
+    },
+    "glob": {
+      "*": "allow",
+      "~/.papertrade/**": "deny"
+    },
+    "external_directory": {
+      "*": "ask",
+      "~/.papertrade/**": "allow"
+    }
+  }
+}

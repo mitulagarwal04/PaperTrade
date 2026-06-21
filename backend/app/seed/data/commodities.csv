@@ -1,0 +1,3 @@
+exchange,symbol,name,asset_type,currency,sector,industry,isin
+COMMODITY,GOLD,Gold,commodity,USD,,,
+COMMODITY,SILVER,Silver,commodity,USD,,,

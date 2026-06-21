@@ -23,13 +23,15 @@ Realistic trading simulation with accurate real-time prices and AI guidance. Mus
 - [x] Interactive price charts with technical indicators — *Phase 3: Charts*
 - [x] Drawing tools (trendlines, annotations) — *Phase 3: Charts*
 - [x] External signals: news sentiment, social media (X/Twitter, Reddit), SEC/insider trades — *Phase 4: External Signals*
+- [x] AI buy/sell recommendations with explanations — *Phase 5: AI Advisor*
+- [x] Non-intrusive advisory UI (sidebar/hover icons) — *Phase 5: AI Advisor*
+- [x] Multi-provider LLM chain (OpenCode Zen, NVIDIA, DeepSeek, Anthropic) with frontend selector — *Phase 5+*
+- [x] API usage dashboard (per-provider metrics, daily limits, rate-limit tracking) — *Settings page*
+- [x] Support for commodities (gold, silver) — *Phase 1+*
 
 ### Active
 
-- [ ] AI buy/sell recommendations with explanations — *Phase 5: AI Advisor*
-- [ ] Non-intrusive advisory UI (sidebar/hover icons) — *Phase 5: AI Advisor*
 - [ ] Screener page listing assets with key metrics — *(future)*
-- [ ] Support for commodities (gold, silver) — *(future)*
 - [ ] Support for sports/prediction markets — *(future)*
 
 ### Out of Scope

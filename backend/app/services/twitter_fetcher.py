@@ -4,6 +4,8 @@ import os
 
 import httpx
 
+from app.utils.api_metrics import track
+
 logger = logging.getLogger(__name__)
 
 BEARER_TOKEN = os.getenv("BEARER_TOKEN", "")
@@ -47,7 +49,9 @@ def fetch_tweets(symbol: str, limit: int = 5) -> list[dict]:
                 "published_at": tweet.get("created_at", ""),
             })
 
+        track("twitter", True)
         return tweets[:limit]
     except Exception:
+        track("twitter", False, error="exception")
         logger.exception("Twitter fetch failed for %s", symbol)
         return []

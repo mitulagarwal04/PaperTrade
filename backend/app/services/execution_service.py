@@ -81,12 +81,14 @@ class ExecutionService:
     async def fill_market_order(
         self,
         order: Order,
+        exchange: str | None = None,
         match_next_fill_sequence: int = 1,
     ) -> TradeFill:
         """Execute a market order fill.
 
         Args:
             order: The order to fill
+            exchange: Asset exchange for symbol normalization
             match_next_fill_sequence: Sequence number for partial fills
 
         Returns:
@@ -98,7 +100,7 @@ class ExecutionService:
 
         # Fetch current price
         provider = await self._get_provider()
-        asset_price = await provider.fetch_price(order.symbol)
+        asset_price = await provider.fetch_price(order.symbol, exchange=exchange)
         base_price = Decimal(str(asset_price.price))
 
         # Calculate slippage
@@ -310,15 +312,16 @@ class ExecutionService:
 
         return fill
 
-    async def get_current_price(self, symbol: str) -> Decimal:
+    async def get_current_price(self, symbol: str, exchange: str | None = None) -> Decimal:
         """Get current price for a symbol.
 
         Args:
             symbol: Asset symbol
+            exchange: Asset exchange (e.g. NSE) for symbol normalization
 
         Returns:
             Current price as Decimal
         """
         provider = await self._get_provider()
-        asset_price = await provider.fetch_price(symbol)
+        asset_price = await provider.fetch_price(symbol, exchange=exchange)
         return Decimal(str(asset_price.price))

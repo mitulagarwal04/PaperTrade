@@ -1,4 +1,5 @@
 """Signals API endpoints."""
+import asyncio
 import logging
 from datetime import datetime
 
@@ -7,6 +8,7 @@ from sqlalchemy import select, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_db
+from app.models.asset import Asset
 from app.models.signal import AssetSignal, SentimentScore, InsiderTrade
 from app.services.news_fetcher import fetch_news_headlines
 from app.services.reddit_fetcher import fetch_reddit_posts
@@ -18,6 +20,16 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
+async def _require_active(symbol: str, session: AsyncSession) -> str:
+    symbol = symbol.upper().removesuffix(".NS")
+    result = await session.execute(
+        select(Asset).where(Asset.symbol == symbol, Asset.is_active == True)
+    )
+    if result.scalar_one_or_none() is None:
+        raise HTTPException(status_code=404, detail="Asset not found or inactive")
+    return symbol
+
+
 @router.get("/signals/{symbol}/news")
 async def get_news(
     symbol: str,
@@ -25,7 +37,7 @@ async def get_news(
     session: AsyncSession = Depends(get_db),
 ):
     """Get recent news headlines for an asset."""
-    symbol = symbol.upper()
+    symbol = await _require_active(symbol, session)
     result = await session.execute(
         select(AssetSignal)
         .where(AssetSignal.symbol == symbol, AssetSignal.source_type == "news")
@@ -35,7 +47,7 @@ async def get_news(
     signals = result.scalars().all()
 
     if not signals:
-        articles = fetch_news_headlines(symbol, limit)
+        articles = await asyncio.to_thread(fetch_news_headlines, symbol, limit)
         for article in articles:
             signal = AssetSignal(
                 symbol=symbol,
@@ -78,7 +90,7 @@ async def get_sentiment(
     session: AsyncSession = Depends(get_db),
 ):
     """Get aggregated sentiment score for an asset."""
-    symbol = symbol.upper()
+    symbol = await _require_active(symbol, session)
     result = await session.execute(
         select(SentimentScore)
         .where(SentimentScore.symbol == symbol)
@@ -114,7 +126,7 @@ async def get_social(
     session: AsyncSession = Depends(get_db),
 ):
     """Get social media posts for an asset."""
-    symbol = symbol.upper()
+    symbol = await _require_active(symbol, session)
     result = await session.execute(
         select(AssetSignal)
         .where(AssetSignal.symbol == symbol, AssetSignal.source_type == "social")
@@ -124,9 +136,14 @@ async def get_social(
     signals = result.scalars().all()
 
     if not signals:
-        for subreddit in ["wallstreetbets", "investing", "stocks", "crypto"]:
-            posts = fetch_reddit_posts(subreddit, symbol, limit)
-            for post in posts:
+        subreddits = ["wallstreetbets", "investing", "stocks", "crypto"]
+        results = await asyncio.gather(
+            *[asyncio.to_thread(fetch_reddit_posts, sr, symbol, limit) for sr in subreddits],
+            asyncio.to_thread(fetch_tweets, symbol, limit),
+        )
+
+        for i, subreddit in enumerate(subreddits):
+            for post in results[i]:
                 signal = AssetSignal(
                     symbol=symbol,
                     source_type="social",
@@ -138,7 +155,7 @@ async def get_social(
                 )
                 session.add(signal)
 
-        tweets = fetch_tweets(symbol, limit)
+        tweets = results[-1]
         for tweet in tweets:
             signal = AssetSignal(
                 symbol=symbol,
@@ -184,7 +201,7 @@ async def get_insider(
     session: AsyncSession = Depends(get_db),
 ):
     """Get insider trading filings for an asset."""
-    symbol = symbol.upper()
+    symbol = await _require_active(symbol, session)
     result = await session.execute(
         select(InsiderTrade)
         .where(InsiderTrade.symbol == symbol)
@@ -194,7 +211,7 @@ async def get_insider(
     filings = result.scalars().all()
 
     if not filings:
-        fetched = fetch_insider_filings(symbol, symbol, limit)
+        fetched = await asyncio.to_thread(fetch_insider_filings, symbol, symbol, limit)
         for filing in fetched:
             trade = InsiderTrade(
                 symbol=symbol,

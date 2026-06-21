@@ -1,6 +1,7 @@
 from datetime import datetime
 from app.database import Base
-from sqlalchemy import Column, Integer, String, Text, Numeric, DateTime
+from sqlalchemy import Column, Integer, String, Text, Numeric, DateTime, Boolean
+from sqlalchemy import JSON
 
 
 class AssetSignal(Base):
@@ -40,3 +41,15 @@ class InsiderTrade(Base):
     total_value = Column(Numeric(12, 2))
     filing_date = Column(DateTime(timezone=True))
     created_at = Column(DateTime(timezone=True), default=datetime.utcnow)
+
+
+class AIRecommendation(Base):
+    __tablename__ = "ai_recommendations"
+    id = Column(Integer, primary_key=True, index=True)
+    symbol = Column(String(10), nullable=False, index=True)
+    action = Column(String(10), nullable=False)
+    confidence = Column(Integer, nullable=True)
+    explanation = Column(Text, nullable=True)
+    factors = Column(JSON, nullable=True)
+    is_llm_generated = Column(Boolean, default=False)
+    calculated_at = Column(DateTime(timezone=True), default=datetime.utcnow)

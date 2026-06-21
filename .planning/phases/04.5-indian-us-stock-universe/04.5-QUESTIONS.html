@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 4.5: Indian & US Stock Universe — Discussion Questions</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #1e293b; padding: 24px; line-height: 1.5; }
+.container { max-width: 1200px; margin: 0 auto; }
+h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+.subtitle { color: #64748b; font-size: 0.9rem; margin-bottom: 24px; }
+.stats-bar { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 24px; margin-bottom: 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.stat { display: flex; align-items: baseline; gap: 6px; }
+.stat-value { font-size: 1.25rem; font-weight: 700; }
+.stat-label { font-size: 0.85rem; color: #64748b; }
+.progress-wrap { flex: 1; min-width: 120px; }
+.progress-bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: #22c55e; border-radius: 4px; transition: width 0.3s; }
+.save-bar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+.save-btn { background: #1e293b; color: white; border: none; padding: 10px 24px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+.save-btn:hover { background: #334155; }
+.instructions { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 16px; margin-bottom: 24px; font-size: 0.85rem; color: #92400e; }
+.section { margin-bottom: 32px; }
+.section-header { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 12px 16px; background: white; border: 1px solid #e2e8f0; border-radius: 10px; user-select: none; transition: background 0.15s; }
+.section-header:hover { background: #f1f5f9; }
+.section-header h2 { font-size: 1.05rem; font-weight: 600; flex: 1; }
+.section-count { font-size: 0.8rem; color: #64748b; background: #f1f5f9; padding: 2px 10px; border-radius: 12px; }
+.section-arrow { transition: transform 0.2s; font-size: 0.8rem; color: #94a3b8; }
+.section-arrow.open { transform: rotate(90deg); }
+.section-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; padding: 16px 0; }
+.question-card { background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; transition: border-color 0.2s, background 0.2s; }
+.question-card.answered { border: 2px solid #22c55e; background: #f0fdf4; }
+.question-id { display: inline-block; background: #e2e8f0; color: #475569; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
+.question-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
+.question-context { font-size: 0.8rem; color: #64748b; font-style: italic; margin-bottom: 12px; line-height: 1.4; }
+.options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.option { display: flex; align-items: flex-start; gap: 8px; padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; transition: all 0.15s; }
+.option:hover { background: #f8fafc; border-color: #cbd5e1; }
+.option.selected { background: #f0fdf4; border-color: #22c55e; }
+.option input[type="radio"] { margin-top: 2px; accent-color: #22c55e; }
+.option-label { font-size: 0.85rem; font-weight: 500; }
+.option-desc { font-size: 0.78rem; color: #64748b; }
+.chat-more { margin-top: 8px; }
+.chat-more textarea { width: 100%; min-height: 60px; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; font-size: 0.8rem; font-family: inherit; resize: vertical; transition: border-color 0.2s; outline: none; }
+.chat-more textarea:focus { border-color: #3b82f6; }
+.chat-more textarea.has-content { border: 2px solid #f97316; }
+.actions { text-align: center; margin: 32px 0; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.actions .save-btn-xl { background: #1e293b; color: white; border: none; padding: 14px 36px; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.15s; }
+.actions .save-btn-xl:hover { background: #334155; }
+.actions .download-btn { background: white; color: #1e293b; border: 1px solid #e2e8f0; padding: 14px 36px; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+.actions .download-btn:hover { background: #f8fafc; }
+.toast { position: fixed; bottom: 24px; right: 24px; background: #1e293b; color: white; padding: 12px 24px; border-radius: 8px; font-size: 0.85rem; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Phase 4.5: Indian & US Stock Universe</h1>
+  <p class="subtitle">Answer at your own pace, then tell Claude "refresh" or "finalize"</p>
+
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-value" id="totalCount">0</span><span class="stat-label">total</span></div>
+    <div class="stat"><span class="stat-value" id="answeredCount">0</span><span class="stat-label">answered</span></div>
+    <div class="stat"><span class="stat-value" id="remainingCount">0</span><span class="stat-label">remaining</span></div>
+    <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div></div>
+  </div>
+
+  <div class="instructions">
+    <strong>How to use:</strong> Answer questions below. Green cards = answered. Use "Add context" fields for additional notes. Click <strong>Save & Download</strong> to download the JSON — then replace the original <code>04.5-QUESTIONS.json</code> file in your project. Tell Claude "refresh" to process your answers.
+  </div>
+
+  <div id="sections"></div>
+
+  <div class="actions">
+    <button class="save-btn-xl" onclick="saveAnswers()">Save & Download</button>
+    <button class="download-btn" onclick="downloadJSON()">Download Raw JSON</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let questionsData = null;
+
+async function loadQuestions() {
+  try {
+    const resp = await fetch('./04.5-QUESTIONS.json');
+    questionsData = await resp.json();
+    render();
+  } catch (e) {
+    // Fallback: load from embedded or show error
+    document.getElementById('sections').innerHTML = '<p style="color:red">Could not load questions. Make sure 04.5-QUESTIONS.json is accessible.</p>';
+  }
+}
+
+function render() {
+  const data = questionsData;
+  if (!data) return;
+
+  updateStats(data);
+  const container = document.getElementById('sections');
+  container.innerHTML = '';
+
+  data.sections.forEach((section, si) => {
+    const sectionDiv = document.createElement('div');
+    sectionDiv.className = 'section';
+
+    const header = document.createElement('div');
+    header.className = 'section-header';
+    header.innerHTML = `
+      <span class="section-arrow open">&#9654;</span>
+      <h2>${section.title}</h2>
+      <span class="section-count" id="count-${si}">0/${section.questions.length} answered</span>
+    `;
+
+    const body = document.createElement('div');
+    body.className = 'section-body';
+    body.id = `body-${si}`;
+
+    let qAnswered = 0;
+    section.questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = `card-${si}-${qi}`;
+
+      let optionsHtml = '';
+      q.options.forEach((opt, oi) => {
+        const checked = q.answer === opt.id ? 'checked' : '';
+        optionsHtml += `
+          <label class="option ${checked ? 'selected' : ''}" id="opt-${si}-${qi}-${oi}">
+            <input type="radio" name="q-${si}-${qi}" value="${opt.id}" ${checked} onchange="selectOption(${si},${qi},'${opt.id}')">
+            <div>
+              <div class="option-label">${opt.label}</div>
+              <div class="option-desc">${opt.description}</div>
+            </div>
+          </label>
+        `;
+      });
+
+      if (q.answer) qAnswered++;
+
+      card.innerHTML = `
+        <span class="question-id">${q.id}</span>
+        <div class="question-title">${q.title}</div>
+        <div class="question-context">${q.context}</div>
+        <div class="options">${optionsHtml}</div>
+        <div class="chat-more">
+          <textarea placeholder="Add context, nuance, or clarification for this question..." oninput="onChatMore(${si},${qi},this)">${q.chat_more || ''}</textarea>
+        </div>
+      `;
+
+      if (q.answer) card.classList.add('answered');
+
+      body.appendChild(card);
+    });
+
+    header.addEventListener('click', () => {
+      const isHidden = body.style.display === 'none';
+      body.style.display = isHidden ? 'grid' : 'none';
+      header.querySelector('.section-arrow').classList.toggle('open', isHidden);
+    });
+
+    sectionDiv.appendChild(header);
+    sectionDiv.appendChild(body);
+    container.appendChild(sectionDiv);
+
+    document.getElementById(`count-${si}`).textContent = `${qAnswered}/${section.questions.length} answered`;
+  });
+
+  updateStats(data);
+}
+
+function selectOption(si, qi, value) {
+  const data = questionsData;
+  data.sections[si].questions[qi].answer = value;
+
+  const card = document.getElementById(`card-${si}-${qi}`);
+  card.classList.add('answered');
+
+  // Update all option labels in this question
+  const q = data.sections[si].questions[qi];
+  q.options.forEach((opt, oi) => {
+    const el = document.getElementById(`opt-${si}-${qi}-${oi}`);
+    if (el) {
+      el.classList.toggle('selected', opt.id === value);
+      el.querySelector('input[type="radio"]').checked = opt.id === value;
+    }
+  });
+
+  updateCounts();
+  updateStats(data);
+}
+
+function onChatMore(si, qi, textarea) {
+  const data = questionsData;
+  data.sections[si].questions[qi].chat_more = textarea.value;
+  textarea.classList.toggle('has-content', textarea.value.trim().length > 0);
+  updateStats(data);
+}
+
+function updateCounts() {
+  const data = questionsData;
+  if (!data) return;
+
+  data.sections.forEach((section, si) => {
+    let answered = section.questions.filter(q => q.answer).length;
+    document.getElementById(`count-${si}`).textContent = `${answered}/${section.questions.length} answered`;
+  });
+}
+
+function updateStats(data) {
+  if (!data) return;
+  const total = data.stats.total;
+  let answered = 0;
+  let chatMore = 0;
+
+  data.sections.forEach(s => {
+    s.questions.forEach(q => {
+      if (q.answer) answered++;
+      if (q.chat_more && q.chat_more.trim()) chatMore++;
+    });
+  });
+
+  data.stats.answered = answered;
+  data.stats.chat_more = chatMore;
+  data.stats.remaining = total - answered;
+
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('answeredCount').textContent = answered;
+  document.getElementById('remainingCount').textContent = total - answered;
+  document.getElementById('progressFill').style.width = `${total > 0 ? (answered / total) * 100 : 0}%`;
+}
+
+function saveAnswers() {
+  const json = JSON.stringify(questionsData, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+
+  // Try File System Access API first
+  if ('showSaveFilePicker' in window) {
+    window.showSaveFilePicker({
+      suggestedName: '04.5-QUESTIONS.json',
+      types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+    }).then(handle => {
+      handle.createWritable().then(writable => {
+        writable.write(json);
+        writable.close();
+        showToast('Saved to 04.5-QUESTIONS.json');
+      });
+    }).catch(() => {
+      downloadFallback(json, url);
+    });
+  } else {
+    downloadFallback(json, url);
+  }
+}
+
+function downloadJSON() {
+  const json = JSON.stringify(questionsData, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '04.5-QUESTIONS.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Downloaded 04.5-QUESTIONS.json');
+}
+
+function downloadFallback(json, url) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '04.5-QUESTIONS.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Downloaded 04.5-QUESTIONS.json — replace the original file');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+loadQuestions();
+</script>
+</body>
+</html>

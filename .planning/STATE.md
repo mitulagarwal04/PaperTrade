@@ -6,10 +6,10 @@ status: active
 last_updated: "2026-06-17T00:00:00.000Z"
 progress:
   total_phases: 7
-  completed_phases: 6
-  total_plans: 24
-  completed_plans: 18
-  percent: 100
+  completed_phases: 7
+  total_plans: 28
+  completed_plans: 22
+  percent: 79
 ---
 
 # PaperTrade Project State
@@ -18,7 +18,7 @@ progress:
 
 ## Current Phase
 
-- **Phase 5: AI Advisor** — Not started. Next up.
+- **Phase 5: AI Advisor** — Complete (4 plans, 4/4 complete).
 
 ## Completed Phases
 
@@ -30,6 +30,7 @@ progress:
 | 3. Charts & Technical Analysis | Complete | 2026-05-05 |
 | 4. External Signals | Complete | 2026-06-16 |
 | 4.5. Asset Universe & Seed | Complete | 2026-06-17 |
+| 5. AI Advisor | Complete | 2026-06-17 |
 
 ## What Was Built — Phase 4.5 (Asset Universe)
 
@@ -45,15 +46,35 @@ progress:
 - **Chart height fix**: ChartContainer now height-responsive via ResizeObserver (no more floating x-axis)
 - **Rate limit fix**: Broadcast throttled to 3 concurrent requests, YFRateLimitError handled in chart endpoint, cache TTL 60s
 
-## What's Next: Phase 5 — AI Advisor
+## Phase 5 — AI Advisor (Complete, 2026-06-17)
 
-**Goal**: AI buy/sell recommendations with explanations and confidence levels.
-**Depends on**: Phase 3 (charts) + Phase 4 (external signals)
-**Requirements**: AI-01, AI-02, AI-03, AI-04, AI-05
-**Success Criteria**:
-1. User sees AI recommendation (Buy/Sell/Hold) with confidence % on asset pages
-2. Clicking reveals rationale (e.g. "Bullish divergence detected")
-3. Recommendations update near real-time as data arrives
+| Plan | Wave | Description | Status |
+|------|------|-------------|--------|
+| 05-01 | 1 | AIRecommendation model, Pydantic schemas, rule engine, TA indicators | Done |
+| 05-02 | 2 | LangChain LLM service, AIAdvisorService, API route | Done |
+| 05-03 | 3 | Background async task, WebSocket push, cost cap | Done |
+| 05-04 | 4 | Frontend: bento card, confidence bar, hook, chart markers | Done |
+
+### Files Created
+**Backend:**
+- `app/models/signal.py` — `AIRecommendation` model (symbol, action, confidence, explanation, factors, calculated_at)
+- `app/cache/advisor_cache.py` — In-memory TTL cache for recommendations
+- `app/services/ai_advisor/models.py` — Pydantic schemas (FactorBreakdown, RecommendationOutput, AdvisorRequest)
+- `app/services/ai_advisor/engine.py` — Rule-based scoring engine (RSI, SMA/EMA cross, MACD, Bollinger, Volume, Sentiment, Insider → weighted BUY/SELL/HOLD)
+- `app/services/ai_advisor/prompts.py` — LLM prompt templates
+- `app/services/ai_advisor/llm.py` — LangChain `ChatAnthropic` wrapper (Sonnet → Haiku fallback)
+- `app/services/ai_advisor/service.py` — `AIAdvisorService` orchestrator (cache→compute→LLM→persist)
+- `app/api/routes/advisor.py` — `GET /api/v1/advisor/{symbol}/recommendation`
+- `app/tasks/ai_advisor.py` — 5-min cyclic background task with cost cap & WS push
+
+**Frontend:**
+- `lib/types/advisor.ts` — TypeScript types (FactorBreakdown, AdvisorRecommendation, RecommendationResponse)
+- `stores/advisorStore.ts` — Zustand store for real-time recs from WS
+- `hooks/useRecommendation.ts` — React Query hook (5-min poll + WS override)
+- `components/signals/AdvisorConfidence.tsx` — Confidence bar (green/yellow/red)
+- `components/signals/AdvisorRecommendationCard.tsx` — Bento card with expandable factor breakdown
+- `components/signals/ChartSignalsPanel.tsx` — Integrated rec card above signals
+- `pages/ChartPage.tsx` — Chart markers (green/red diamonds at BUY/SELL points)
 
 ## Session History
 

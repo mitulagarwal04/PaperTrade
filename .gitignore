@@ -64,5 +64,20 @@ htmlcov/
 .claude/worktrees/
 .continue-here.md
 
+# Claude / OpenCode artifacts (generated/machine-specific)
+.claude/gsd-file-manifest.json
+.claude/gsd-install-state.json
+.claude/.gsd-profile
+.claude/settings.local.json
+.claude/package-lock.json
+.claude/node_modules/
+
+# Graphify knowledge graph artifacts
+graphify-out/
+graphify-out/cache/
+
+# Reference docs (not project source)
+CLAUDE_CODE_TOOLS_REFERENCE.pdf
+
 # Planning (keep for now, but can be excluded if needed)
 #.planning/

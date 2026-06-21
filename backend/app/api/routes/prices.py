@@ -3,6 +3,7 @@ from decimal import Decimal
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_db
@@ -10,6 +11,7 @@ from app.cache.manager import CacheManager
 from app.providers.registry import ProviderRegistry
 from app.providers.schemas import AssetPrice
 from app.config import get_settings
+from app.models.asset import Asset
 from app.services.fx_service import convert_to_inr, get_usd_inr_rate
 
 logger = logging.getLogger(__name__)
@@ -50,8 +52,15 @@ class PriceService:
 @router.get("/prices/{symbol}", response_model=dict)
 async def get_price(symbol: str, session: AsyncSession = Depends(get_db)):
     """Get current price for an asset (always in INR)."""
+    symbol = symbol.upper().removesuffix(".NS")
+    result = await session.execute(
+        select(Asset).where(Asset.symbol == symbol, Asset.is_active == True)
+    )
+    if result.scalar_one_or_none() is None:
+        raise HTTPException(status_code=404, detail="Asset not found or inactive")
+
     service = PriceService(session)
-    asset_price = await service.get_price(symbol.upper())
+    asset_price = await service.get_price(symbol)
     fx_rate = await get_usd_inr_rate()
     price_inr = float(await convert_to_inr(
         Decimal(str(asset_price.price)),
@@ -73,15 +82,3 @@ async def health_check():
     """API health check endpoint."""
     return {"status": "ok"}
 
-
-@router.get("/assets")
-async def list_assets():
-    """List supported assets."""
-    return [
-        {"symbol": "AAPL", "name": "Apple Inc.", "type": "stock", "currency": "USD"},
-        {"symbol": "MSFT", "name": "Microsoft", "type": "stock", "currency": "USD"},
-        {"symbol": "GOOGL", "name": "Alphabet", "type": "stock", "currency": "USD"},
-        {"symbol": "TSLA", "name": "Tesla", "type": "stock", "currency": "USD"},
-        {"symbol": "BTC", "name": "Bitcoin", "type": "crypto", "currency": "USD"},
-        {"symbol": "ETH", "name": "Ethereum", "type": "crypto", "currency": "USD"},
-    ]

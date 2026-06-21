@@ -4,6 +4,8 @@ from datetime import datetime
 
 import httpx
 
+from app.utils.api_metrics import track
+
 logger = logging.getLogger(__name__)
 
 HEADERS = {"User-Agent": "PaperTrade/1.0"}
@@ -40,7 +42,9 @@ def fetch_reddit_posts(subreddit: str, symbol: str, limit: int = 5) -> list[dict
                 "published_at": datetime.fromtimestamp(post.get("created_utc", 0)),
             })
 
+        track("reddit", True)
         return posts[:limit]
     except Exception:
+        track("reddit", False, error="exception")
         logger.exception("Reddit fetch failed for r/%s", subreddit)
         return []

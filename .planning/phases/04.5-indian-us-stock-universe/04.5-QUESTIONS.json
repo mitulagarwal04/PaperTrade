@@ -1,0 +1,133 @@
+{
+  "phase": "04.5-indian-us-stock-universe",
+  "generated_at": "2026-06-17T11:00:00Z",
+  "stats": {
+    "total": 8,
+    "answered": 8,
+    "chat_more": 2,
+    "remaining": 0
+  },
+  "sections": [
+    {
+      "id": "data-coverage",
+      "title": "Data Coverage & Completeness",
+      "questions": [
+        {
+          "id": "Q-01",
+          "title": "Initial seed coverage depth",
+          "context": "Plans specify ~50 Nifty stocks, ~50 S&P 500, ~50 NASDAQ. Actual Nifty 500 = 500 stocks, S&P 500 = 500, NASDAQ 100 = 100. Building complete lists takes more effort but gives the AI advisor a real universe. Existing plans use abbreviated lists.",
+          "options": [
+            { "id": "a", "label": "Abbreviated lists as planned", "description": "~150 stocks total. Fast to build, good enough for v1. Expand later." },
+            { "id": "b", "label": "Full Nifty 50 + S&P 500 + NASDAQ 100", "description": "~650 stocks. More realistic for AI advisor. Still manageable." },
+            { "id": "c", "label": "Complete universes (Nifty 500 + S&P 500 + NASDAQ)", "description": "~1100 stocks. Full coverage, larger seed effort, more yfinance overhead." }
+          ],
+          "answer": "b",
+          "chat_more": "",
+          "status": "answered"
+        },
+        {
+          "id": "Q-02",
+          "title": "Crypto & commodity migration",
+          "context": "Current hardcoded symbols include BTC and ETH (crypto). Plans for gold/silver exist in requirements. Should the seed data absorb these or keep them as hardcoded provider-level symbols? The Asset model supports asset_type='crypto' and 'commodity'.",
+          "options": [
+            { "id": "a", "label": "Include in seed data", "description": "BTC, ETH, gold, silver added to seed CSVs. Single source of truth for all assets." },
+            { "id": "b", "label": "Keep separate for now", "description": "Crypto/commodities stay in provider config. Seed covers only stocks. Cleaner separation." },
+            { "id": "c", "label": "Crypto in seed, commodities deferred", "description": "BTC/ETH in seed (already supported), gold/silver added later with proper data source." }
+          ],
+          "answer": "a",
+          "chat_more": "Add gold and silver provider support within this phase too. Use yfinance futures tickers GC=F (gold) and SI=F (silver). Everything in seed as single source of truth.",
+          "status": "answered"
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "Performance & Scale",
+      "questions": [
+        {
+          "id": "Q-03",
+          "title": "Broadcast strategy for 1000+ symbols",
+          "context": "Current broadcast runs every 5 seconds. With 1000+ symbols, fetching prices from yfinance for all would take minutes. Plan caps at 200 symbols/cycle. How should the remaining symbols be handled?",
+          "options": [
+            { "id": "a", "label": "Round-robin 200 at a time", "description": "Each symbol updates every ~25s. Fair coverage, all symbols eventually get data." },
+            { "id": "b", "label": "Cap at 200 most popular only", "description": "Only broadcast top 200 by market cap or predefined priority list. Simpler." },
+            { "id": "c", "label": "Defer optimization — use 200 cap as-is", "description": "Just use 200 cap for now. Broadcast what fits. No round-robin logic — v2 concern." }
+          ],
+          "answer": "a",
+          "chat_more": "",
+          "status": "answered"
+        },
+        {
+          "id": "Q-04",
+          "title": "Yahoo Finance rate limiting concern",
+          "context": "yfinance has no official API key but throttles requests. Fetching 200 prices every 5s means ~2400 requests/min. This may trigger blocks. Options include caching, reducing frequency, or using multiple data sources.",
+          "options": [
+            { "id": "a", "label": "Reduce broadcast to 30s interval", "description": "200 symbols every 30s = 400 req/min. Much safer. But prices less real-time." },
+            { "id": "b", "label": "Stick with 5s, add aggressive caching", "description": "Cache successful fetches for 30s. Only fetch uncached or stale symbols each cycle." },
+            { "id": "c", "label": "Keep 5s with 200 cap — monitor for issues", "description": "Simplest approach. Add backpressure/retry logic if we hit rate limits. Fix it when it breaks." }
+          ],
+          "answer": "b",
+          "chat_more": "",
+          "status": "answered"
+        },
+        {
+          "id": "Q-05",
+          "title": "Frontend: Load all vs paginate",
+          "context": "Plan loads up to 200 assets and does client-side filtering. With full universes (1100+ assets), a single list may be slow. Options: keep client-side or add server-side pagination UI.",
+          "options": [
+            { "id": "a", "label": "Client-side filtering of 200 (as planned)", "description": "Load 200, filter by type/exchange/search on client. Simple, works well up to 200." },
+            { "id": "b", "label": "Add pagination controls", "description": "Page numbers or 'Load more' button. Works at any scale. Slightly more UI work." },
+            { "id": "c", "label": "Virtual scrolling for large lists", "description": "Use react-virtual or similar. Best UX for 1000+ items but adds dependency." }
+          ],
+          "answer": "b",
+          "chat_more": "Search by name or symbol. Filter by sector (e.g., Technology → AAPL, NVDA). Keep option for search optimizations later.",
+          "status": "answered"
+        }
+      ]
+    },
+    {
+      "id": "data-quality",
+      "title": "Data Quality & UX",
+      "questions": [
+        {
+          "id": "Q-06",
+          "title": "Sector/industry data source",
+          "context": "Plan includes sector/industry columns but populating them accurately for stocks requires external data. yfinance info endpoint has sector data but calling it for each stock at seed time adds startup delay.",
+          "options": [
+            { "id": "a", "label": "Include approximate sector data in CSV", "description": "Manually categorize major stocks, leave rest as null. Good enough for v1." },
+            { "id": "b", "label": "Enrich from yfinance at seed time", "description": "Seed script calls yfinance for each symbol to fetch sector. Slower seed but more accurate." },
+            { "id": "c", "label": "Skip sector/industry entirely for v1", "description": "Leave columns in model, set to null. Add enrichment in v2. Simplest, fastest." }
+          ],
+          "answer": "b",
+          "chat_more": "",
+          "status": "answered"
+        },
+        {
+          "id": "Q-07",
+          "title": "Exchange field design for Indian stocks",
+          "context": "Plans use exchange='NSE' + symbol with '.NS' suffix (e.g., RELIANCE.NS). The .NS suffix is already the yfinance convention. Having both is redundant but clear. Symbol without .NS could conflict with US stocks (unlikely but possible).",
+          "options": [
+            { "id": "a", "label": "Keep both (as planned)", "description": "exchange='NSE' and symbol='RELIANCE.NS'. Redundant but explicit and clear." },
+            { "id": "b", "label": "Store symbol without .NS suffix", "description": "Store 'RELIANCE', derive .NS from exchange='NSE' in provider. Cleaner symbol values." }
+          ],
+          "answer": "b",
+          "chat_more": "Use composite PK of (exchange, symbol). ISIN links same company across exchanges. Provider layer adds suffix based on exchange field.",
+          "status": "answered"
+        },
+        {
+          "id": "Q-08",
+          "title": "Asset navigation default view",
+          "context": "The AssetsPage currently shows a flat list. With 200+ assets, what should the default experience be? A categorized view (by exchange, by sector) or a search-first approach?",
+          "options": [
+            { "id": "a", "label": "Search-first with filters (as planned)", "description": "Show all assets with search bar + type/exchange dropdowns. Users search or filter to find what they need." },
+            { "id": "b", "label": "Categorized by exchange tabs", "description": "Tabs: NSE | NYSE | NASDAQ | Crypto. Each tab shows its assets. More structured browsing." },
+            { "id": "c", "label": "Search-first with exchange tabs as secondary", "description": "Search bar prominent at top, exchange tabs below. Combines both approaches." }
+          ],
+          "answer": "b",
+          "chat_more": "",
+          "status": "answered"
+        }
+      ]
+    }
+  ]
+}
